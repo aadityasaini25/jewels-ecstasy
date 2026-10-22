@@ -13,9 +13,8 @@ declare global {
   };
 }
 
-const MONGODB_URI = process.env.MONGODB_URI;
-const MONGODB_DB_NAME = process.env.MONGODB_DB_NAME;
 const shouldLog = process.env.NODE_ENV !== "production";
+
 
 /**
  * Allow aggregation-pipeline updates — `updateOne(filter, [{ $set: … }])`.
@@ -102,6 +101,54 @@ if (!cached) {
  * Connect to MongoDB
  * Uses connection pooling and caching for optimal performance
  */
+function normalizeMongoUri(rawUri: string | undefined): string {
+  if (!rawUri) return "";
+  let uri = rawUri.trim();
+  // Strip accidental surrounding quotes if copied verbatim into environment settings
+  if (
+    (uri.startsWith('"') && uri.endsWith('"')) ||
+    (uri.startsWith("'") && uri.endsWith("'"))
+  ) {
+    uri = uri.slice(1, -1).trim();
+  }
+  // Strip accidental variable name prefix if copied as MONGODB_URI=...
+  if (uri.startsWith("MONGODB_URI=")) {
+    uri = uri.slice("MONGODB_URI=".length).trim();
+    if (
+      (uri.startsWith('"') && uri.endsWith('"')) ||
+      (uri.startsWith("'") && uri.endsWith("'"))
+    ) {
+      uri = uri.slice(1, -1).trim();
+    }
+  }
+  return uri;
+}
+
+function normalizeDbName(rawName: string | undefined): string | undefined {
+  if (!rawName) return undefined;
+  let name = rawName.trim();
+  if (
+    (name.startsWith('"') && name.endsWith('"')) ||
+    (name.startsWith("'") && name.endsWith("'"))
+  ) {
+    name = name.slice(1, -1).trim();
+  }
+  if (name.startsWith("MONGODB_DB_NAME=")) {
+    name = name.slice("MONGODB_DB_NAME=".length).trim();
+    if (
+      (name.startsWith('"') && name.endsWith('"')) ||
+      (name.startsWith("'") && name.endsWith("'"))
+    ) {
+      name = name.slice(1, -1).trim();
+    }
+  }
+  return name || undefined;
+}
+
+/**
+ * Connect to MongoDB
+ * Uses connection pooling and caching for optimal performance
+ */
 export async function connectDB(): Promise<typeof mongoose> {
   // Return cached connection if available
   if (cached.conn) {
@@ -110,9 +157,25 @@ export async function connectDB(): Promise<typeof mongoose> {
 
   // Create new connection if no promise exists
   if (!cached.promise) {
+    const rawUri = process.env.MONGODB_URI;
+    if (!rawUri) {
+      throw new Error(
+        "Please define the MONGODB_URI environment variable inside .env"
+      );
+    }
+
+    const uri = normalizeMongoUri(rawUri);
+    if (!uri.startsWith("mongodb://") && !uri.startsWith("mongodb+srv://")) {
+      throw new Error(
+        'Invalid MongoDB URI scheme. Expected connection string to start with "mongodb://" or "mongodb+srv://"'
+      );
+    }
+
+    const dbName = normalizeDbName(process.env.MONGODB_DB_NAME);
+
     const opts: mongoose.ConnectOptions = {
       bufferCommands: false,
-      ...(MONGODB_DB_NAME ? { dbName: MONGODB_DB_NAME } : {}),
+      ...(dbName ? { dbName } : {}),
       maxPoolSize: resolveMaxPoolSize(),
       serverSelectionTimeoutMS: 5000,
       /**
@@ -143,12 +206,6 @@ export async function connectDB(): Promise<typeof mongoose> {
       autoIndex: process.env.MONGODB_AUTO_INDEX !== "false",
     };
 
-    if (!MONGODB_URI) {
-      throw new Error(
-        "Please define the MONGODB_URI environment variable inside .env"
-      );
-    }
-
     // Per-query logging for request-cost audits (run with `next start`):
     // `MONGOOSE_DEBUG=true` prints every collection.op(filter), so the round
     // trips a page costs can be counted instead of guessed; `=stack` prints
@@ -168,7 +225,7 @@ export async function connectDB(): Promise<typeof mongoose> {
       });
     }
 
-    cached.promise = mongoose.connect(MONGODB_URI, opts).then((mongoose) => {
+    cached.promise = mongoose.connect(uri, opts).then((mongoose) => {
       if (shouldLog) {
         console.log("MongoDB connected");
       }
