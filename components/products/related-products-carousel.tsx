@@ -4,10 +4,8 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { ElectronicsSectionHeading } from "@/components/store/sections/themes/electronics-section-heading";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import {
-  ModernProductCard,
-  type ModernProduct,
-} from "@/components/products/modern-product-card";
+import { JoyalukkasProductCard } from "@/components/products/joyalukkas-product-card";
+import { type ModernProduct } from "@/components/products/modern-product-card";
 import { type Locale } from "@/config/i18n.config";
 import { useTranslations } from "next-intl";
 
@@ -86,28 +84,28 @@ export function RelatedProductsCarousel({
   // Drawn once and placed differently per appearance, so the two headers
   // can never drift apart on disabled state or labels.
   const arrows = showArrows ? (
-    <div className="flex items-center gap-2">
+    <div className="flex items-center gap-1.5 sm:gap-2">
       <Button
         type="button"
         variant="outline"
         size="icon"
-        className="h-8 w-8 rounded-full sm:h-9 sm:w-9"
+        className="h-7 w-7 rounded-full sm:h-8 sm:w-8 border-gray-200 text-gray-600 hover:text-black hover:border-gray-400"
         onClick={() => scrollByAmount(-1)}
         disabled={!canScrollLeft}
         aria-label={t("home.scrollLeft")}
       >
-        <ChevronLeft className="h-4 w-4 rtl:rotate-180" />
+        <ChevronLeft className="h-3.5 w-3.5 sm:h-4 sm:w-4 rtl:rotate-180" />
       </Button>
       <Button
         type="button"
         variant="outline"
         size="icon"
-        className="h-8 w-8 rounded-full sm:h-9 sm:w-9"
+        className="h-7 w-7 rounded-full sm:h-8 sm:w-8 border-gray-200 text-gray-600 hover:text-black hover:border-gray-400"
         onClick={() => scrollByAmount(1)}
         disabled={!canScrollRight}
         aria-label={t("home.scrollRight")}
       >
-        <ChevronRight className="h-4 w-4 rtl:rotate-180" />
+        <ChevronRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 rtl:rotate-180" />
       </Button>
     </div>
   ) : null;
@@ -129,9 +127,9 @@ export function RelatedProductsCarousel({
           </div>
         </div>
       ) : (
-        <div className="mb-4 flex items-center justify-between gap-6 sm:mb-8">
+        <div className="mb-3.5 flex items-center justify-between gap-4 sm:mb-6">
           <div className="min-w-0">
-            <h2 className="text-xl font-semibold tracking-tight text-foreground">
+            <h2 className="font-serif text-[20px] sm:text-[24px] text-[#222222] font-normal tracking-tight">
               {title}
             </h2>
             {subtitle && (
@@ -143,17 +141,17 @@ export function RelatedProductsCarousel({
       )}
 
       {/* Column-flow keeps the responsive card widths while preserving the
-          horizontal scroller without an extra wrapper around each card. */}
+          horizontal scroller without an extra wrapper around each card.
+          On mobile, 2 cards side-by-side matching Joyalukkas reference layout. */}
       <div
         ref={scrollerRef}
-        className="grid max-w-full auto-cols-[64%] grid-flow-col gap-x-[var(--card-grid-gap-x,1rem)] overflow-x-auto overflow-y-hidden pb-2 scroll-smooth snap-x snap-mandatory sm:auto-cols-[calc((100%_-_var(--card-grid-gap-x,1.25rem))_/_2)] sm:gap-x-[var(--card-grid-gap-x,1.25rem)] md:auto-cols-[calc((100%_-_var(--card-grid-gap-x,1.25rem)_*_2)_/_3)] lg:auto-cols-[calc((100%_-_var(--card-grid-gap-x,1.25rem)_*_3)_/_4)] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="grid max-w-full auto-cols-[calc(50%-6px)] sm:auto-cols-[calc((100%_-_1.25rem)/3)] lg:auto-cols-[calc((100%_-_1.25rem_*_3)/4)] grid-flow-col gap-x-2.5 sm:gap-x-5 overflow-x-auto overflow-y-hidden pb-2 scroll-smooth snap-x snap-mandatory [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {products.map((product) => (
-          <ModernProductCard
+          <JoyalukkasProductCard
             key={product._id}
             product={product}
             locale={locale}
-            showQuickView
             className="min-w-0 snap-start"
           />
         ))}

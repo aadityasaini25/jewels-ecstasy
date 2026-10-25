@@ -157,8 +157,14 @@
     transition-duration: 0.3s;
     transition-timing-function: ease;
   }
+  html {
+    max-width: 100%;
+    overflow-x: clip;
+  }
   body {
     @apply bg-background text-foreground;
+    max-width: 100%;
+    overflow-x: clip;
   }
   /* Tailwind v4 dropped Preflight's pointer cursor on buttons, which left
      every bare <button> (header actions, tab strips, quantity steppers)
@@ -1205,6 +1211,11 @@ body[data-store-theme]
   transition: background-color 0.2s ease, opacity 0.2s ease;
   backdrop-filter: blur(6px);
 }
+@media (max-width: 767px) {
+  .sl-arrow {
+    display: none !important;
+  }
+}
 .sl-arrow:hover {
   background: var(--background);
 }
@@ -1551,21 +1562,43 @@ body[data-store-theme]
 }
 
 /* Slider with natural banner aspect ratio (e.g. 1024/372) */
-.hs-grid[class*="aspect-"],
-.hs-grid[class*="aspect-"] > [data-hs-area="a"],
-.hs-grid[class*="aspect-"] .sl-frame {
-  aspect-ratio: 1024 / 372 !important;
-  height: auto !important;
-  max-height: none !important;
+@media (min-width: 768px) {
+  .hs-grid[class*="aspect-"],
+  .hs-grid[class*="aspect-"] > [data-hs-area="a"],
+  .hs-grid[class*="aspect-"] .sl-frame {
+    aspect-ratio: 1024 / 372 !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+  .hs-grid[class*="aspect-"] > [data-hs-area="a"] {
+    height: 100% !important;
+  }
+  .hs-grid[class*="aspect-"] .sl-frame {
+    height: 100% !important;
+    min-height: 0 !important;
+  }
 }
 
-.hs-grid[class*="aspect-"] > [data-hs-area="a"] {
-  height: 100% !important;
-}
-
-.hs-grid[class*="aspect-"] .sl-frame {
-  height: 100% !important;
-  min-height: 0 !important;
+@media (max-width: 767px) {
+  .hs-grid[class*="aspect-"] {
+    aspect-ratio: auto !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+  .hs-grid[class*="aspect-"] > [data-hs-area="a"] {
+    aspect-ratio: auto !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  .hs-grid[class*="aspect-"] .sl-frame {
+    aspect-ratio: 1 / 1 !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    border-radius: 0 !important;
+  }
 }
 
 .hs-grid--single [data-hs-area="a"],

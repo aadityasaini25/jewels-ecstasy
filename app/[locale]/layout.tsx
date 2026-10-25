@@ -150,12 +150,10 @@ function noscriptFallback(storeName: string) {
 }
 
 export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
   themeColor: "#111111",
-  // Light only. Declaring "light dark" would let the UA render native widgets
-  // (scrollbars, form controls, the pre-paint canvas) from the OS preference
-  // before hydration; the app never follows the OS. ThemeProvider raises
-  // `style.color-scheme: dark` on <html> when dark is explicitly chosen, which
-  // outranks this declaration.
   colorScheme: "light",
 };
 

@@ -1,36 +1,31 @@
-import { getLocaleRouting } from "@/lib/i18n/locale-routing";
 import { notFound } from "next/navigation";
-import { setRequestLocale, getTranslations } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import { type Locale } from "@/config/i18n.config";
-import { StoreBreadcrumb } from "@/components/store/store-breadcrumb";
-import { StoreSections } from "@/components/store/store-sections";
-import { getStorefrontCollectionDetail } from "@/lib/storefront/storefront-collections";
-import { getTemplateSections } from "@/lib/storefront/pages/get-template";
-import type {
-  CollectionTemplateResource,
-  SectionRenderContext,
-} from "@/lib/storefront/sections/types";
-import { getStorefrontSettings } from "@/lib/storefront/storefront-settings";
-import type { CollectionSortOrder } from "@/types";
-import { resolveRequestLocation } from "@/lib/locations/resolve-request-location";
+import { connectDB } from "@/lib/db";
+import { Category } from "@/models/category.model";
+import { Product } from "@/models/product.model";
+import { Collection } from "@/models/collection.model";
+import {
+  JoyalukkasCategoryCatalog,
+  type CatalogCategory,
+  type CatalogProduct,
+} from "@/components/store/categories/joyalukkas-category-catalog";
 
 interface PageProps {
   params: Promise<{ locale: string; slug: string }>;
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }
 
-/**
- * The collection TEMPLATE: collection-header (banner, description, sort —
- * deletable) + collection-main (grid and pagination, the locked core) by
- * default, with story blocks, offers, and testimonials an admin arranges
- * around them. The page resolves the ONE collection-detail fetch and every
- * section reads it through the resource.
- *
- * The shopper's location is deliberately not passed to the query: it is a
- * lens on the storefront, not a filter, so it does not change which
- * products a collection holds. It still travels in the sort/page links,
- * because the header pill and every other page do read it.
- */
+export const dynamic = "force-dynamic";
+
+function formatInr(val: number): string {
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 0,
+  }).format(val);
+}
+
 export default async function CollectionDetailPage({
   params,
   searchParams,
@@ -38,64 +33,82 @@ export default async function CollectionDetailPage({
   const { locale, slug } = await params;
   const search = await searchParams;
   setRequestLocale(locale);
-  const { storeDefault } = await getLocaleRouting();
 
-  const page = typeof search.page === "string" ? parseInt(search.page) : 1;
-  const sort = typeof search.sort === "string" ? search.sort : undefined;
+  let collectionTitle = "Collection";
+  let dbCategories: CatalogCategory[] = [];
+  let dbProducts: CatalogProduct[] = [];
 
-  const location = resolveRequestLocation(search);
-  const [t, data, template, storefront] = await Promise.all([
-    getTranslations({ locale }),
-    getStorefrontCollectionDetail({
-      slug,
-      page,
-      limit: 24,
-      sort: sort as CollectionSortOrder | undefined,
-    }),
-    getTemplateSections("collection"),
-    getStorefrontSettings(),
-  ]);
+  try {
+    await connectDB();
 
-  if (!data) {
-    notFound();
+    const collectionDoc = await Collection.findOne({ slug }).lean();
+    if (collectionDoc) {
+      collectionTitle = (collectionDoc as any).title || "Collection";
+    }
+
+    const categoriesDocs = await Category.find()
+      .select("name slug image")
+      .lean();
+
+    if (categoriesDocs && categoriesDocs.length > 0) {
+      dbCategories = categoriesDocs.map((c: any) => ({
+        id: c._id.toString(),
+        name: c.name,
+        slug: c.slug,
+        image: c.image || `/images/categories/${c.slug}.jpg`,
+      }));
+    }
+
+    const productDocs = await Product.find({ status: "active" })
+      .select("name slug price comparePrice images category")
+      .populate("category", "name slug")
+      .limit(60)
+      .lean();
+
+    if (productDocs && productDocs.length > 0) {
+      dbProducts = productDocs.map((p: any) => {
+        const catObj = p.category as any;
+        const categorySlug = catObj?.slug || "jewellery";
+        const categoryName = catObj?.name || "Jewellery";
+        const primaryImage =
+          p.images?.[0]?.url ||
+          (typeof p.images?.[0] === "string" ? p.images[0] : null) ||
+          "/images/products/loved-cluster-gold-diamond-ring-v2.jpg";
+
+        const badge = (p.price || 0) % 3 === 0 ? "Best Seller" : "+ Try-On";
+
+        return {
+          id: p._id.toString(),
+          name: p.name,
+          slug: p.slug,
+          href: `/products/${p.slug}`,
+          price: p.price,
+          priceFormatted: formatInr(p.price),
+          comparePrice: p.comparePrice || Math.round(p.price * 1.12),
+          comparePriceFormatted: formatInr(
+            p.comparePrice || Math.round(p.price * 1.12),
+          ),
+          image: primaryImage,
+          category: categorySlug,
+          categoryName,
+          badge,
+          offer: "50% Off on Making Value",
+          purity: p.price > 80000 ? "18KT" : "22KT",
+          metal: p.name.toLowerCase().includes("diamond") ? "Diamond" : "Gold",
+        };
+      });
+    }
+  } catch (error) {
+    console.error("Failed to load collection products for catalog:", error);
   }
 
-  const detail = data as unknown as Pick<
-    CollectionTemplateResource,
-    "collection" | "products" | "pagination"
-  >;
-
-  const ctx: SectionRenderContext = {
-    locale: locale as Locale,
-    defaultLanguage: storefront.defaultLanguage,
-    isMultiVendorEnabled: storefront.isMultiVendorEnabled,
-    themeId: storefront.theme.id,
-    themeSettings: storefront.theme.settings,
-    templateType: "collection",
-    resource: {
-      type: "collection",
-      collection: detail.collection,
-      products: detail.products,
-      pagination: detail.pagination,
-      searchParams: search,
-      location,
-    },
-  };
-
   return (
-    <div className="pb-8">
-      <div className="container mx-auto px-4 pt-8">
-        <StoreBreadcrumb
-          locale={locale}
-          storeDefault={storeDefault}
-          items={[
-            { label: t("nav.collections"), href: "/collections" },
-            { label: detail.collection.title },
-          ]}
-        />
-      </div>
-
-      <StoreSections sections={template.sections} ctx={ctx} />
-    </div>
+    <JoyalukkasCategoryCatalog
+      locale={locale as Locale}
+      initialCategories={dbCategories.length > 0 ? dbCategories : undefined}
+      initialProducts={dbProducts.length > 0 ? dbProducts : undefined}
+      activeCategorySlug={slug}
+      title={collectionTitle}
+    />
   );
 }

@@ -90,6 +90,7 @@ export const PRODUCT_DETAIL_SHARE_NETWORKS = [
   "facebook",
   "twitter",
   "whatsapp",
+  "pinterest",
   "email",
   "copyLink",
 ] as const;
@@ -313,6 +314,7 @@ const DEFAULT_PRODUCT_DETAIL_STYLE: ProductDetailStyle = {
     facebook: true,
     twitter: true,
     whatsapp: true,
+    pinterest: true,
     email: true,
     copyLink: true,
   },

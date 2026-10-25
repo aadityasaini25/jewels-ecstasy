@@ -295,8 +295,14 @@ export async function HeaderBar({ locale }: { locale: Locale }) {
   );
 }
 
-export function FooterBar({ locale }: { locale: Locale }) {
-  return <JoyalukkasFooter locale={locale} />;
+export function FooterBar({
+  locale,
+  templateType,
+}: {
+  locale: Locale;
+  templateType?: string;
+}) {
+  return <JoyalukkasFooter locale={locale} templateType={templateType} />;
 }
 
 /**

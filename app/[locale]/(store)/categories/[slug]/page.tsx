@@ -1,15 +1,12 @@
 import { getLocaleRouting } from "@/lib/i18n/locale-routing";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { setRequestLocale, getTranslations } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import { appConfig } from "@/config/app.config";
 import { type Locale } from "@/config/i18n.config";
-import { resolveRequestLocation } from "@/lib/locations/resolve-request-location";
-import { StoreBreadcrumb } from "@/components/store/store-breadcrumb";
-import { StoreSections } from "@/components/store/store-sections";
-import { getTemplateSections } from "@/lib/storefront/pages/get-template";
-import type { SectionRenderContext } from "@/lib/storefront/sections/types";
-import { getStorefrontSettings } from "@/lib/storefront/storefront-settings";
+import { connectDB } from "@/lib/db";
+import { Category } from "@/models/category.model";
+import { Product } from "@/models/product.model";
 import {
   buildStorefrontAlternates,
   buildStorefrontUrl,
@@ -19,10 +16,25 @@ import {
   truncateMetadataText,
 } from "@/lib/storefront/storefront-metadata";
 import { getStorefrontCategoryBySlug } from "@/lib/storefront/storefront-categories";
+import {
+  JoyalukkasCategoryCatalog,
+  type CatalogCategory,
+  type CatalogProduct,
+} from "@/components/store/categories/joyalukkas-category-catalog";
 
 interface PageProps {
   params: Promise<{ locale: string; slug: string }>;
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}
+
+export const dynamic = "force-dynamic";
+
+function formatInr(val: number): string {
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 0,
+  }).format(val);
 }
 
 async function getCategory(slug: string) {
@@ -60,8 +72,7 @@ export async function generateMetadata({
     Array.isArray(category.seo?.tags) && category.seo.tags.length > 0
       ? category.seo.tags
       : storeMetadata.seo.metaKeywords;
-  // Category artwork, then the store's OG image — no bundled fallback, so a
-  // store that configured neither shares a link without this app's artwork.
+
   const images = category.image
     ? [category.image]
     : category.icon
@@ -104,55 +115,84 @@ export async function generateMetadata({
 
 export default async function CategoryDetailPage({
   params,
-  searchParams,
 }: PageProps) {
   const { locale, slug } = await params;
-  const search = await searchParams;
   setRequestLocale(locale);
-  const { storeDefault } = await getLocaleRouting();
 
-  // The page's own location pill points at the grid, so the template has to
-  // honour the location — otherwise the control says "Seattle" over an
-  // unfiltered category.
-  const location = resolveRequestLocation(search);
-  const [t, category, template, storefront] = await Promise.all([
-    getTranslations({ locale }),
-    getCategory(slug),
-    getTemplateSections("category"),
-    getStorefrontSettings(),
-  ]);
+  let dbCategories: CatalogCategory[] = [];
+  let dbProducts: CatalogProduct[] = [];
 
-  if (!category) {
-    notFound();
+  try {
+    await connectDB();
+
+    const [categoryDoc, allCatsDocs] = await Promise.all([
+      Category.findOne({ slug }).lean(),
+      Category.find().select("name slug image").lean(),
+    ]);
+
+    if (!categoryDoc) {
+      notFound();
+    }
+
+    if (allCatsDocs && allCatsDocs.length > 0) {
+      dbCategories = allCatsDocs.map((c: any) => ({
+        id: c._id.toString(),
+        name: c.name,
+        slug: c.slug,
+        image: c.image || `/images/categories/${c.slug}.jpg`,
+      }));
+    }
+
+    const productDocs = await Product.find({ status: "active" })
+      .select("name slug price comparePrice images category")
+      .populate("category", "name slug")
+      .limit(60)
+      .lean();
+
+    if (productDocs && productDocs.length > 0) {
+      dbProducts = productDocs.map((p: any) => {
+        const catObj = p.category as any;
+        const categorySlug = catObj?.slug || "jewellery";
+        const categoryName = catObj?.name || "Jewellery";
+        const primaryImage =
+          p.images?.[0]?.url ||
+          (typeof p.images?.[0] === "string" ? p.images[0] : null) ||
+          "/images/products/loved-cluster-gold-diamond-ring-v2.jpg";
+
+        const isExpress = (p.price || 0) % 2 === 0;
+        const badge = isExpress ? "Express Delivery" : "New";
+
+        return {
+          id: p._id.toString(),
+          name: p.name,
+          slug: p.slug,
+          href: `/products/${p.slug}`,
+          price: p.price,
+          priceFormatted: formatInr(p.price),
+          comparePrice: p.comparePrice || Math.round(p.price * 1.12),
+          comparePriceFormatted: formatInr(
+            p.comparePrice || Math.round(p.price * 1.12),
+          ),
+          image: primaryImage,
+          category: categorySlug,
+          categoryName,
+          badge,
+          offer: "50% Off on Making Value",
+          purity: p.price > 80000 ? "18KT" : "22KT",
+          metal: p.name.toLowerCase().includes("diamond") ? "Diamond" : "Gold",
+        };
+      });
+    }
+  } catch (error) {
+    console.error("Failed to load category products:", error);
   }
 
-  // The category TEMPLATE renders everything below the breadcrumb:
-  // category-header (deletable, replaceable with a custom hero) +
-  // category-main (the locked grid core) by default.
-  const ctx: SectionRenderContext = {
-    locale: locale as Locale,
-    defaultLanguage: storefront.defaultLanguage,
-    isMultiVendorEnabled: storefront.isMultiVendorEnabled,
-    themeId: storefront.theme.id,
-    themeSettings: storefront.theme.settings,
-    templateType: "category",
-    resource: { type: "category", category, searchParams: search, location },
-  };
-
   return (
-    <div className="pb-8">
-      <div className="container mx-auto px-4 pt-8">
-        <StoreBreadcrumb
-          locale={locale}
-          storeDefault={storeDefault}
-          items={[
-            { label: t("common.categories"), href: "/categories" },
-            { label: category.name },
-          ]}
-        />
-      </div>
-
-      <StoreSections sections={template.sections} ctx={ctx} />
-    </div>
+    <JoyalukkasCategoryCatalog
+      locale={locale as Locale}
+      initialCategories={dbCategories.length > 0 ? dbCategories : undefined}
+      initialProducts={dbProducts.length > 0 ? dbProducts : undefined}
+      activeCategorySlug={slug}
+    />
   );
 }

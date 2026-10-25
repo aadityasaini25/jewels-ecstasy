@@ -91,6 +91,37 @@ const DEFAULT_REMOTE_IMAGE_DOMAINS: RemoteImageDomain[] = [
     pathname: "/**",
     label: "Vimeo Thumbnails",
   },
+  // Joyalukkas CDN & Media assets
+  {
+    protocol: "https",
+    hostname: "cdn.joyalukkas.in",
+    pathname: "/**",
+    label: "Joyalukkas CDN",
+  },
+  {
+    protocol: "https",
+    hostname: "**.joyalukkas.in",
+    pathname: "/**",
+    label: "Joyalukkas CDN (Wildcard)",
+  },
+  {
+    protocol: "https",
+    hostname: "cdn.joyalukkas.com",
+    pathname: "/**",
+    label: "Joyalukkas Global CDN",
+  },
+  {
+    protocol: "https",
+    hostname: "**.joyalukkas.com",
+    pathname: "/**",
+    label: "Joyalukkas Global CDN (Wildcard)",
+  },
+  {
+    protocol: "https",
+    hostname: "images.unsplash.com",
+    pathname: "/**",
+    label: "Unsplash Images",
+  },
 ];
 
 /**

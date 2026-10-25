@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, useMemo, type FormEvent } from "react";
+import { usePathname } from "next/navigation";
 import Link from "@/components/language/link";
 import { type Locale } from "@/config/i18n.config";
 import { toast } from "sonner";
@@ -10,10 +11,40 @@ import {
   ArrowRight,
   ArrowUp,
   MessageCircle,
+  ChevronDown,
 } from "lucide-react";
+import { cn } from "@/lib/utils";
 
-interface JoyalukkasFooterProps {
+export interface JoyalukkasFooterProps {
   locale: Locale;
+  variant?: "full" | "compact";
+  templateType?: string;
+}
+
+/**
+ * Checks whether a given pathname matches the homepage route.
+ * Handles root `/`, locale roots like `/en` or `/hi`, and trailing slashes.
+ */
+function isHomepagePath(pathname: string | null | undefined, locale?: string): boolean {
+  if (!pathname) return false;
+  const normalized = pathname.length > 1 && pathname.endsWith("/")
+    ? pathname.slice(0, -1)
+    : pathname;
+
+  if (normalized === "" || normalized === "/") {
+    return true;
+  }
+
+  if (locale && (normalized === `/${locale}` || normalized === `/${locale.toLowerCase()}`)) {
+    return true;
+  }
+
+  // Any standard 2-letter or BCP47 language code prefix as the entire path
+  if (/^\/[a-z]{2}(?:-[a-zA-Z]{2})?$/i.test(normalized)) {
+    return true;
+  }
+
+  return false;
 }
 
 /* ==========================================================================
@@ -86,13 +117,33 @@ const NetBankingLogo = () => (
   </span>
 );
 
+
 /* ==========================================================================
    MAIN COMPONENT: JOYALUKKAS EXACT FOOTER RECREATION
    ========================================================================== */
 
-export function JoyalukkasFooter({ locale }: JoyalukkasFooterProps) {
+export function JoyalukkasFooter({
+  locale,
+  variant,
+  templateType,
+}: JoyalukkasFooterProps) {
+  const pathname = usePathname();
+
+  const isFull = useMemo(() => {
+    if (variant === "full") return true;
+    if (variant === "compact") return false;
+    if (templateType === "home") return true;
+    if (templateType && templateType !== "home") return false;
+    return isHomepagePath(pathname, locale);
+  }, [variant, templateType, pathname, locale]);
+
   const [email, setEmail] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [openAccordion, setOpenAccordion] = useState<string | null>(null);
+
+  const toggleAccordion = (id: string) => {
+    setOpenAccordion((prev) => (prev === id ? null : id));
+  };
 
   const handleSubscribe = (e: FormEvent) => {
     e.preventDefault();
@@ -186,86 +237,203 @@ export function JoyalukkasFooter({ locale }: JoyalukkasFooterProps) {
     <footer className="w-full bg-[#FAF3EB] text-[#2F2926] font-sans border-t border-[#EBDACD] relative z-20">
       
       {/* ====================================================================
-          SECTION A: NEWSLETTER AND CONTACT TOP BAR
+          SECTION A: NEWSLETTER AND CONTACT TOP BAR (Full Footer Only)
           ==================================================================== */}
-      <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 border-b border-[#E8D4C4]">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 lg:gap-8">
-          
-          {/* Left: Newsletter Heading & Subtext */}
-          <div className="shrink-0 max-w-sm">
-            <h3 className="text-[15px] sm:text-[16px] font-semibold text-[#251E1B] tracking-tight">
-              Join Our Newsletter Now!
-            </h3>
-            <p className="text-[11.5px] sm:text-[12px] text-[#635750] mt-0.5 leading-snug">
-              Be the first to know about new designs, events, and more!
-            </p>
-          </div>
+      {isFull && (
+        <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 border-b border-[#E8D4C4]">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 lg:gap-8">
+            
+            {/* Left: Newsletter Heading & Subtext */}
+            <div className="shrink-0 max-w-sm">
+              <h3 className="text-[15px] sm:text-[16px] font-semibold text-[#251E1B] tracking-tight">
+                Join Our Newsletter Now!
+              </h3>
+              <p className="text-[11.5px] sm:text-[12px] text-[#635750] mt-0.5 leading-snug">
+                Be the first to know about new designs, events, and more!
+              </p>
+            </div>
 
-          {/* Center: Email Input Field with Right Arrow Submit Icon */}
-          <div className="flex-1 max-w-md w-full">
-            <form onSubmit={handleSubscribe} className="relative flex items-center">
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Enter Your Email"
-                className="w-full bg-white border border-[#E0AFA0] focus:border-[#D16750] text-[12.5px] text-[#251E1B] placeholder:text-[#A3928B] pl-4 pr-11 py-2 rounded-md outline-none transition-colors shadow-2xs"
-                required
-              />
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                aria-label="Submit Newsletter Email"
-                className="absolute right-2 p-1.5 text-[#D16750] hover:text-[#B64F39] hover:translate-x-0.5 transition-all cursor-pointer disabled:opacity-50"
+            {/* Center: Email Input Field with Right Arrow Submit Icon */}
+            <div className="flex-1 max-w-md w-full">
+              <form onSubmit={handleSubscribe} className="relative flex items-center">
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Enter Your Email"
+                  className="w-full bg-white border border-[#E0AFA0] focus:border-[#D16750] text-[12.5px] text-[#251E1B] placeholder:text-[#A3928B] pl-4 pr-11 py-2 rounded-md outline-none transition-colors shadow-2xs"
+                  required
+                />
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  aria-label="Submit Newsletter Email"
+                  className="absolute right-2 p-1.5 text-[#D16750] hover:text-[#B64F39] hover:translate-x-0.5 transition-all cursor-pointer disabled:opacity-50"
+                >
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </form>
+            </div>
+
+            {/* Right: Phone & Email Contact Info (Desktop only; on mobile it sits under accordions) */}
+            <div className="hidden lg:flex flex-wrap sm:flex-nowrap items-center gap-6 sm:gap-8 shrink-0">
+              {/* Call Us */}
+              <a
+                href="tel:+919876543210"
+                className="flex items-center gap-2.5 text-[#251E1B] hover:text-[#D16750] transition-colors group"
               >
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </form>
+                <div className="p-1 rounded-full text-[#D16750]">
+                  <Phone className="w-4 h-4" />
+                </div>
+                <div className="flex flex-col text-left leading-tight">
+                  <span className="text-[11px] text-[#786B64]">Call Us</span>
+                  <span className="text-[12.5px] font-medium tracking-tight text-[#251E1B] group-hover:text-[#D16750] transition-colors">
+                    +91 98765 43210
+                  </span>
+                </div>
+              </a>
+
+              {/* Email Us */}
+              <a
+                href="mailto:care@jewelsecstasy.com"
+                className="flex items-center gap-2.5 text-[#251E1B] hover:text-[#D16750] transition-colors group"
+              >
+                <div className="p-1 rounded-full text-[#D16750]">
+                  <Mail className="w-4 h-4" />
+                </div>
+                <div className="flex flex-col text-left leading-tight">
+                  <span className="text-[11px] text-[#786B64]">Email Us</span>
+                  <span className="text-[12.5px] font-medium tracking-tight text-[#251E1B] group-hover:text-[#D16750] transition-colors">
+                    care@jewelsecstasy.com
+                  </span>
+                </div>
+              </a>
+            </div>
+
           </div>
-
-          {/* Right: Phone & Email Contact Info */}
-          <div className="flex flex-wrap sm:flex-nowrap items-center gap-6 sm:gap-8 shrink-0">
-            {/* Call Us */}
-            <a
-              href="tel:+919876543210"
-              className="flex items-center gap-2.5 text-[#251E1B] hover:text-[#D16750] transition-colors group"
-            >
-              <div className="p-1 rounded-full text-[#D16750]">
-                <Phone className="w-4 h-4" />
-              </div>
-              <div className="flex flex-col text-left leading-tight">
-                <span className="text-[11px] text-[#786B64]">Call Us</span>
-                <span className="text-[12.5px] font-medium tracking-tight text-[#251E1B] group-hover:text-[#D16750] transition-colors">
-                  +91 98765 43210
-                </span>
-              </div>
-            </a>
-
-            {/* Email Us */}
-            <a
-              href="mailto:care@jewelsecstasy.com"
-              className="flex items-center gap-2.5 text-[#251E1B] hover:text-[#D16750] transition-colors group"
-            >
-              <div className="p-1 rounded-full text-[#D16750]">
-                <Mail className="w-4 h-4" />
-              </div>
-              <div className="flex flex-col text-left leading-tight">
-                <span className="text-[11px] text-[#786B64]">Email Us</span>
-                <span className="text-[12.5px] font-medium tracking-tight text-[#251E1B] group-hover:text-[#D16750] transition-colors">
-                  care@jewelsecstasy.com
-                </span>
-              </div>
-            </a>
-          </div>
-
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* ====================================================================
-          SECTION B: SIX-COLUMN FOOTER NAVIGATION
+          SECTION B: FOOTER NAVIGATION (Mobile Accordions / Desktop 6-Column Grid)
           ==================================================================== */}
-      <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-x-6 gap-y-8">
+      <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-8">
+        
+        {/* Mobile Accordions (Matching Screenshot 1 Joyalukkas Reference) */}
+        <div className="lg:hidden border-t border-b border-[#E8D4C4] -mx-4 sm:mx-0">
+          {navColumns.map((col) => {
+            const isOpen = openAccordion === col.id;
+            return (
+              <div key={col.id} className="border-b border-[#E8D4C4] last:border-b-0">
+                <button
+                  type="button"
+                  onClick={() => toggleAccordion(col.id)}
+                  className="w-full py-3 px-4 flex items-center justify-between text-left text-[13.5px] font-medium text-[#1F1A17] hover:text-[#D16750] transition-colors focus:outline-none"
+                  aria-expanded={isOpen}
+                >
+                  <span>{col.title}</span>
+                  <ChevronDown
+                    className={cn(
+                      "w-4 h-4 text-[#841319] transition-transform duration-200",
+                      isOpen ? "rotate-180" : "-rotate-90"
+                    )}
+                  />
+                </button>
+                {isOpen && (
+                  <ul className="pb-3 px-4 space-y-2 text-[12px] text-[#554B46] bg-[#FAF5EE]">
+                    {col.links.map((link, idx) => (
+                      <li key={idx}>
+                        <Link
+                          href={link.href}
+                          className="hover:text-[#D16750] transition-colors inline-block"
+                        >
+                          {link.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Mobile Contact & Help Desk Info (Directly below accordions, matching Reference) */}
+        <div className="lg:hidden py-5 space-y-4 border-b border-[#E8D4C4]">
+          {/* Side-by-side Call Us & Email Us cards */}
+          <div className="grid grid-cols-2 gap-2 sm:gap-2.5 min-w-0">
+            <a
+              href="tel:+919876543210"
+              className="flex items-center gap-1.5 sm:gap-2 p-2 sm:p-2.5 rounded-lg border border-[#E8D4C4] bg-white text-[#251E1B] min-w-0"
+            >
+              <Phone className="w-4 h-4 text-[#841319] shrink-0" />
+              <div className="flex flex-col text-left leading-tight min-w-0 flex-1">
+                <span className="text-[9.5px] sm:text-[10px] text-[#786B64]">Call Us</span>
+                <span className="text-[10.5px] sm:text-[11px] font-medium text-[#841319] truncate block max-w-full">+91 98765 43210</span>
+              </div>
+            </a>
+            <a
+              href="mailto:care@jewelsecstasy.com"
+              className="flex items-center gap-1.5 sm:gap-2 p-2 sm:p-2.5 rounded-lg border border-[#E8D4C4] bg-white text-[#251E1B] min-w-0"
+            >
+              <Mail className="w-4 h-4 text-[#841319] shrink-0" />
+              <div className="flex flex-col text-left leading-tight min-w-0 flex-1">
+                <span className="text-[9.5px] sm:text-[10px] text-[#786B64]">Email Us</span>
+                <span className="text-[10.5px] sm:text-[11px] font-medium text-[#841319] truncate block max-w-full">care@jewelsecstasy.com</span>
+              </div>
+            </a>
+          </div>
+
+          {/* Help Desk Info */}
+          <div>
+            <h4 className="text-[13.5px] font-semibold text-[#1F1A17] mb-1.5">Help Desk</h4>
+            <div className="text-[11.5px] text-[#554B46] space-y-1">
+              <p>Ph: +91 98765 43210</p>
+              <p className="text-[10.5px] text-[#756A63]">(Mon To Saturday 10AM-6:30PM)</p>
+              <p className="pt-0.5">
+                General: <a href="mailto:care@jewelsecstasy.com" className="text-[#841319] underline">care@jewelsecstasy.com</a>
+              </p>
+              <p>
+                Corporate: <a href="mailto:corporate@jewelsecstasy.com" className="text-[#841319] underline">corporate@jewelsecstasy.com</a>
+              </p>
+            </div>
+          </div>
+
+          {/* Contact Us & Find a Store Buttons */}
+          <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+            <Link
+              href="/contact"
+              className="flex-1 min-w-0 py-1.5 text-center text-[11.5px] font-medium text-[#841319] border border-[#841319] rounded hover:bg-[#841319] hover:text-white transition-colors truncate"
+            >
+              Contact us
+            </Link>
+            <Link
+              href="/contact"
+              className="flex-1 min-w-0 py-1.5 text-center text-[11.5px] font-medium text-[#841319] border border-[#841319] rounded hover:bg-[#841319] hover:text-white transition-colors truncate"
+            >
+              Find a Store
+            </Link>
+          </div>
+
+          {/* Social Media Icons Row */}
+          <div className="flex items-center gap-2.5 pt-1">
+            <span aria-label="Facebook" className="w-7 h-7 rounded-full bg-[#EFA992] flex items-center justify-center">
+              <SocialFacebook />
+            </span>
+            <span aria-label="Instagram" className="w-7 h-7 rounded-full bg-[#EFA992] flex items-center justify-center">
+              <SocialInstagram />
+            </span>
+            <span aria-label="X Twitter" className="w-7 h-7 rounded-full bg-[#EFA992] flex items-center justify-center">
+              <SocialXTwitter />
+            </span>
+            <span aria-label="WhatsApp" className="w-7 h-7 rounded-full bg-[#EFA992] flex items-center justify-center">
+              <SocialWhatsApp />
+            </span>
+          </div>
+        </div>
+
+        {/* Desktop Six-Column Grid (Preserved 100% for Desktop Viewports) */}
+        <div className="hidden lg:grid lg:grid-cols-6 gap-x-6 gap-y-8">
           
           {/* Columns 1 - 5 */}
           {navColumns.map((col) => (
@@ -384,240 +552,242 @@ export function JoyalukkasFooter({ locale }: JoyalukkasFooterProps) {
       </section>
 
       {/* ====================================================================
-          SECTION D: SEO CONTENT AREA (Exact Reference Headings & Paragraphs)
+          SECTION D: SEO CONTENT AREA (Full Footer Only)
           ==================================================================== */}
-      <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 text-[11px] sm:text-[11.5px] text-[#4F4744] leading-relaxed">
-        
-        {/* 1. Buy Jewellery Online From Jewels Ecstasy */}
-        <div className="mb-4.5">
-          <h4 className="text-[12.5px] sm:text-[13px] font-semibold text-[#251E1B] tracking-tight mb-1">
-            Buy Jewellery Online From Jewels Ecstasy
-          </h4>
-          <p>
-            Jewels Ecstasy is a premium shopping destination for gold and diamond jewellery dedicated to embellishing your everyday moments and milestones with elegance. We specialise in crafting diverse jewellery pieces suitable for men, women, and children of all ages. Incorporating glamour and sophistication, our jewellery adds finesse to any occasion, be it for regular use or special events.
-          </p>
-        </div>
-
-        {/* 2. Shop Latest Jewellery Designs for Every Occasion */}
-        <div className="mb-4.5">
-          <h4 className="text-[12.5px] sm:text-[13px] font-semibold text-[#251E1B] tracking-tight mb-1">
-            Shop Latest Jewellery Designs for Every Occasion
-          </h4>
-          <p>
-            Our <strong className="font-semibold text-[#251E1B]">latest jewellery designs</strong>, available at our online and offline stores, are crafted to perfection, so you can discover their timeless elegance. Whether it is your wedding day, birthday party, or corporate event, our jewellery collections, available both at our online and offline jewellery stores, includes a range of different styles that have been imagined and brought to life with intricate detailing.
-          </p>
-        </div>
-
-        {/* 3. Purchase Exquisite Jewellery from Our Assorted Brands */}
-        <div className="mb-4.5">
-          <h4 className="text-[12.5px] sm:text-[13px] font-semibold text-[#251E1B] tracking-tight mb-1">
-            Purchase Exquisite Jewellery from Our Assorted Brands
-          </h4>
-          <p>
-            We take great pride in the exclusive collection of brands we house, each with its unique design, aimed at raising your special day&apos;s charm, thereby making it more memorable. Some of our major brands include Sita Kalyanam, Yuva, Pride, Ratna, Apurva, Eleganza, Veda, and Li&apos;l Joy, among others.
-          </p>
-        </div>
-
-        {/* 4. Explore Exquisite Jewellery from Our Wide-ranging Brands */}
-        <div className="mb-4.5">
-          <h4 className="text-[12.5px] sm:text-[13px] font-semibold text-[#251E1B] tracking-tight mb-1">
-            Explore Exquisite Jewellery from Our Wide-ranging Brands
-          </h4>
-          <p className="mb-2">
-            Our brands, each having a distinct motif, showcase the wide range of designs that cater to varied tastes:
-          </p>
-          <ul className="list-disc pl-5 space-y-1 text-[11px] sm:text-[11.5px] marker:text-[#4F4744]">
-            <li>
-              <strong className="font-semibold text-[#251E1B]">Yuva:</strong> Featuring artistic 18KT gold pieces, Yuva connects with the lively, youthful generation through innovative jewellery designs symbolising daily life and emotions.
-            </li>
-            <li>
-              <strong className="font-semibold text-[#251E1B]">Sita Kalyanam:</strong> This brand&apos;s collection encapsulates Indian wedding traditions and the legendary love story of Lord Ram and Sita, as mentioned in the epic Ramayana.
-            </li>
-            <li>
-              <strong className="font-semibold text-[#251E1B]">Pride:</strong> Pride presents meticulously cut diamond jewellery that adds a bold, stylish edge to any attire.
-            </li>
-            <li>
-              <strong className="font-semibold text-[#251E1B]">Veda:</strong> Crafted after deriving inspiration from ancient temples, the Veda collection exemplifies the grandiosity of Jewels Ecstasy with research-driven, intricately designed pieces.
-            </li>
-            <li>
-              <strong className="font-semibold text-[#251E1B]">Ratna:</strong> Flaunting an assortment of traditional and contemporary designs crafted from 22 KT and premium gemstones, Ratna is a reflection of the adept craftsmanship of India&apos;s top designers and artisans.
-            </li>
-            <li>
-              <strong className="font-semibold text-[#251E1B]">Apurva:</strong> Drawing inspiration from the contemporary heroine, Apurva presents a collection of ethno-contemporary designs that sync with today&apos;s women&apos;s personas.
-            </li>
-            <li>
-              <strong className="font-semibold text-[#251E1B]">Eleganza:</strong> This collection signifies royal women&apos;s admiration for pristine, uncut diamond jewellery. Enlightened with the most exquisite uncut diamonds onboard 22 KT, the Eleganza collection is truly upscale.
-            </li>
-            <li>
-              <strong className="font-semibold text-[#251E1B]">Li&apos;l Joy:</strong> Showcasing alluring collections for children, Li&apos;l Joy presents delightful, stylish designs influenced by popular cartoons and the mesmerising beauty of nature.
-            </li>
-          </ul>
-          <p className="mt-2">
-            Each brand strives to enhance your inner radiance and distinguish your persona, adding considerable charm and relevance to your special occasion.
-          </p>
-        </div>
-
-        {/* 5. Wedding Collection */}
-        <div className="mb-4.5">
-          <h4 className="text-[12.5px] sm:text-[13px] font-semibold text-[#251E1B] tracking-tight mb-1">
-            Wedding Collection
-          </h4>
-          <p>
-            Our wedding collection serves as a reflection of the rich wedding traditions of India. Right from beautifully designed necklaces to elegant rings, we offer a complete <strong className="font-semibold text-[#251E1B]">wedding jewellery</strong> range that not only complements your wedding ensemble but also creates a unique wedding identity.
-          </p>
-        </div>
-
-        {/* 6. Jewels Ecstasy: Your Trusted Online Jewellery Store in India */}
-        <div className="mb-5">
-          <h4 className="text-[12.5px] sm:text-[13px] font-semibold text-[#251E1B] tracking-tight mb-1">
-            Jewels Ecstasy: Your Trusted Online Jewellery Store in India
-          </h4>
-          <p className="mb-2">
-            We firmly believe in earning the trust of our customers, and our highly transparent dealings are a testament to that belief. We strive to provide our customers with the best online jewellery shopping experience.
-          </p>
-          <p className="mb-2 font-medium text-[#251E1B]">
-            We offer you Exclusive Features of Jewels Ecstasy that differentiate us from others in the market :
-          </p>
-          <ul className="list-disc pl-5 space-y-1 text-[11px] sm:text-[11.5px] marker:text-[#4F4744]">
-            <li>
-              <strong className="font-semibold text-[#251E1B]">Easy Exchange:</strong> You can easily exchange your purchase from any of our showrooms across the globe.
-            </li>
-            <li>
-              <strong className="font-semibold text-[#251E1B]">Certified Jewellery:</strong> Quality is our priority. We provide certified jewellery, offering you nothing but the most authentic and top-quality products.
-            </li>
-            <li>
-              <strong className="font-semibold text-[#251E1B]">14 Days Return:</strong> If not satisfied with a product, we facilitate a 14-day return policy.
-            </li>
-            <li>
-              <strong className="font-semibold text-[#251E1B]">Lifetime Product Service:</strong> We offer a lifetime product service to ensure that your jewellery retains its charm forever.
-            </li>
-            <li>
-              <strong className="font-semibold text-[#251E1B]">200+ Showrooms:</strong> Along with our online jewellery store, we serve our customers globally. Wherever you are, find a Jewels Ecstasy showroom near you.
-            </li>
-          </ul>
-          <p className="mt-2.5">
-            With Jewels Ecstasy, you can raise your style quotient and cherish the joy of exclusive gold, diamond, and platinum jewellery designs and outstanding quality – every day, every moment!
-          </p>
-        </div>
-
-        {/* 7. Our Popular Jewellery Collections (Horizontal Category Lists with Dividers) */}
-        <div className="pt-4 border-t border-[#E8D4C4] space-y-2.5">
-          <h4 className="text-[12.5px] sm:text-[13px] font-semibold text-[#251E1B] tracking-tight mb-2">
-            Our Popular Jewellery Collections
-          </h4>
-
-          {/* Men's Jewellery */}
-          <div className="text-[11px] leading-relaxed">
-            <strong className="font-semibold text-[#251E1B]">Men&apos;s Jewellery</strong> -{" "}
-            <Link href="/categories/rings" className="hover:text-[#D16750]">Men&apos;s Rings</Link>
-            <span className="text-[#B3A196] mx-1.5">|</span>
-            <Link href="/categories/bangles" className="hover:text-[#D16750]">Men&apos;s Bangles &amp; Bracelets</Link>
-            <span className="text-[#B3A196] mx-1.5">|</span>
-            <Link href="/categories/pendants" className="hover:text-[#D16750]">Men&apos;s Pendants</Link>
-            <span className="text-[#B3A196] mx-1.5">|</span>
-            <Link href="/categories/gold-jewellery" className="hover:text-[#D16750]">Men&apos;s Chains</Link>
-            <span className="text-[#B3A196] mx-1.5">|</span>
-            <Link href="/categories/earrings" className="hover:text-[#D16750]">Men&apos;s Earrings</Link>
+      {isFull && (
+        <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 text-[11px] sm:text-[11.5px] text-[#4F4744] leading-relaxed">
+          
+          {/* 1. Buy Jewellery Online From Jewels Ecstasy */}
+          <div className="mb-4.5">
+            <h4 className="text-[12.5px] sm:text-[13px] font-semibold text-[#251E1B] tracking-tight mb-1">
+              Buy Jewellery Online From Jewels Ecstasy
+            </h4>
+            <p>
+              Jewels Ecstasy is a premium shopping destination for gold and diamond jewellery dedicated to embellishing your everyday moments and milestones with elegance. We specialise in crafting diverse jewellery pieces suitable for men, women, and children of all ages. Incorporating glamour and sophistication, our jewellery adds finesse to any occasion, be it for regular use or special events.
+            </p>
           </div>
 
-          {/* Kid's Jewellery */}
-          <div className="text-[11px] leading-relaxed">
-            <strong className="font-semibold text-[#251E1B]">Kid&apos;s Jewellery</strong> -{" "}
-            <Link href="/categories/earrings" className="hover:text-[#D16750]">Kid&apos;s Earrings</Link>
-            <span className="text-[#B3A196] mx-1.5">|</span>
-            <Link href="/categories/pendants" className="hover:text-[#D16750]">Kid&apos;s Pendants</Link>
-            <span className="text-[#B3A196] mx-1.5">|</span>
-            <Link href="/categories/bangles" className="hover:text-[#D16750]">Kid&apos;s Bangles &amp; Bracelets</Link>
-            <span className="text-[#B3A196] mx-1.5">|</span>
-            <Link href="/categories/rings" className="hover:text-[#D16750]">Kid&apos;s Rings</Link>
-            <span className="text-[#B3A196] mx-1.5">|</span>
-            <Link href="/categories/gold-jewellery" className="hover:text-[#D16750]">Kid&apos;s Chains</Link>
+          {/* 2. Shop Latest Jewellery Designs for Every Occasion */}
+          <div className="mb-4.5">
+            <h4 className="text-[12.5px] sm:text-[13px] font-semibold text-[#251E1B] tracking-tight mb-1">
+              Shop Latest Jewellery Designs for Every Occasion
+            </h4>
+            <p>
+              Our <strong className="font-semibold text-[#251E1B]">latest jewellery designs</strong>, available at our online and offline stores, are crafted to perfection, so you can discover their timeless elegance. Whether it is your wedding day, birthday party, or corporate event, our jewellery collections, available both at our online and offline jewellery stores, includes a range of different styles that have been imagined and brought to life with intricate detailing.
+            </p>
           </div>
 
-          {/* Diamond Jewellery */}
-          <div className="text-[11px] leading-relaxed">
-            <strong className="font-semibold text-[#251E1B]">Diamond Jewellery</strong> -{" "}
-            <Link href="/categories/diamond-jewellery" className="hover:text-[#D16750]">Diamond Earrings</Link>
-            <span className="text-[#B3A196] mx-1.5">|</span>
-            <Link href="/categories/pendants" className="hover:text-[#D16750]">Diamond Pendants</Link>
-            <span className="text-[#B3A196] mx-1.5">|</span>
-            <Link href="/categories/rings" className="hover:text-[#D16750]">Diamond Rings</Link>
-            <span className="text-[#B3A196] mx-1.5">|</span>
-            <Link href="/categories/diamond-jewellery" className="hover:text-[#D16750]">Diamond Nosepins</Link>
-            <span className="text-[#B3A196] mx-1.5">|</span>
-            <Link href="/categories/bangles" className="hover:text-[#D16750]">Diamond Bangles &amp; Bracelets</Link>
-            <span className="text-[#B3A196] mx-1.5">|</span>
-            <Link href="/categories/jewellery-sets" className="hover:text-[#D16750]">Diamond Jewellery Sets</Link>
-            <span className="text-[#B3A196] mx-1.5">|</span>
-            <Link href="/categories/mangalsutra" className="hover:text-[#D16750]">Diamond Mangalsutras</Link>
-            <span className="text-[#B3A196] mx-1.5">|</span>
-            <Link href="/categories/necklaces" className="hover:text-[#D16750]">Diamond Necklaces</Link>
+          {/* 3. Purchase Exquisite Jewellery from Our Assorted Brands */}
+          <div className="mb-4.5">
+            <h4 className="text-[12.5px] sm:text-[13px] font-semibold text-[#251E1B] tracking-tight mb-1">
+              Purchase Exquisite Jewellery from Our Assorted Brands
+            </h4>
+            <p>
+              We take great pride in the exclusive collection of brands we house, each with its unique design, aimed at raising your special day&apos;s charm, thereby making it more memorable. Some of our major brands include Sita Kalyanam, Yuva, Pride, Ratna, Apurva, Eleganza, Veda, and Li&apos;l Joy, among others.
+            </p>
           </div>
 
-          {/* Gold Jewellery */}
-          <div className="text-[11px] leading-relaxed">
-            <strong className="font-semibold text-[#251E1B]">Gold Jewellery</strong> -{" "}
-            <Link href="/categories/earrings" className="hover:text-[#D16750]">Gold Earrings</Link>
-            <span className="text-[#B3A196] mx-1.5">|</span>
-            <Link href="/categories/pendants" className="hover:text-[#D16750]">Gold Pendants</Link>
-            <span className="text-[#B3A196] mx-1.5">|</span>
-            <Link href="/categories/rings" className="hover:text-[#D16750]">Gold Rings</Link>
-            <span className="text-[#B3A196] mx-1.5">|</span>
-            <Link href="/categories/gold-jewellery" className="hover:text-[#D16750]">Gold Nosepins</Link>
-            <span className="text-[#B3A196] mx-1.5">|</span>
-            <Link href="/categories/bangles" className="hover:text-[#D16750]">Gold Bangles &amp; Bracelets</Link>
-            <span className="text-[#B3A196] mx-1.5">|</span>
-            <Link href="/categories/gold-jewellery" className="hover:text-[#D16750]">Gold Chains</Link>
-            <span className="text-[#B3A196] mx-1.5">|</span>
-            <Link href="/categories/jewellery-sets" className="hover:text-[#D16750]">Gold Jewellery Sets</Link>
-            <span className="text-[#B3A196] mx-1.5">|</span>
-            <Link href="/categories/mangalsutra" className="hover:text-[#D16750]">Gold Mangalsutras</Link>
-            <span className="text-[#B3A196] mx-1.5">|</span>
-            <Link href="/categories/necklaces" className="hover:text-[#D16750]">Gold Necklaces</Link>
-            <span className="text-[#B3A196] mx-1.5">|</span>
-            <Link href="/categories/gold-jewellery" className="hover:text-[#D16750]">Gold Sindoor Box</Link>
+          {/* 4. Explore Exquisite Jewellery from Our Wide-ranging Brands */}
+          <div className="mb-4.5">
+            <h4 className="text-[12.5px] sm:text-[13px] font-semibold text-[#251E1B] tracking-tight mb-1">
+              Explore Exquisite Jewellery from Our Wide-ranging Brands
+            </h4>
+            <p className="mb-2">
+              Our brands, each having a distinct motif, showcase the wide range of designs that cater to varied tastes:
+            </p>
+            <ul className="list-disc pl-5 space-y-1 text-[11px] sm:text-[11.5px] marker:text-[#4F4744]">
+              <li>
+                <strong className="font-semibold text-[#251E1B]">Yuva:</strong> Featuring artistic 18KT gold pieces, Yuva connects with the lively, youthful generation through innovative jewellery designs symbolising daily life and emotions.
+              </li>
+              <li>
+                <strong className="font-semibold text-[#251E1B]">Sita Kalyanam:</strong> This brand&apos;s collection encapsulates Indian wedding traditions and the legendary love story of Lord Ram and Sita, as mentioned in the epic Ramayana.
+              </li>
+              <li>
+                <strong className="font-semibold text-[#251E1B]">Pride:</strong> Pride presents meticulously cut diamond jewellery that adds a bold, stylish edge to any attire.
+              </li>
+              <li>
+                <strong className="font-semibold text-[#251E1B]">Veda:</strong> Crafted after deriving inspiration from ancient temples, the Veda collection exemplifies the grandiosity of Jewels Ecstasy with research-driven, intricately designed pieces.
+              </li>
+              <li>
+                <strong className="font-semibold text-[#251E1B]">Ratna:</strong> Flaunting an assortment of traditional and contemporary designs crafted from 22 KT and premium gemstones, Ratna is a reflection of the adept craftsmanship of India&apos;s top designers and artisans.
+              </li>
+              <li>
+                <strong className="font-semibold text-[#251E1B]">Apurva:</strong> Drawing inspiration from the contemporary heroine, Apurva presents a collection of ethno-contemporary designs that sync with today&apos;s women&apos;s personas.
+              </li>
+              <li>
+                <strong className="font-semibold text-[#251E1B]">Eleganza:</strong> This collection signifies royal women&apos;s admiration for pristine, uncut diamond jewellery. Enlightened with the most exquisite uncut diamonds onboard 22 KT, the Eleganza collection is truly upscale.
+              </li>
+              <li>
+                <strong className="font-semibold text-[#251E1B]">Li&apos;l Joy:</strong> Showcasing alluring collections for children, Li&apos;l Joy presents delightful, stylish designs influenced by popular cartoons and the mesmerising beauty of nature.
+              </li>
+            </ul>
+            <p className="mt-2">
+              Each brand strives to enhance your inner radiance and distinguish your persona, adding considerable charm and relevance to your special occasion.
+            </p>
           </div>
 
-          {/* Platinum Jewellery */}
-          <div className="text-[11px] leading-relaxed">
-            <strong className="font-semibold text-[#251E1B]">Platinum Jewellery</strong> -{" "}
-            <Link href="/categories/earrings" className="hover:text-[#D16750]">Platinum Earrings</Link>
-            <span className="text-[#B3A196] mx-1.5">|</span>
-            <Link href="/categories/rings" className="hover:text-[#D16750]">Platinum Rings</Link>
-            <span className="text-[#B3A196] mx-1.5">|</span>
-            <Link href="/categories/bangles" className="hover:text-[#D16750]">Platinum Bangles &amp; Bracelets</Link>
-            <span className="text-[#B3A196] mx-1.5">|</span>
-            <Link href="/categories/gold-jewellery" className="hover:text-[#D16750]">Platinum Chains</Link>
-            <span className="text-[#B3A196] mx-1.5">|</span>
-            <Link href="/categories/necklaces" className="hover:text-[#D16750]">Platinum Necklaces</Link>
+          {/* 5. Wedding Collection */}
+          <div className="mb-4.5">
+            <h4 className="text-[12.5px] sm:text-[13px] font-semibold text-[#251E1B] tracking-tight mb-1">
+              Wedding Collection
+            </h4>
+            <p>
+              Our wedding collection serves as a reflection of the rich wedding traditions of India. Right from beautifully designed necklaces to elegant rings, we offer a complete <strong className="font-semibold text-[#251E1B]">wedding jewellery</strong> range that not only complements your wedding ensemble but also creates a unique wedding identity.
+            </p>
           </div>
 
-          {/* Silver Jewellery */}
-          <div className="text-[11px] leading-relaxed">
-            <strong className="font-semibold text-[#251E1B]">Silver Jewellery</strong> -{" "}
-            <Link href="/categories/bangles" className="hover:text-[#D16750]">Silver Bangles &amp; Bracelets</Link>
-            <span className="text-[#B3A196] mx-1.5">|</span>
-            <Link href="/categories/jewellery-sets" className="hover:text-[#D16750]">Silver Jewellery Sets</Link>
-            <span className="text-[#B3A196] mx-1.5">|</span>
-            <Link href="/categories/gold-jewellery" className="hover:text-[#D16750]">Silver Sindoor Box</Link>
+          {/* 6. Jewels Ecstasy: Your Trusted Online Jewellery Store in India */}
+          <div className="mb-5">
+            <h4 className="text-[12.5px] sm:text-[13px] font-semibold text-[#251E1B] tracking-tight mb-1">
+              Jewels Ecstasy: Your Trusted Online Jewellery Store in India
+            </h4>
+            <p className="mb-2">
+              We firmly believe in earning the trust of our customers, and our highly transparent dealings are a testament to that belief. We strive to provide our customers with the best online jewellery shopping experience.
+            </p>
+            <p className="mb-2 font-medium text-[#251E1B]">
+              We offer you Exclusive Features of Jewels Ecstasy that differentiate us from others in the market :
+            </p>
+            <ul className="list-disc pl-5 space-y-1 text-[11px] sm:text-[11.5px] marker:text-[#4F4744]">
+              <li>
+                <strong className="font-semibold text-[#251E1B]">Easy Exchange:</strong> You can easily exchange your purchase from any of our showrooms across the globe.
+              </li>
+              <li>
+                <strong className="font-semibold text-[#251E1B]">Certified Jewellery:</strong> Quality is our priority. We provide certified jewellery, offering you nothing but the most authentic and top-quality products.
+              </li>
+              <li>
+                <strong className="font-semibold text-[#251E1B]">14 Days Return:</strong> If not satisfied with a product, we facilitate a 14-day return policy.
+              </li>
+              <li>
+                <strong className="font-semibold text-[#251E1B]">Lifetime Product Service:</strong> We offer a lifetime product service to ensure that your jewellery retains its charm forever.
+              </li>
+              <li>
+                <strong className="font-semibold text-[#251E1B]">200+ Showrooms:</strong> Along with our online jewellery store, we serve our customers globally. Wherever you are, find a Jewels Ecstasy showroom near you.
+              </li>
+            </ul>
+            <p className="mt-2.5">
+              With Jewels Ecstasy, you can raise your style quotient and cherish the joy of exclusive gold, diamond, and platinum jewellery designs and outstanding quality – every day, every moment!
+            </p>
           </div>
 
-        </div>
+          {/* 7. Our Popular Jewellery Collections (Horizontal Category Lists with Dividers) */}
+          <div className="pt-4 border-t border-[#E8D4C4] space-y-2.5">
+            <h4 className="text-[12.5px] sm:text-[13px] font-semibold text-[#251E1B] tracking-tight mb-2">
+              Our Popular Jewellery Collections
+            </h4>
 
-      </section>
+            {/* Men's Jewellery */}
+            <div className="text-[11px] leading-relaxed">
+              <strong className="font-semibold text-[#251E1B]">Men&apos;s Jewellery</strong> -{" "}
+              <Link href="/categories/rings" className="hover:text-[#D16750]">Men&apos;s Rings</Link>
+              <span className="text-[#B3A196] mx-1.5">|</span>
+              <Link href="/categories/bangles" className="hover:text-[#D16750]">Men&apos;s Bangles &amp; Bracelets</Link>
+              <span className="text-[#B3A196] mx-1.5">|</span>
+              <Link href="/categories/pendants" className="hover:text-[#D16750]">Men&apos;s Pendants</Link>
+              <span className="text-[#B3A196] mx-1.5">|</span>
+              <Link href="/categories/gold-jewellery" className="hover:text-[#D16750]">Men&apos;s Chains</Link>
+              <span className="text-[#B3A196] mx-1.5">|</span>
+              <Link href="/categories/earrings" className="hover:text-[#D16750]">Men&apos;s Earrings</Link>
+            </div>
+
+            {/* Kid's Jewellery */}
+            <div className="text-[11px] leading-relaxed">
+              <strong className="font-semibold text-[#251E1B]">Kid&apos;s Jewellery</strong> -{" "}
+              <Link href="/categories/earrings" className="hover:text-[#D16750]">Kid&apos;s Earrings</Link>
+              <span className="text-[#B3A196] mx-1.5">|</span>
+              <Link href="/categories/pendants" className="hover:text-[#D16750]">Kid&apos;s Pendants</Link>
+              <span className="text-[#B3A196] mx-1.5">|</span>
+              <Link href="/categories/bangles" className="hover:text-[#D16750]">Kid&apos;s Bangles &amp; Bracelets</Link>
+              <span className="text-[#B3A196] mx-1.5">|</span>
+              <Link href="/categories/rings" className="hover:text-[#D16750]">Kid&apos;s Rings</Link>
+              <span className="text-[#B3A196] mx-1.5">|</span>
+              <Link href="/categories/gold-jewellery" className="hover:text-[#D16750]">Kid&apos;s Chains</Link>
+            </div>
+
+            {/* Diamond Jewellery */}
+            <div className="text-[11px] leading-relaxed">
+              <strong className="font-semibold text-[#251E1B]">Diamond Jewellery</strong> -{" "}
+              <Link href="/categories/diamond-jewellery" className="hover:text-[#D16750]">Diamond Earrings</Link>
+              <span className="text-[#B3A196] mx-1.5">|</span>
+              <Link href="/categories/pendants" className="hover:text-[#D16750]">Diamond Pendants</Link>
+              <span className="text-[#B3A196] mx-1.5">|</span>
+              <Link href="/categories/rings" className="hover:text-[#D16750]">Diamond Rings</Link>
+              <span className="text-[#B3A196] mx-1.5">|</span>
+              <Link href="/categories/diamond-jewellery" className="hover:text-[#D16750]">Diamond Nosepins</Link>
+              <span className="text-[#B3A196] mx-1.5">|</span>
+              <Link href="/categories/bangles" className="hover:text-[#D16750]">Diamond Bangles &amp; Bracelets</Link>
+              <span className="text-[#B3A196] mx-1.5">|</span>
+              <Link href="/categories/jewellery-sets" className="hover:text-[#D16750]">Diamond Jewellery Sets</Link>
+              <span className="text-[#B3A196] mx-1.5">|</span>
+              <Link href="/categories/mangalsutra" className="hover:text-[#D16750]">Diamond Mangalsutras</Link>
+              <span className="text-[#B3A196] mx-1.5">|</span>
+              <Link href="/categories/necklaces" className="hover:text-[#D16750]">Diamond Necklaces</Link>
+            </div>
+
+            {/* Gold Jewellery */}
+            <div className="text-[11px] leading-relaxed">
+              <strong className="font-semibold text-[#251E1B]">Gold Jewellery</strong> -{" "}
+              <Link href="/categories/earrings" className="hover:text-[#D16750]">Gold Earrings</Link>
+              <span className="text-[#B3A196] mx-1.5">|</span>
+              <Link href="/categories/pendants" className="hover:text-[#D16750]">Gold Pendants</Link>
+              <span className="text-[#B3A196] mx-1.5">|</span>
+              <Link href="/categories/rings" className="hover:text-[#D16750]">Gold Rings</Link>
+              <span className="text-[#B3A196] mx-1.5">|</span>
+              <Link href="/categories/gold-jewellery" className="hover:text-[#D16750]">Gold Nosepins</Link>
+              <span className="text-[#B3A196] mx-1.5">|</span>
+              <Link href="/categories/bangles" className="hover:text-[#D16750]">Gold Bangles &amp; Bracelets</Link>
+              <span className="text-[#B3A196] mx-1.5">|</span>
+              <Link href="/categories/gold-jewellery" className="hover:text-[#D16750]">Gold Chains</Link>
+              <span className="text-[#B3A196] mx-1.5">|</span>
+              <Link href="/categories/jewellery-sets" className="hover:text-[#D16750]">Gold Jewellery Sets</Link>
+              <span className="text-[#B3A196] mx-1.5">|</span>
+              <Link href="/categories/mangalsutra" className="hover:text-[#D16750]">Gold Mangalsutras</Link>
+              <span className="text-[#B3A196] mx-1.5">|</span>
+              <Link href="/categories/necklaces" className="hover:text-[#D16750]">Gold Necklaces</Link>
+              <span className="text-[#B3A196] mx-1.5">|</span>
+              <Link href="/categories/gold-jewellery" className="hover:text-[#D16750]">Gold Sindoor Box</Link>
+            </div>
+
+            {/* Platinum Jewellery */}
+            <div className="text-[11px] leading-relaxed">
+              <strong className="font-semibold text-[#251E1B]">Platinum Jewellery</strong> -{" "}
+              <Link href="/categories/earrings" className="hover:text-[#D16750]">Platinum Earrings</Link>
+              <span className="text-[#B3A196] mx-1.5">|</span>
+              <Link href="/categories/rings" className="hover:text-[#D16750]">Platinum Rings</Link>
+              <span className="text-[#B3A196] mx-1.5">|</span>
+              <Link href="/categories/bangles" className="hover:text-[#D16750]">Platinum Bangles &amp; Bracelets</Link>
+              <span className="text-[#B3A196] mx-1.5">|</span>
+              <Link href="/categories/gold-jewellery" className="hover:text-[#D16750]">Platinum Chains</Link>
+              <span className="text-[#B3A196] mx-1.5">|</span>
+              <Link href="/categories/necklaces" className="hover:text-[#D16750]">Platinum Necklaces</Link>
+            </div>
+
+            {/* Silver Jewellery */}
+            <div className="text-[11px] leading-relaxed">
+              <strong className="font-semibold text-[#251E1B]">Silver Jewellery</strong> -{" "}
+              <Link href="/categories/bangles" className="hover:text-[#D16750]">Silver Bangles &amp; Bracelets</Link>
+              <span className="text-[#B3A196] mx-1.5">|</span>
+              <Link href="/categories/jewellery-sets" className="hover:text-[#D16750]">Silver Jewellery Sets</Link>
+              <span className="text-[#B3A196] mx-1.5">|</span>
+              <Link href="/categories/gold-jewellery" className="hover:text-[#D16750]">Silver Sindoor Box</Link>
+            </div>
+
+          </div>
+
+        </section>
+      )}
 
       {/* ====================================================================
           FLOATING WIDGETS (Matching Reference Bottom Right)
           ==================================================================== */}
-      <div className="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-2.5">
+      <div className="fixed bottom-[4.5rem] right-3 sm:right-6 lg:bottom-6 lg:right-6 z-40 flex flex-col items-end gap-2.5">
         {/* Back To Top Floating Circle Button */}
         <button
           type="button"
           onClick={scrollToTop}
           aria-label="Scroll to top"
-          className="w-10 h-10 rounded-full bg-[#D14F36] hover:bg-[#B83E27] text-white flex items-center justify-center shadow-lg transition-transform hover:scale-105 active:scale-95 cursor-pointer"
+          className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#D14F36] hover:bg-[#B83E27] text-white flex items-center justify-center shadow-lg transition-transform hover:scale-105 active:scale-95 cursor-pointer"
         >
-          <ArrowUp className="w-5 h-5 stroke-[2.5]" />
+          <ArrowUp className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.5]" />
         </button>
 
         {/* "We're Online! How may I help you today?" Floating Bubble */}
@@ -625,9 +795,9 @@ export function JoyalukkasFooter({ locale }: JoyalukkasFooterProps) {
           href="https://wa.me/919876543210"
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-2 bg-white text-[#2B2320] border border-[#E8D4C4] pl-3.5 pr-2 py-1.5 rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-102"
+          className="flex items-center gap-2 bg-white text-[#2B2320] border border-[#E8D4C4] pl-2 sm:pl-3.5 pr-2 py-1.5 rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-102"
         >
-          <span className="text-[11.5px] font-medium leading-tight text-left">
+          <span className="hidden sm:inline text-[11.5px] font-medium leading-tight text-left">
             We&apos;re Online! <br />
             <span className="text-[10px] text-[#7A6E67]">How may I help you today?</span>
           </span>
@@ -639,4 +809,23 @@ export function JoyalukkasFooter({ locale }: JoyalukkasFooterProps) {
 
     </footer>
   );
+}
+
+/**
+ * Standalone compact footer component for category pages, product pages,
+ * search, informational, and policy pages.
+ */
+export function JoyalukkasCompactFooter(
+  props: Omit<JoyalukkasFooterProps, "variant">
+) {
+  return <JoyalukkasFooter {...props} variant="compact" />;
+}
+
+/**
+ * Standalone full footer component dedicated to the storefront homepage.
+ */
+export function JoyalukkasFullFooter(
+  props: Omit<JoyalukkasFooterProps, "variant">
+) {
+  return <JoyalukkasFooter {...props} variant="full" />;
 }

@@ -82,48 +82,36 @@ export function JewelryShopByGender({
     <section
       className={cn(
         "relative w-full bg-[#FAF8F5] select-none transition-colors",
-        // Proper, luxurious vertical section gap
-        "py-14 sm:py-18 md:py-20 lg:py-24 xl:py-28 2xl:py-32",
+        "py-8 sm:py-18 md:py-20 lg:py-24 xl:py-28 2xl:py-32",
         className
       )}
       aria-label="Shop by Gender"
     >
-      <div className="mx-auto w-full max-w-[1285px] xl:max-w-[1440px] 2xl:max-w-[1600px] px-4 sm:px-6 lg:px-8 2xl:px-12">
+      <div className="mx-auto w-full max-w-[1285px] xl:max-w-[1440px] 2xl:max-w-[1600px] px-3 sm:px-6 lg:px-8 2xl:px-12">
         {/* 1. Refined Luxury Section Heading */}
-        <div className="text-center px-4 mb-10 sm:mb-12 md:mb-14 lg:mb-16">
-          {/* Decorative Gold Diamond Ornament with Delicate Flanking Lines */}
-          <div className="flex items-center justify-center gap-3 sm:gap-4 mb-3 sm:mb-3.5">
-            <span
-              className="w-8 sm:w-12 lg:w-16 h-[1px] bg-gradient-to-r from-transparent via-[#C5A059]/40 to-[#8C6018]"
+        <div className="text-center px-4 mb-5 sm:mb-12 md:mb-14 lg:mb-16">
+          {/* Decorative Gold Diamond Ornament with Flanking Lines */}
+          <div className="flex items-center justify-center gap-2.5 sm:gap-3.5 mb-2 sm:mb-3">
+            <span className="w-6 sm:w-12 lg:w-16 h-[1px] bg-[#C5A059]/40" aria-hidden="true" />
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              className="text-[#C5A059]"
               aria-hidden="true"
-            />
-            <div className="relative flex items-center justify-center">
-              <svg
-                viewBox="0 0 24 24"
-                className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-[#8C6018]"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                {/* Traditional Brilliant Faceted Diamond Icon */}
-                <path d="M12 2.5 L21 9 L12 21.5 L3 9 Z" />
-                <path d="M3 9 L21 9" strokeWidth="1.2" />
-                <path d="M7.5 9 L12 21.5 L16.5 9" strokeWidth="1.2" />
-                <path d="M7.5 9 L12 2.5 L16.5 9" strokeWidth="1.2" />
-              </svg>
-            </div>
-            <span
-              className="w-8 sm:w-12 lg:w-16 h-[1px] bg-gradient-to-l from-transparent via-[#C5A059]/40 to-[#8C6018]"
-              aria-hidden="true"
-            />
+            >
+              <path
+                d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"
+                fill="currentColor"
+              />
+            </svg>
+            <span className="w-6 sm:w-12 lg:w-16 h-[1px] bg-[#C5A059]/40" aria-hidden="true" />
           </div>
 
           {/* Editorial Serif Heading */}
           <h2
-            className="text-[26px] sm:text-[30px] md:text-[34px] lg:text-[38px] xl:text-[42px] font-normal text-[#241D1A] leading-[1.2] tracking-[0.01em]"
+            className="text-[20px] sm:text-[30px] md:text-[34px] lg:text-[38px] xl:text-[42px] font-normal text-[#241D1A] leading-[1.2] tracking-[0.01em]"
             style={{ fontFamily: '"Playfair Display", "Cormorant Garamond", Georgia, serif' }}
           >
             {title}
@@ -131,29 +119,79 @@ export function JewelryShopByGender({
 
           {/* Sans-serif Subtitle */}
           {subtitle && (
-            <p className="font-sans text-[13px] sm:text-[14px] md:text-[15px] xl:text-[16px] text-[#6B635B] font-normal mt-2 sm:mt-2.5 max-w-xl mx-auto leading-relaxed">
+            <p className="font-sans text-[11.5px] sm:text-[14px] md:text-[15px] xl:text-[16px] text-[#6B635B] font-normal mt-1.5 sm:mt-2.5 max-w-xl mx-auto leading-relaxed">
               {subtitle}
             </p>
           )}
         </div>
 
-        {/* 2. Three Category Cards */}
-        {/* Desktop & Tablet: 3 Equal-width Columns | Mobile: Smooth Horizontal Snap Carousel */}
-        <div
-          ref={scrollContainerRef}
-          onScroll={handleScroll}
-          className={cn(
-            "flex md:grid md:grid-cols-3",
-            "gap-5 sm:gap-6 lg:gap-8 xl:gap-9 2xl:gap-10",
-            "overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar",
-            "pb-3 md:pb-0 px-4 sm:px-6 md:px-0 -mx-4 sm:-mx-6 md:mx-0"
-          )}
-        >
-          {GENDER_CATEGORIES.map((item, idx) => (
-            <div
-              key={item.id}
-              className="w-[82vw] sm:w-[50vw] md:w-auto shrink-0 snap-center"
+        {/* 2. Mobile View: 1 Featured Women Card + 2-Column Men & Kids Grid (Matching Joyalukkas Reference) */}
+        <div className="block md:hidden">
+          {/* Featured Card: Women */}
+          {GENDER_CATEGORIES[0] && (
+            <Link
+              href={GENDER_CATEGORIES[0].href}
+              className="group block w-full rounded-[14px] overflow-hidden bg-white border border-[#EDE4D9] shadow-2xs mb-3 min-w-0"
             >
+              <div className="relative w-full aspect-[16/11] bg-[#F2EDE4]">
+                <AppImage
+                  src={GENDER_CATEGORIES[0].image}
+                  alt={GENDER_CATEGORIES[0].alt}
+                  fill
+                  sizes="100vw"
+                  className="object-cover object-top"
+                  priority
+                />
+              </div>
+              <div className="px-4 py-3 flex items-center justify-between bg-white border-t border-[#F2ECE4]">
+                <span className="font-serif text-[15px] text-[#241D1A] font-normal">
+                  Women
+                </span>
+                <span className="text-[12px] font-medium text-[#841319] hover:underline flex items-center gap-1">
+                  Explore more
+                </span>
+              </div>
+            </Link>
+          )}
+
+          {/* Row 2: Men & Kids (2 Equal Columns) */}
+          <div className="grid grid-cols-2 gap-3 min-w-0">
+            {GENDER_CATEGORIES.slice(1, 3).map((item) => (
+              <Link
+                key={item.id}
+                href={item.href}
+                className="group block w-full rounded-[14px] overflow-hidden bg-white border border-[#EDE4D9] shadow-2xs min-w-0"
+              >
+                <div className="relative w-full aspect-square bg-[#F2EDE4]">
+                  {/* Try-On badge matching reference */}
+                  <span className="absolute top-2 left-2 z-10 text-[9px] font-medium bg-white/95 text-[#241D1A] px-2 py-0.5 rounded-sm shadow-xs border border-black/5">
+                    ✦ Try-On
+                  </span>
+                  <AppImage
+                    src={item.image}
+                    alt={item.alt}
+                    fill
+                    sizes="50vw"
+                    className="object-cover object-center"
+                  />
+                </div>
+                <div className="px-3 py-2.5 flex items-center justify-between bg-white border-t border-[#F2ECE4]">
+                  <span className="font-serif text-[13.5px] text-[#241D1A] font-normal">
+                    {item.id === "men" ? "Men" : "Kids"}
+                  </span>
+                  <span className="text-[10.5px] font-medium text-[#841319] hover:underline">
+                    Explore more
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        {/* 3. Desktop & Tablet View (md:): Original 3 Equal-width Columns (Preserved 100%) */}
+        <div className="hidden md:grid md:grid-cols-3 gap-5 sm:gap-6 lg:gap-8 xl:gap-9 2xl:gap-10">
+          {GENDER_CATEGORIES.map((item, idx) => (
+            <div key={item.id} className="w-full">
               <Link
                 href={item.href}
                 className={cn(
@@ -176,7 +214,7 @@ export function JewelryShopByGender({
                     src={item.image}
                     alt={item.alt}
                     fill
-                    sizes="(min-width: 1536px) 500px, (min-width: 1024px) 33vw, (min-width: 768px) 33vw, 85vw"
+                    sizes="(min-width: 1536px) 500px, (min-width: 1024px) 33vw, 33vw"
                     className="object-cover object-center group-hover:scale-105 motion-safe:transition-transform motion-safe:duration-700 ease-out"
                     priority={idx === 0}
                   />
@@ -221,24 +259,6 @@ export function JewelryShopByGender({
                 </div>
               </Link>
             </div>
-          ))}
-        </div>
-
-        {/* 3. Mobile Indicator Dots (Only visible on small viewports) */}
-        <div className="flex md:hidden items-center justify-center gap-2 mt-6">
-          {GENDER_CATEGORIES.map((cat, i) => (
-            <button
-              key={cat.id}
-              type="button"
-              onClick={() => scrollToSlide(i)}
-              className={cn(
-                "h-1.5 rounded-full transition-all duration-300",
-                activeMobileIndex === i
-                  ? "w-6 bg-[#8C6018]"
-                  : "w-1.5 bg-[#D5C7B5] hover:bg-[#B6A38F]"
-              )}
-              aria-label={`Go to ${cat.title}`}
-            />
           ))}
         </div>
       </div>

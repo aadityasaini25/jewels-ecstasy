@@ -36,7 +36,7 @@ export const footerBar: SectionDefinition = {
   maxPerPage: 1,
   fields: [],
   Render({ ctx }) {
-    return <FooterBar locale={ctx.locale} />;
+    return <FooterBar locale={ctx.locale} templateType={ctx.templateType} />;
   },
 };
 

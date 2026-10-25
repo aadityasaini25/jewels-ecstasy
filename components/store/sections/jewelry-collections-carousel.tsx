@@ -114,7 +114,7 @@ export function JewelryCollectionsCarousel({
   return (
     <section
       className={cn(
-        "relative w-full bg-white overflow-hidden select-none pt-[39px] xl:pt-[48px] 2xl:pt-[56px] pb-[30px] xl:pb-[38px] 2xl:pb-[46px]",
+        "relative w-full bg-white overflow-hidden select-none pt-6 sm:pt-[39px] xl:pt-[48px] 2xl:pt-[56px] pb-6 sm:pb-[30px] xl:pb-[38px] 2xl:pb-[46px]",
         className
       )}
       ref={containerRef}
@@ -122,15 +122,33 @@ export function JewelryCollectionsCarousel({
       aria-label="Our Collections Carousel"
     >
       {/* 1. Centred Editorial Heading & Subtitle */}
-      <div className="text-center px-4 mb-[16px] xl:mb-[22px] 2xl:mb-[26px]">
+      <div className="text-center px-4 mb-4 sm:mb-[16px] xl:mb-[22px] 2xl:mb-[26px]">
+        {/* Decorative Gold Diamond Ornament */}
+        <div className="flex items-center justify-center gap-2.5 sm:gap-3.5 mb-2 sm:mb-2.5">
+          <span className="w-6 sm:w-10 h-[1px] bg-[#C5A059]/40" aria-hidden="true" />
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            className="text-[#C5A059]"
+            aria-hidden="true"
+          >
+            <path
+              d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"
+              fill="currentColor"
+            />
+          </svg>
+          <span className="w-6 sm:w-10 h-[1px] bg-[#C5A059]/40" aria-hidden="true" />
+        </div>
         <h2
-          className="text-[20px] sm:text-[21px] xl:text-[25px] 2xl:text-[28px] font-normal text-[#241D1A] leading-tight tracking-[0.01em]"
+          className="text-[19px] sm:text-[21px] xl:text-[25px] 2xl:text-[28px] font-normal text-[#241D1A] leading-tight tracking-[0.01em]"
           style={{ fontFamily: '"Playfair Display", Georgia, serif' }}
         >
           {title}
         </h2>
         {subtitle ? (
-          <p className="font-sans text-[12px] xl:text-[13.5px] 2xl:text-[15px] text-[#292524] font-normal mt-[8px] tracking-normal">
+          <p className="font-sans text-[11.5px] sm:text-[12px] xl:text-[13.5px] 2xl:text-[15px] text-[#292524] font-normal mt-[6px] sm:mt-[8px] tracking-normal">
             {subtitle}
           </p>
         ) : null}
@@ -261,7 +279,7 @@ export function JewelryCollectionsCarousel({
       </div>
 
       {/* 3. Carousel Pagination & Arrow Controls: centered around 423px */}
-      <div className="mt-[31px] flex items-center justify-center gap-3">
+      <div className="mt-4 sm:mt-[31px] flex items-center justify-center gap-3">
         {/* Previous Button */}
         <button
           type="button"

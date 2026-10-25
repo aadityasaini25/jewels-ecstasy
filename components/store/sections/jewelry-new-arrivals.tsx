@@ -199,30 +199,31 @@ export async function JewelryNewArrivals({
         </g>
       </svg>
 
-      {/* 2. Main Centered Content Container: 406px + 24px + 855px = 1285px on standard desktop, scaling up to 1600px on 2xl */}
-      <div className="relative z-10 mx-auto w-full max-w-[1285px] xl:max-w-[1440px] 2xl:max-w-[1600px] px-4 sm:px-6 lg:px-6 xl:px-8 pt-[35px] xl:pt-[44px] 2xl:pt-[50px] pb-[37px] xl:pb-[48px] 2xl:pb-[54px]">
-        <div className="flex flex-col lg:flex-row items-center lg:items-start gap-6 lg:gap-[24px] xl:gap-[28px] 2xl:gap-[32px]">
+      {/* 2. Main Centered Content Container */}
+      <div className="relative z-10 mx-auto w-full max-w-[1285px] xl:max-w-[1440px] 2xl:max-w-[1600px] px-3 sm:px-6 lg:px-6 xl:px-8 pt-5 sm:pt-[35px] xl:pt-[44px] 2xl:pt-[50px] pb-6 sm:pb-[37px] xl:pb-[48px] 2xl:pb-[54px]">
+        <div className="flex flex-col lg:flex-row items-center lg:items-start gap-4 sm:gap-6 lg:gap-[24px] xl:gap-[28px] 2xl:gap-[32px]">
           {/* Left Promotional Campaign Banner */}
-          <div className="relative w-full max-w-[406px] h-[480px] sm:h-[534px] lg:w-[406px] lg:h-[534px] xl:max-w-[440px] xl:w-[440px] xl:h-[570px] 2xl:max-w-[480px] 2xl:w-[480px] 2xl:h-[620px] shrink-0 rounded-[28px] 2xl:rounded-[32px] overflow-hidden select-none bg-[#F7EFE9]">
+          <div className="relative w-full max-w-[406px] h-[300px] min-[390px]:h-[320px] sm:h-[340px] lg:w-[406px] lg:h-[534px] xl:max-w-[440px] xl:w-[440px] xl:h-[570px] 2xl:max-w-[480px] 2xl:w-[480px] 2xl:h-[620px] shrink-0 rounded-[16px] sm:rounded-[28px] 2xl:rounded-[32px] overflow-hidden select-none bg-[#F7EFE9] shadow-[0_6px_18px_rgba(120,82,40,0.12)] sm:shadow-none">
             <AppImage
               src="/images/banners/new-arrivals-campaign-banner.jpg"
               alt="New Arrivals - For festive sparkle to everyday essentials"
               fill
               priority
-              className="object-cover object-bottom"
+              className="object-cover object-[center_68%] sm:object-bottom"
               sizes="(min-width: 1536px) 480px, (min-width: 1280px) 440px, (min-width: 1024px) 406px, 100vw"
             />
 
             {/* Overlaid Editorial Typography */}
-            <div className="absolute top-[42px] xl:top-[48px] 2xl:top-[56px] left-[74px] xl:left-[80px] 2xl:left-[90px] right-6 z-10 text-left">
+            <div className="absolute top-6 sm:top-8 lg:top-[42px] xl:top-[48px] 2xl:top-[56px] left-4 sm:left-12 lg:left-[74px] xl:left-[80px] 2xl:left-[90px] right-4 sm:right-6 z-10 text-center sm:text-left">
               <h2
-                className="text-[40px] sm:text-[42px] xl:text-[46px] 2xl:text-[50px] font-medium leading-[1.1] text-[#341F14] tracking-normal"
+                className="text-[26px] sm:text-[32px] lg:text-[40px] xl:text-[46px] 2xl:text-[50px] font-medium leading-[1.1] text-[#341F14] tracking-normal"
                 style={{ fontFamily: '"Playfair Display", "Cormorant Garamond", Georgia, serif' }}
               >
                 New Arrivals
               </h2>
+              <span className="sm:hidden mx-auto mt-2 block h-px w-10 bg-[#8C6018]/50" aria-hidden="true" />
               <p
-                className="text-[27px] sm:text-[29px] xl:text-[32px] 2xl:text-[35px] font-normal leading-[1.22] text-[#422C1D] mt-[10px] xl:mt-[12px] 2xl:mt-[14px] tracking-normal"
+                className="text-[14px] sm:text-[22px] lg:text-[27px] xl:text-[32px] 2xl:text-[35px] font-normal italic sm:not-italic leading-[1.35] sm:leading-[1.22] text-[#5A3E2B] sm:text-[#422C1D] mt-2 sm:mt-2.5 xl:mt-[12px] 2xl:mt-[14px] tracking-normal"
                 style={{ fontFamily: '"Playfair Display", "Cormorant Garamond", Georgia, serif' }}
               >
                 For festive sparkle
@@ -233,26 +234,26 @@ export async function JewelryNewArrivals({
           </div>
 
           {/* Right Product Area */}
-          <div className="w-full lg:w-[855px] xl:w-[940px] 2xl:w-[1050px] lg:shrink-0 flex flex-col justify-start">
+          <div className="w-full min-w-0 lg:w-[855px] xl:w-[940px] 2xl:w-[1050px] lg:shrink-0 flex flex-col justify-start">
             {/* Heading & Subtitle */}
-            <div className="text-left mb-5 lg:mb-[38px] xl:mb-[42px] 2xl:mb-[46px]">
+            <div className="text-center sm:text-left mb-4 sm:mb-5 lg:mb-[38px] xl:mb-[42px] 2xl:mb-[46px]">
               <h3
-                className="text-[21px] sm:text-[22px] xl:text-[25px] 2xl:text-[28px] font-normal text-[#241D1A] leading-tight tracking-[0.01em]"
+                className="text-[19px] sm:text-[22px] xl:text-[25px] 2xl:text-[28px] font-normal text-[#241D1A] leading-tight tracking-[0.01em]"
                 style={{ fontFamily: '"Playfair Display", Georgia, serif' }}
               >
                 {title}
               </h3>
               {subtitle ? (
-                <p className="font-sans text-[12px] xl:text-[13.5px] 2xl:text-[15px] text-[#292524] font-normal mt-[8px] tracking-normal">
+                <p className="font-sans text-[11px] sm:text-[12px] xl:text-[13.5px] 2xl:text-[15px] text-[#292524] font-normal mt-1 sm:mt-[8px] tracking-normal">
                   {subtitle}
                 </p>
               ) : null}
             </div>
 
             {/* Exactly 5 Product Cards Horizontal Row */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-[15px] xl:gap-[18px] 2xl:gap-[22px]">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-[15px] xl:gap-[18px] 2xl:gap-[22px] min-w-0">
               {cards.map((product) => (
-                <div key={product.id} className="flex flex-col group text-left">
+                <div key={product.id} className="min-w-0 flex flex-col group text-left">
                   {/* Image Card Box */}
                   <div className="relative w-full aspect-square rounded-[8px] 2xl:rounded-[10px] bg-[#F5F5F5] overflow-hidden flex items-center justify-center p-2 2xl:p-3">
                     <Link
@@ -273,12 +274,12 @@ export async function JewelryNewArrivals({
                   </div>
 
                   {/* Prices: Current & Strikethrough Original on same line */}
-                  <div className="mt-2.5 2xl:mt-3 flex items-baseline leading-none">
-                    <span className="font-sans text-[12px] xl:text-[13.5px] 2xl:text-[15px] font-semibold text-black tracking-tight">
+                  <div className="mt-2 2xl:mt-3 flex items-baseline leading-none">
+                    <span className="font-sans text-[13px] sm:text-[12px] xl:text-[13.5px] 2xl:text-[15px] font-semibold text-black tracking-tight">
                       {product.priceFormatted}
                     </span>
                     {product.comparePriceFormatted ? (
-                      <span className="font-sans text-[10.5px] xl:text-[11.5px] 2xl:text-[12.5px] text-[#71717A] line-through ml-1.5 font-normal">
+                      <span className="font-sans text-[11px] sm:text-[10.5px] xl:text-[11.5px] 2xl:text-[12.5px] text-[#71717A] line-through ml-1.5 font-normal">
                         {product.comparePriceFormatted}
                       </span>
                     ) : null}
@@ -287,14 +288,14 @@ export async function JewelryNewArrivals({
                   {/* Product Title (truncated with ellipsis, single line) */}
                   <Link
                     href={product.href}
-                    className="mt-1 2xl:mt-1.5 font-sans text-[10.5px] sm:text-[11px] xl:text-[12px] 2xl:text-[13px] text-[#27272A] font-normal truncate block leading-tight hover:text-black transition-colors"
+                    className="mt-1 2xl:mt-1.5 font-sans text-[11.5px] sm:text-[11px] xl:text-[12px] 2xl:text-[13px] text-[#27272A] font-normal truncate block leading-tight hover:text-black transition-colors"
                     title={product.name}
                   >
                     {product.displayName}
                   </Link>
 
                   {/* Green Promotional Tag */}
-                  <span className="mt-0.5 2xl:mt-1 font-sans text-[9.5px] sm:text-[10px] xl:text-[11px] 2xl:text-[12px] font-semibold text-[#008A12] leading-none truncate block">
+                  <span className="mt-0.5 2xl:mt-1 font-sans text-[10px] sm:text-[10px] xl:text-[11px] 2xl:text-[12px] font-semibold text-[#008A12] leading-none truncate block">
                     {product.offer}
                   </span>
                 </div>

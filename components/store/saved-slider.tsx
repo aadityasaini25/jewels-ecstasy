@@ -62,18 +62,25 @@ function storeImage(
   kind: "background" | "art",
   { src, alt, className, style, priority }: SlideImageProps,
 ): ReactNode {
-  return kind === "background" ? (
-    <AppImage
-      src={src}
-      alt={alt}
-      fill
-      sizes="100vw"
-      priority={priority}
-      unoptimized
-      className={className}
-      style={style}
-    />
-  ) : (
+  if (kind === "background") {
+    const mobileSrc = src.replace(/\.(png|jpg|jpeg|webp|avif)$/, "-mobile.$1");
+    return (
+      <picture className="contents">
+        <source media="(max-width: 767px)" srcSet={mobileSrc} />
+        <AppImage
+          src={src}
+          alt={alt}
+          fill
+          sizes="100vw"
+          priority={priority}
+          unoptimized
+          className={className}
+          style={style}
+        />
+      </picture>
+    );
+  }
+  return (
     <AppImage
       src={src}
       alt={alt}
@@ -218,8 +225,9 @@ export function SavedSlider({
   const arrowClass = `sl-arrow sl-arrow--${controls.arrows}`;
 
   return (
-    <div
-      ref={frameRef}
+    <div className="w-full flex flex-col md:h-full">
+      <div
+        ref={frameRef}
       // `sl-frame` makes this the query container: every slide inside picks
       // its arrangement from THIS box's aspect, so the same slider adapts to
       // whatever cell it was dropped into.
@@ -315,6 +323,7 @@ export function SavedSlider({
             aria-label={tf("previousSlide", "Previous slide")}
             className={cn(
               arrowClass,
+              "hidden md:grid",
               controls.arrowsPosition === "bottom" ? "left-3 sm:left-4" : "left-3 sm:left-4",
             )}
           >
@@ -326,6 +335,7 @@ export function SavedSlider({
             aria-label={tf("nextSlide", "Next slide")}
             className={cn(
               arrowClass,
+              "hidden md:grid",
               controls.arrowsPosition === "bottom" ? "left-14 sm:left-16" : "right-3 sm:right-4",
             )}
           >
@@ -337,7 +347,7 @@ export function SavedSlider({
       {showDots || showPause ? (
         <div
           className={cn(
-            "absolute bottom-2 z-[2] flex items-center gap-1.5 sm:bottom-4",
+            "hidden md:flex absolute bottom-2 z-[2] items-center gap-1.5 sm:bottom-4",
             DOTS_POSITION[controls.dotsPosition],
           )}
         >
@@ -349,7 +359,7 @@ export function SavedSlider({
                 paused ? tf("playSlideshow", "Play slideshow") : tf("pauseSlideshow", "Pause slideshow")
               }
               aria-pressed={paused}
-              className="mr-1 grid h-7 w-7 place-items-center rounded-full bg-background/80 text-foreground backdrop-blur-sm transition hover:bg-background"
+              className="mr-1 hidden sm:grid h-7 w-7 place-items-center rounded-full bg-background/80 text-foreground backdrop-blur-sm transition hover:bg-background"
             >
               {paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
             </button>
@@ -393,6 +403,39 @@ export function SavedSlider({
                 );
               })
             : null}
+        </div>
+      ) : null}
+      </div>
+
+      {/* Mobile hero banner carousel indicators: centered horizontal row immediately BELOW the hero image on white background */}
+      {canScroll ? (
+        <div
+          className="flex md:hidden items-center justify-center gap-2 py-2.5 bg-white select-none w-full"
+          role="tablist"
+          aria-label={tf("slideshow", "Slideshow")}
+        >
+          {validSlides.map((_, index) => {
+            const active = selectedIndex === index;
+            return (
+              <button
+                key={index}
+                type="button"
+                onClick={() => emblaApi?.scrollTo(index)}
+                aria-label={`${tf("goToSlide", "Go to slide")} ${index + 1}`}
+                aria-current={active ? "true" : undefined}
+                className="p-1 focus:outline-none flex items-center justify-center cursor-pointer touch-manipulation"
+              >
+                <span
+                  className={cn(
+                    "block transition-all duration-300 rounded-full",
+                    active
+                      ? "w-[28px] h-[6px] bg-[#C5BCB6]"
+                      : "w-[6px] h-[6px] bg-[#F5DEC9] hover:bg-[#EACBB2]"
+                  )}
+                />
+              </button>
+            );
+          })}
         </div>
       ) : null}
     </div>

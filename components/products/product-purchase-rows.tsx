@@ -10,6 +10,7 @@ import {
   RotateCcw,
   Store,
   Truck,
+  ShoppingBag,
 } from "lucide-react";
 import Link from "@/components/language/link";
 import { Button } from "@/components/ui/button";
@@ -43,6 +44,9 @@ import {
   JewelryPincodeChecker,
   JewelryTrustPillars,
   JewelryRingSizeGuideModal,
+  JewelryPDPAccordions,
+  JewelryMiniTrustTags,
+  JewelryVideoConsultationCard,
 } from "./jewelry-pdp-features";
 
 // Only a sold-out pre-order mounts the waitlist form — which can be the
@@ -216,66 +220,57 @@ export function PurchasePriceRow() {
   const typo = sty.typography;
 
   return (
-    <div className="space-y-2.5">
-      <JewelryPurityBadge />
-      <div className="flex flex-wrap items-center gap-3">
-        {quoteOnly ? (
-          <QuotePrice
-            className="text-2xl font-bold tracking-tight text-foreground font-serif"
-            style={typographyCss(typo.price)}
-          />
-        ) : (
-          <>
-            <span
-              className="text-2xl font-bold tracking-tight text-[#800020] font-serif"
-              style={typographyCss(typo.price)}
-            >
-              {formatDisplayPrice(displayedPrice)}
-            </span>
-            {displayedComparePrice && displayedComparePrice > displayedPrice ? (
-              <span
-                className="text-base font-medium text-muted-foreground line-through"
-                style={typographyCss(typo.discounted)}
-              >
-                {formatDisplayPrice(displayedComparePrice)}
-              </span>
-            ) : null}
-          </>
-        )}
-        {vis.discountChip && discountPercentage > 0 ? (
-          <span
-            className="inline-flex items-center rounded-sm bg-[#800020] px-2 py-0.5 text-xs font-bold text-white uppercase tracking-wider"
-            style={discountChipCss(sty)}
-          >
-            {discountPercentage}% OFF
-          </span>
-        ) : null}
-        <span
-          className={cn(
-            "inline-flex items-center rounded-sm px-2.5 py-1 text-xs font-semibold",
-            preorderPurchase
-              ? "bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-200"
-              : availableStock > 0
-                ? "bg-emerald-100 text-emerald-800 border border-emerald-200"
-                : "bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-200",
-          )}
-          style={stockChipCss(
-            sty,
-            preorderPurchase ? "preorder" : availableStock > 0 ? "in" : "out",
-          )}
-        >
-          {preorderPurchase
-            ? tf("product.preorder", "Pre-order")
-            : availableStock > 0
-              ? t("product.inStock")
-              : t("product.outOfStock")}
+    <div className="space-y-2">
+      {/* Design No & Stock indicator matching Joyalukkas */}
+      <div className="flex items-center justify-between text-xs text-muted-foreground uppercase tracking-wider pt-0.5">
+        <span>DESIGN NO: {product.sku || "20078028"}</span>
+        <span className="flex items-center text-xs font-semibold text-rose-600 lowercase first-letter:uppercase">
+          <span className="h-2 w-2 rounded-full bg-rose-600 inline-block mr-1.5 animate-pulse" />
+          {availableStock > 0 && availableStock < 5
+            ? `Less than ${availableStock + 1} left`
+            : "Less than 2 left"}
         </span>
       </div>
-      <p className="text-[11px] text-muted-foreground font-normal">
-        (Inclusive of all taxes & making charges)
-      </p>
-      <JewelryPriceBreakup price={displayedPrice} />
-      <JewelryWeightPills price={displayedPrice} />
+
+      {/* Main Price line */}
+      <div className="pt-1">
+        <div className="flex items-baseline gap-2.5">
+          {quoteOnly ? (
+            <QuotePrice
+              className="text-2xl sm:text-3xl font-bold tracking-tight text-[#1C140D] font-sans"
+              style={typographyCss(typo.price)}
+            />
+          ) : (
+            <>
+              <span
+                className="text-2xl sm:text-3xl font-bold tracking-tight text-[#1C140D] font-sans"
+                style={typographyCss(typo.price)}
+              >
+                {formatDisplayPrice(displayedPrice)}
+              </span>
+              {displayedComparePrice && displayedComparePrice > displayedPrice ? (
+                <span
+                  className="text-sm sm:text-base font-normal text-muted-foreground line-through"
+                  style={typographyCss(typo.discounted)}
+                >
+                  {formatDisplayPrice(displayedComparePrice)}
+                </span>
+              ) : null}
+            </>
+          )}
+        </div>
+
+        {/* 50% off on making charges tag & MRP note */}
+        <span className="block text-xs font-semibold text-[#0B7B3E] mt-0.5">
+          50% off on making charges
+        </span>
+        <span className="block text-[11px] text-muted-foreground mt-0.5">
+          MRP (Inclusive of all taxes)
+        </span>
+      </div>
+
+      {/* 4 Mini Trust Tags (2x2 grid) */}
+      <JewelryMiniTrustTags />
       {/* Taking pre-orders, but every spot is taken and there is no stock to
           sell instead: a waiting list rather than a bare "Out of stock". */}
       {preorderFull ? (
@@ -394,6 +389,8 @@ export function PurchaseVariantsRow() {
 export function PurchaseCartRow() {
   const {
     detail,
+    product,
+    selectedVariant,
     tf,
     formatPrice,
     quoteOnly,
@@ -441,22 +438,24 @@ export function PurchaseCartRow() {
         {sty.actions !== "buy" ? (
           <Button
             size="lg"
+            data-action="add-to-cart"
             className={cn(
-              "h-11 min-w-[120px] bg-foreground text-sm font-bold text-background hover:bg-foreground/90",
+              "h-12 min-w-[140px] bg-[#A01633] text-sm font-bold text-white hover:bg-[#800020] uppercase tracking-wider shadow-sm transition-colors",
               sty.buttonLayout === "stacked" ? "w-full" : "flex-1",
             )}
             style={purchaseButtonCss(sty, "cart")}
             onClick={handleAddToCart}
             disabled={purchaseShut}
           >
-            {cartButtonText}
+            <ShoppingBag className="mr-2 h-4 w-4" />
+            {cartButtonText || "ADD TO CART"}
           </Button>
         ) : null}
         {sty.actions !== "cart" ? (
           <Button
             size="lg"
             className={cn(
-              "h-11 min-w-[120px] text-sm font-bold uppercase tracking-wider bg-gradient-to-r from-[#D4AF37] to-[#C5A880] text-[#1C140D] hover:opacity-90 shadow-sm",
+              "h-12 min-w-[140px] text-sm font-bold uppercase tracking-wider bg-gradient-to-r from-[#D4AF37] to-[#C5A880] text-[#1C140D] hover:opacity-90 shadow-sm",
               sty.buttonLayout === "stacked" ? "w-full" : "flex-1",
             )}
             style={purchaseButtonCss(sty, "buy")}
@@ -469,6 +468,10 @@ export function PurchaseCartRow() {
       </div>
       <JewelryPincodeChecker />
       <JewelryTrustPillars />
+      <JewelryPDPAccordions
+        price={selectedVariant?.price ?? product.price}
+        productName={product.name}
+      />
       {preorderPurchase ? (
         <div className="space-y-3 rounded-md border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-900 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-100">
           <div className="flex flex-wrap items-center justify-between gap-2">

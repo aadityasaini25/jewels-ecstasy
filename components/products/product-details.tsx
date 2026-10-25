@@ -35,6 +35,10 @@ import { cn } from "@/lib/utils";
 import { ProductIsland, ProductPurchaseProvider } from "./product-details-lazy";
 import { ProductDetailsSkeleton } from "./product-details-skeleton";
 import { ProductShareRow } from "./product-share-row";
+import {
+  JewelryProductStory,
+  JewelryExperiencePillars,
+} from "./jewelry-pdp-features";
 
 /* The buy box's Description row is a summary, not the whole
    article — the full rich text still renders in the page's Description
@@ -771,7 +775,15 @@ export async function ProductDetails({
             </div>
           </div>
 
-          <section className="py-8">
+          {/* Joyalukkas Product Story */}
+          <div className="pt-4 border-t border-[#E8E2D9]">
+            <JewelryProductStory
+              productName={product.name}
+              description={product.description}
+            />
+          </div>
+
+          <section className="py-6">
             {vis.sectionTabs ? (
               <ProductIsland island="tabs" sectionTargets={sectionTargets} />
             ) : null}

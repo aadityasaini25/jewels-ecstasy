@@ -124,6 +124,7 @@ const SHARE_NETWORK_LABELS: Record<ProductDetailShareNetwork, string> = {
   whatsapp: "WhatsApp",
   email: "Email",
   copyLink: "Copy link",
+  pinterest: "Pinterest",
 };
 
 /**

@@ -4,6 +4,7 @@ import { type Locale } from "@/config/i18n.config";
 import { StoreSections } from "@/components/store/store-sections";
 import { getHomePageRender } from "@/lib/storefront/pages/get-home-page";
 import { storefrontPageMetadata } from "@/lib/storefront/storefront-metadata";
+import { JewelryQuickCategories } from "@/components/store/sections/jewelry-quick-categories";
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -60,5 +61,11 @@ export default async function HomePage({ params }: PageProps) {
   setRequestLocale(locale);
 
   const { sections, ctx } = await getHomePageRender(locale as Locale);
-  return <StoreSections sections={sections} ctx={ctx} />;
+  return (
+    <>
+      {/* Joyalukkas-style quick-category scrollable row — above hero banner, mobile only */}
+      <JewelryQuickCategories className="md:hidden" />
+      <StoreSections sections={sections} ctx={ctx} />
+    </>
+  );
 }

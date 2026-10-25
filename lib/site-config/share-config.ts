@@ -45,7 +45,7 @@ export const DEFAULT_SHARE_SETTINGS: ShareSettings = {
   twitter: true,
   whatsapp: true,
   telegram: false,
-  pinterest: false,
+  pinterest: true,
   linkedin: false,
   email: true,
   custom: [],
