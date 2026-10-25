@@ -290,10 +290,10 @@ export function JoyalukkasSearchBar({
         className={cn(
           "w-full flex items-center bg-white transition-all duration-200",
           variant === "header-desktop"
-            ? "h-[44px] 2xl:h-[48px] rounded-full border border-[#C5A46D] shadow-[0_2px_8px_rgba(197,164,109,0.15)] pl-3 pr-1.5 focus-within:border-[#8A1528] focus-within:ring-2 focus-within:ring-[#C5A46D]/20"
+            ? "h-[44px] rounded-lg border border-[#D1D5DB] overflow-hidden pl-4 pr-2 focus-within:border-[#71717A] focus-within:ring-1 focus-within:ring-[#71717A]/20"
             : variant === "header-mobile"
-              ? "h-[40px] rounded-md border border-[#D5CBC0] pl-2 pr-1.5 focus-within:border-[#8A1528] focus-within:ring-1 focus-within:ring-[#8A1528]"
-              : "h-10 rounded-md border border-[#D5CBC0] pl-2.5 pr-2 focus-within:border-[#8A1528]",
+              ? "h-[40px] rounded-lg border border-[#D1D5DB] pl-3 pr-1.5 focus-within:border-[#71717A]"
+              : "h-10 rounded-md border border-[#D5CBC0] pl-2.5 pr-2 focus-within:border-[#740D20]",
         )}
       >
         {/* Left Clear Button 'X' when text exists */}
@@ -301,10 +301,10 @@ export function JoyalukkasSearchBar({
           <button
             type="button"
             onClick={handleClear}
-            className="w-7 h-7 flex items-center justify-center text-[#777] hover:text-[#8A1528] transition-colors shrink-0"
+            className="w-6 h-6 flex items-center justify-center text-[#9CA3AF] hover:text-[#18181B] transition-colors shrink-0"
             aria-label="Clear search text"
           >
-            <X className="w-4 h-4 stroke-[2]" />
+            <X className="w-3.5 h-3.5 stroke-[2]" />
           </button>
         ) : null}
 
@@ -316,24 +316,24 @@ export function JoyalukkasSearchBar({
           onChange={(e) => handleInputChange(e.target.value)}
           placeholder={placeholder}
           className={cn(
-            "flex-1 min-w-0 bg-transparent text-xs sm:text-[13px] text-[#222222] placeholder:text-[#888888] focus:outline-none [&::-webkit-search-cancel-button]:hidden",
-            !query && (variant === "header-desktop" ? "pl-2" : "pl-1"),
+            "flex-1 min-w-0 bg-transparent text-[13.5px] text-[#1F2937] placeholder:text-[#9CA3AF] focus:outline-none [&::-webkit-search-cancel-button]:hidden",
+            !query && "pl-0.5",
             inputClassName,
           )}
         />
 
-        {/* Right Search Button */}
+        {/* Right Search Icon Button */}
         <button
           type="submit"
           aria-label="Submit Search"
           className={cn(
             "flex items-center justify-center shrink-0 transition-colors cursor-pointer",
             variant === "header-desktop"
-              ? "w-8 h-8 rounded-full bg-[#8A1528] text-white hover:bg-[#6E1120]"
-              : "w-8 h-8 text-[#555] hover:text-[#8A1528]",
+              ? "w-9 h-9 text-[#71717A] hover:text-[#18181B] bg-transparent"
+              : "w-8 h-8 text-[#555] hover:text-[#740D20]",
           )}
         >
-          <Search className={cn("stroke-[2]", variant === "header-desktop" ? "w-3.5 h-3.5" : "w-4 h-4")} />
+          <Search className={cn(variant === "header-desktop" ? "w-[18px] h-[18px] stroke-[1.8] text-[#71717A]" : "w-4 h-4 stroke-[2]")} />
         </button>
       </form>
 

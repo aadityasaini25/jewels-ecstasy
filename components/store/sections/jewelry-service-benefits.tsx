@@ -6,39 +6,63 @@ interface JewelryServiceBenefitsProps {
   className?: string;
 }
 
+/** Delicate decorative lotus flower motif matching reference */
+function LotusFlowerMotif() {
+  return (
+    <div className="flex items-center justify-center gap-3 sm:gap-4 mb-2.5 sm:mb-3 select-none">
+      <div className="h-px w-10 sm:w-16 bg-[#DECBB6]" />
+      <svg
+        viewBox="0 0 32 24"
+        className="w-5 h-4 sm:w-6 sm:h-5 text-[#B8966C] shrink-0"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        {/* Center petal */}
+        <path d="M16 2 C13 7 13 14 16 19 C19 14 19 7 16 2 Z" />
+        {/* Left petal */}
+        <path d="M16 19 C12 17 8 13 6 8 C9 8 13 11 16 19 Z" />
+        {/* Right petal */}
+        <path d="M16 19 C20 17 24 13 26 8 C23 8 19 11 16 19 Z" />
+        {/* Base small curve */}
+        <path d="M11 21 C13 22 19 22 21 21" />
+      </svg>
+      <div className="h-px w-10 sm:w-16 bg-[#DECBB6]" />
+    </div>
+  );
+}
+
 /** Official Bureau of Indian Standards Hallmark Badge */
 function BisHallmarkLogo() {
   return (
-    <div className="flex items-center gap-1.5 sm:gap-3.5 xl:gap-4 select-none">
+    <div className="flex items-center justify-center select-none min-w-0">
       <svg
-        viewBox="0 0 70 54"
-        className="h-6 sm:h-11 md:h-12 xl:h-14 w-auto text-[#1A1A1A] shrink-0"
-        fill="currentColor"
+        viewBox="0 0 64 54"
+        className="h-6 sm:h-10 md:h-11 w-auto text-[#1F1915] shrink-0"
+        fill="none"
+        stroke="currentColor"
+        strokeLinejoin="round"
         aria-hidden="true"
       >
         {/* Outer triangle */}
-        <polygon points="35,2 68,52 2,52" fill="none" stroke="currentColor" strokeWidth="4.5" />
-        {/* Inner triangular core and center dot */}
-        <polygon points="35,16 54,45 16,45" fill="none" stroke="currentColor" strokeWidth="3" />
-        <circle cx="35" cy="33" r="3.5" fill="currentColor" />
-        {/* Hindi hallmark subscript */}
-        <text
-          x="35"
-          y="52"
-          textAnchor="middle"
-          fontSize="4"
-          fill="currentColor"
-          fontFamily="sans-serif"
-          letterSpacing="0.5"
-        >
-          मानक: पथप्रदर्शक:
-        </text>
+        <polygon points="32,4 60,48 4,48" strokeWidth="4.2" />
+        {/* Inner triangle */}
+        <polygon points="32,18 48,43 16,43" strokeWidth="2.8" />
+        {/* Center circular core */}
+        <circle cx="32" cy="32" r="2.8" fill="currentColor" stroke="none" />
+        {/* Base line */}
+        <line x1="8" y1="52" x2="56" y2="52" strokeWidth="2.2" strokeLinecap="round" />
       </svg>
-      <div className="flex flex-col text-left">
-        <span className="text-[11px] sm:text-[19px] md:text-[21px] xl:text-[23px] font-black tracking-tight text-[#1A1A1A] leading-tight font-serif">
+      {/* Delicate vertical divider line */}
+      <div className="h-5 sm:h-8 w-px bg-[#E8E1D7] mx-1 sm:mx-3 md:mx-4 shrink-0" />
+      <div className="flex flex-col text-left min-w-0">
+        <span className="text-[11px] sm:text-[17px] md:text-[18px] font-bold text-[#1F1915] leading-none tracking-tight font-serif">
           BIS
         </span>
-        <span className="text-[9px] sm:text-[15px] md:text-[16px] xl:text-[18px] font-semibold tracking-tight text-[#1A1A1A] leading-tight font-serif">
+        <span className="text-[8px] sm:text-[13px] md:text-[14px] font-medium text-[#2E241E] leading-tight mt-0.5 sm:mt-1 font-serif">
           Hallmark
         </span>
       </div>
@@ -49,48 +73,51 @@ function BisHallmarkLogo() {
 /** International Gemological Institute Badge */
 function IgiLogo() {
   return (
-    <div className="flex items-center gap-1.5 sm:gap-3.5 xl:gap-4 select-none">
+    <div className="flex items-center justify-center select-none min-w-0">
       <svg
-        viewBox="0 0 56 46"
-        className="h-6 sm:h-11 md:h-12 xl:h-14 w-auto text-[#1A1A1A] shrink-0"
+        viewBox="0 0 64 50"
+        className="h-6 sm:h-10 md:h-11 w-auto text-[#1F1915] shrink-0"
         fill="none"
         stroke="currentColor"
         strokeWidth="2.2"
+        strokeLinejoin="round"
         aria-hidden="true"
       >
         {/* Table & crown */}
-        <polygon points="12,14 44,14 54,26 2,26" />
-        <line x1="20" y1="14" x2="16" y2="26" />
-        <line x1="28" y1="14" x2="28" y2="26" />
-        <line x1="36" y1="14" x2="40" y2="26" />
+        <polygon points="14,14 50,14 62,26 2,26" />
+        <line x1="22" y1="14" x2="18" y2="26" />
+        <line x1="32" y1="14" x2="32" y2="26" />
+        <line x1="42" y1="14" x2="46" y2="26" />
         {/* Pavilion */}
-        <polygon points="2,26 54,26 28,44" />
-        <line x1="16" y1="26" x2="28" y2="44" />
-        <line x1="28" y1="26" x2="28" y2="44" />
-        <line x1="40" y1="26" x2="28" y2="44" />
-        {/* IGI letters */}
+        <polygon points="2,26 62,26 32,47" />
+        <line x1="18" y1="26" x2="32" y2="47" />
+        <line x1="32" y1="26" x2="32" y2="47" />
+        <line x1="46" y1="26" x2="32" y2="47" />
+        {/* 'G' facet hallmark inside crown */}
         <text
-          x="28"
+          x="32"
           y="22"
           textAnchor="middle"
-          fontSize="7"
+          fontSize="8"
           fontWeight="bold"
           fill="currentColor"
           stroke="none"
           fontFamily="serif"
         >
-          IGI
+          G
         </text>
       </svg>
-      <div className="flex flex-col text-left">
-        <span className="text-[7.5px] sm:text-[12px] md:text-[13px] xl:text-[14px] font-bold tracking-wider text-[#1A1A1A] uppercase leading-tight font-serif">
-          International
+      {/* Delicate vertical divider line */}
+      <div className="h-5 sm:h-8 w-px bg-[#E8E1D7] mx-1 sm:mx-3 md:mx-4 shrink-0" />
+      <div className="flex flex-col text-left min-w-0">
+        <span className="text-[6.5px] sm:text-[9.5px] md:text-[10px] font-semibold tracking-[0.01em] sm:tracking-[0.05em] text-[#1F1915] uppercase leading-[1.2] font-serif">
+          INTERNATIONAL
         </span>
-        <span className="text-[7.5px] sm:text-[12px] md:text-[13px] xl:text-[14px] font-bold tracking-wider text-[#1A1A1A] uppercase leading-tight font-serif">
-          Gemological
+        <span className="text-[6.5px] sm:text-[9.5px] md:text-[10px] font-semibold tracking-[0.01em] sm:tracking-[0.05em] text-[#1F1915] uppercase leading-[1.2] font-serif">
+          GEMOLOGICAL
         </span>
-        <span className="text-[7.5px] sm:text-[12px] md:text-[13px] xl:text-[14px] font-bold tracking-wider text-[#1A1A1A] uppercase leading-tight font-serif">
-          Institute
+        <span className="text-[6.5px] sm:text-[9.5px] md:text-[10px] font-semibold tracking-[0.01em] sm:tracking-[0.05em] text-[#1F1915] uppercase leading-[1.2] font-serif">
+          INSTITUTE
         </span>
       </div>
     </div>
@@ -100,28 +127,30 @@ function IgiLogo() {
 /** Gemological Science International Badge */
 function GsiLogo() {
   return (
-    <div className="flex items-center gap-1.5 sm:gap-3.5 xl:gap-4 select-none">
-      <div className="relative h-6 w-6 sm:h-12 sm:w-12 md:h-13 md:w-13 xl:h-15 xl:w-15 shrink-0 overflow-hidden rounded bg-gradient-to-br from-[#4A7B9D] to-[#2B547E] p-0.5 sm:p-1 shadow-sm flex items-center justify-center">
+    <div className="flex items-center justify-center select-none min-w-0">
+      <div className="relative h-6 w-6 sm:h-10 sm:w-10 md:h-11 md:w-11 shrink-0 overflow-hidden rounded-md bg-[#386488] p-0.5 sm:p-1 shadow-2xs flex items-center justify-center">
         {/* 3D Wireframe diamond crystal */}
         <svg
           viewBox="0 0 32 32"
-          className="h-4 w-4 sm:h-8 sm:w-8 md:h-9 md:w-9 xl:h-10 xl:w-10 text-white/85"
+          className="h-4 w-4 sm:h-6 sm:w-6 md:h-7 md:w-7 text-white/90"
           fill="none"
           stroke="currentColor"
-          strokeWidth="1.2"
+          strokeWidth="1.3"
           strokeLinecap="round"
           strokeLinejoin="round"
         >
-          <polygon points="16,3 27,11 16,29 5,11" />
-          <polygon points="16,3 20,11 16,29 12,11" />
+          <polygon points="16,4 27,11 16,28 5,11" />
+          <polygon points="16,4 20,11 16,28 12,11" />
           <line x1="5" y1="11" x2="27" y2="11" />
         </svg>
-        <span className="absolute bottom-0 right-0.5 text-[5px] sm:text-[8px] xl:text-[9px] font-extrabold tracking-tighter text-white/95">
+        <span className="absolute bottom-0.5 right-0.5 sm:right-1 text-[4px] sm:text-[6.5px] font-bold tracking-tighter text-white/90">
           GSI
         </span>
       </div>
-      <div className="flex flex-col text-left">
-        <span className="text-[15px] sm:text-[28px] md:text-[31px] xl:text-[35px] font-extrabold tracking-tighter text-[#305370] leading-none font-sans">
+      {/* Delicate vertical divider line */}
+      <div className="h-5 sm:h-8 w-px bg-[#E8E1D7] mx-1 sm:mx-3 md:mx-4 shrink-0" />
+      <div className="flex flex-col text-left min-w-0">
+        <span className="text-[13px] sm:text-[23px] md:text-[25px] font-black tracking-tight text-[#2B5478] leading-none font-sans">
           GSI
         </span>
       </div>
@@ -134,37 +163,43 @@ export function JewelryServiceBenefits({
   subtitle,
   className,
 }: JewelryServiceBenefitsProps) {
+  const displaySubtitle =
+    subtitle && subtitle.trim()
+      ? subtitle
+      : "Trusted certifications for purity, authenticity, and quality assurance";
+
   return (
-    <section className={cn("py-4 sm:py-10 lg:py-12 xl:py-14 bg-white", className)}>
-      <div className="mx-auto px-3 sm:px-6 lg:px-8 w-full max-w-[1240px] xl:max-w-[1400px] 2xl:max-w-[1560px]">
+    <section className={cn("py-6 sm:py-12 md:py-14 bg-[#FAF8F5]", className)}>
+      <div className="mx-auto px-3 sm:px-6 w-full max-w-[1060px]">
         {/* Section Header */}
-        {title ? (
-          <div className="text-center mb-3.5 sm:mb-8 xl:mb-10">
-            <h2 className="font-serif text-[15px] sm:text-2xl md:text-[26px] xl:text-[29px] 2xl:text-[32px] font-normal tracking-[0.02em] sm:tracking-[0.04em] text-[#1A1A1A]">
+        <div className="text-center mb-4 sm:mb-8">
+          <LotusFlowerMotif />
+          {title ? (
+            <h2 className="font-serif text-[18px] sm:text-[25px] md:text-[28px] font-normal tracking-[0.01em] text-[#2C1E16]">
               {title}
             </h2>
-            {subtitle ? (
-              <p className="mt-1 sm:mt-2 text-[11px] sm:text-sm xl:text-base text-muted-foreground font-normal tracking-wide">
-                {subtitle}
-              </p>
-            ) : null}
-          </div>
-        ) : null}
+          ) : null}
+          {displaySubtitle ? (
+            <p className="mt-1 sm:mt-1.5 text-[11px] sm:text-[13.5px] text-[#7A6A5E] font-normal tracking-wide">
+              {displaySubtitle}
+            </p>
+          ) : null}
+        </div>
 
-        {/* 3 Certification Cards: Clean, Professional, Uniform */}
-        <div className="grid grid-cols-3 gap-1.5 sm:gap-6 xl:gap-8 min-w-0">
+        {/* 3 Certification Cards: Horizontal on Mobile & Desktop */}
+        <div className="grid grid-cols-3 gap-2 sm:gap-4 md:gap-5 min-w-0">
           {/* Card 1: BIS Hallmark */}
-          <div className="min-w-0 flex h-14 sm:h-28 md:h-32 xl:h-36 items-center justify-center rounded-lg sm:rounded-xl border border-[#E5E7EB] bg-white px-1 sm:px-6 sm:py-4 xl:px-8 xl:py-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-all duration-300 hover:border-gray-400/70 hover:shadow-sm overflow-hidden">
+          <div className="min-w-0 flex h-[62px] sm:h-[84px] md:h-[90px] items-center justify-center rounded-xl sm:rounded-2xl border border-[#EDE5DA] bg-white px-1 sm:px-4 shadow-[0_2px_8px_rgba(0,0,0,0.02)] transition-all duration-300 hover:border-[#D4B996] hover:shadow-md">
             <BisHallmarkLogo />
           </div>
 
           {/* Card 2: IGI */}
-          <div className="min-w-0 flex h-14 sm:h-28 md:h-32 xl:h-36 items-center justify-center rounded-lg sm:rounded-xl border border-[#E5E7EB] bg-white px-1 sm:px-6 sm:py-4 xl:px-8 xl:py-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-all duration-300 hover:border-gray-400/70 hover:shadow-sm overflow-hidden">
+          <div className="min-w-0 flex h-[62px] sm:h-[84px] md:h-[90px] items-center justify-center rounded-xl sm:rounded-2xl border border-[#EDE5DA] bg-white px-1 sm:px-4 shadow-[0_2px_8px_rgba(0,0,0,0.02)] transition-all duration-300 hover:border-[#D4B996] hover:shadow-md">
             <IgiLogo />
           </div>
 
           {/* Card 3: GSI */}
-          <div className="min-w-0 flex h-14 sm:h-28 md:h-32 xl:h-36 items-center justify-center rounded-lg sm:rounded-xl border border-[#E5E7EB] bg-white px-1 sm:px-6 sm:py-4 xl:px-8 xl:py-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-all duration-300 hover:border-gray-400/70 hover:shadow-sm overflow-hidden">
+          <div className="min-w-0 flex h-[62px] sm:h-[84px] md:h-[90px] items-center justify-center rounded-xl sm:rounded-2xl border border-[#EDE5DA] bg-white px-1 sm:px-4 shadow-[0_2px_8px_rgba(0,0,0,0.02)] transition-all duration-300 hover:border-[#D4B996] hover:shadow-md">
             <GsiLogo />
           </div>
         </div>

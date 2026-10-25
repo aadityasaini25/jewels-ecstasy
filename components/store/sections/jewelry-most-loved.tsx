@@ -13,147 +13,219 @@ export interface LovedProductItem {
   slug: string;
   price: number;
   priceFormatted: string;
-  category: "rings" | "earrings" | "bracelets" | "necklaces" | "bangles";
+  category: "rings" | "necklaces" | "earrings" | "bracelets" | "pendants";
   image: string;
   offer: string;
 }
 
 export const MOST_LOVED_PRODUCTS: LovedProductItem[] = [
-  // 1. Pretty Swirl Design Diamond Studs
+  // 1. Rings (Demo Products)
   {
-    id: "loved-prod-swirl-studs-1",
-    name: "Pretty Swirl Design Diamond Studs",
-    slug: "pretty-swirl-design-diamond-studs",
-    price: 37923,
-    priceFormatted: "₹37,923",
-    category: "earrings",
-    image: "/images/products/loved-pretty-swirl-diamond-studs-v2.jpg",
+    id: "loved-prod-floral-ring",
+    name: "Loved Floral 18KT Yellow Gold Diamond Ring",
+    slug: "loved-floral-gold-diamond-ring-v2",
+    price: 38450,
+    priceFormatted: "₹38,450",
+    category: "rings",
+    image: "/images/products/loved-floral-gold-diamond-ring-v2.png",
     offer: "Free 24KT Gold Coin on ₹50K",
   },
-  // 2. Gorgeous Geometric Rose Gold Necklace
   {
-    id: "loved-prod-geo-necklace-2",
-    name: "Gorgeous Geometric Rose Gold Necklace",
-    slug: "gorgeous-geometric-rose-gold-necklace",
-    price: 91668,
-    priceFormatted: "₹91,668",
+    id: "loved-prod-cluster-ring",
+    name: "Loved Cluster Solitaire Diamond Ring",
+    slug: "loved-cluster-gold-diamond-ring-v2",
+    price: 46900,
+    priceFormatted: "₹46,900",
+    category: "rings",
+    image: "/images/products/loved-cluster-gold-diamond-ring-v2.png",
+    offer: "Free 24KT Gold Coin on ₹50K",
+  },
+  {
+    id: "loved-prod-elara-platinum-ring",
+    name: "Elara Recta Solitaire Platinum Ring",
+    slug: "elara-recta-platinum-women-ring",
+    price: 54775,
+    priceFormatted: "₹54,775",
+    category: "rings",
+    image: "/images/products/elara-recta-platinum-women-ring.png",
+    offer: "Free 24KT Gold Coin on ₹50K",
+  },
+  {
+    id: "loved-prod-eternal-duo-ring",
+    name: "Eternal Duo Platinum Men's Band",
+    slug: "eternal-duo-platinum-mens-ring",
+    price: 53782,
+    priceFormatted: "₹53,782",
+    category: "rings",
+    image: "/images/products/eternal-duo-platinum-mens-ring.png",
+    offer: "Free 24KT Gold Coin on ₹50K",
+  },
+
+  // 2. Necklaces (Demo Products)
+  {
+    id: "loved-prod-geo-necklace",
+    name: "Gorgeous Geometric 18KT Diamond Necklace",
+    slug: "loved-gorgeous-geometric-necklace-v2",
+    price: 184500,
+    priceFormatted: "₹1,84,500",
     category: "necklaces",
-    image: "/images/products/loved-gorgeous-geometric-necklace-v2.jpg",
-    offer: "Free 24KT Gold Coin on ₹50K",
-  },
-  // 3. Floral Yellow Gold and Diamond Finger Ring
-  {
-    id: "loved-prod-floral-ring-3",
-    name: "Floral Yellow Gold and Diamond Finger Ring",
-    slug: "floral-yellow-gold-and-diamond-finger-ring",
-    price: 24557,
-    priceFormatted: "₹24,557",
-    category: "rings",
-    image: "/images/products/loved-floral-gold-diamond-ring-v2.jpg",
-    offer: "Free 24KT Gold Coin on ₹50K",
-  },
-  // 4. Sparkling Teardrop Design Diamond Earrings
-  {
-    id: "loved-prod-teardrop-earrings-4",
-    name: "Sparkling Teardrop Design Diamond Earrings",
-    slug: "sparkling-teardrop-design-diamond-earrings",
-    price: 38713,
-    priceFormatted: "₹38,713",
-    category: "earrings",
-    image: "/images/products/loved-sparkling-teardrop-earrings-v2.jpg",
-    offer: "Free 24KT Gold Coin on ₹50K",
-  },
-  // 5. Cluster Yellow Gold Diamond Ring
-  {
-    id: "loved-prod-cluster-ring-5",
-    name: "Cluster Yellow Gold Diamond Ring",
-    slug: "cluster-yellow-gold-diamond-ring",
-    price: 48689,
-    priceFormatted: "₹48,689",
-    category: "rings",
-    image: "/images/products/loved-cluster-gold-diamond-ring-v2.jpg",
-    offer: "Free 24KT Gold Coin on ₹50K",
-  },
-  // 6. Classic Brilliance Diamond Tennis Bracelet
-  {
-    id: "loved-prod-tennis-bracelet-6",
-    name: "Classic Brilliance Diamond Tennis Bracelet",
-    slug: "classic-brilliance-diamond-tennis-bracelet",
-    price: 114500,
-    priceFormatted: "₹1,14,500",
-    category: "bracelets",
-    image: "/images/products/loved-diamond-tennis-bracelet.jpg",
-    offer: "Free 24KT Gold Coin on ₹50K",
-  },
-  // Additional items for each category
-  {
-    id: "swirling-shades-14kt-ring",
-    name: "Swirling Shades 14KT Diamond Ring",
-    slug: "swirling-shades-14kt-diamond-ring",
-    price: 262948,
-    priceFormatted: "₹2,62,948",
-    category: "rings",
-    image: "/images/products/swirling-shades-14kt-diamond-ring.png",
+    image: "/images/products/loved-gorgeous-geometric-necklace-v2.png",
     offer: "Free 24KT Gold Coin on ₹50K",
   },
   {
-    id: "moonlit-shades-9kt-ring",
-    name: "Moonlit Shades 9KT Diamond Ring",
-    slug: "moonlit-shades-9kt-diamond-ring",
-    price: 28905,
-    priceFormatted: "₹28,905",
-    category: "rings",
-    image: "/images/products/moonlit-shades-9kt-diamond-ring.png",
-    offer: "Free 24KT Gold Coin on ₹50K",
-  },
-  {
-    id: "sparkling-cosmos-14kt-earrings",
-    name: "Sparkling Cosmos 14KT Diamond Earrings",
-    slug: "sparkling-cosmos-14kt-diamond-earrings",
-    price: 129913,
-    priceFormatted: "₹1,29,913",
-    category: "earrings",
-    image: "/images/products/sparkling-cosmos-14kt-diamond-earrings.png",
-    offer: "Free 24KT Gold Coin on ₹50K",
-  },
-  {
-    id: "eternal-shades-14kt-necklace",
-    name: "Eternal Shades 14KT Diamond Necklace",
-    slug: "eternal-shades-14kt-diamond-necklace",
-    price: 115334,
-    priceFormatted: "₹1,15,334",
-    category: "necklaces",
-    image: "/images/products/eternal-shades-14kt-diamond-necklace.png",
-    offer: "Free 24KT Gold Coin on ₹50K",
-  },
-  {
-    id: "glamorous-cosmos-14kt-necklace",
-    name: "Glamorous Cosmos 14KT Diamond Necklace",
+    id: "loved-prod-glamorous-cosmos-choker",
+    name: "Glamorous Cosmos 14KT Diamond Choker",
     slug: "glamorous-cosmos-14kt-diamond-necklace",
-    price: 154244,
-    priceFormatted: "₹1,54,244",
+    price: 142000,
+    priceFormatted: "₹1,42,000",
     category: "necklaces",
     image: "/images/products/glamorous-cosmos-14kt-diamond-necklace.png",
     offer: "Free 24KT Gold Coin on ₹50K",
   },
   {
-    id: "traditional-peacock-bangles",
-    name: "Traditional Peacock 22KT Gold Bangles",
-    slug: "traditional-peacock-22kt-gold-bangles",
-    price: 188500,
-    priceFormatted: "₹1,88,500",
-    category: "bangles",
-    image: "https://images.unsplash.com/photo-1611591475837-a2f074be2162?auto=format&fit=crop&w=800&q=85",
+    id: "loved-prod-eternal-shades-necklace",
+    name: "Eternal Shades 14KT Diamond Pendant Necklace",
+    slug: "eternal-shades-14kt-diamond-necklace",
+    price: 126000,
+    priceFormatted: "₹1,26,000",
+    category: "necklaces",
+    image: "/images/products/eternal-shades-14kt-diamond-necklace.png",
     offer: "Free 24KT Gold Coin on ₹50K",
   },
   {
-    id: "lustrous-align-gold-bangle",
-    name: "Lustrous Align Gold Bangle",
-    slug: "lustrous-align-gold-bangle",
-    price: 324602,
-    priceFormatted: "₹3,24,602",
-    category: "bangles",
-    image: "https://cdn.joyalukkas.in/media/catalog/product/d/s/ds1300093481_1.jpg",
+    id: "loved-prod-statement-diamond-necklace",
+    name: "Statement 14KT Gold Diamond Y-Necklace",
+    slug: "statement-14kt-gold-diamond-necklace",
+    price: 98500,
+    priceFormatted: "₹98,500",
+    category: "necklaces",
+    image: "/images/products/orra/otn26v74.png",
+    offer: "Free 24KT Gold Coin on ₹50K",
+  },
+
+  // 3. Earrings (Demo Products)
+  {
+    id: "loved-prod-celestial-starbust-earrings",
+    name: "Celestial Starbust Yellow Stud Earrings",
+    slug: "celestial-starbust-yellow-stud-earrings",
+    price: 66727,
+    priceFormatted: "₹66,727",
+    category: "earrings",
+    image: "/images/products/orra/celestial-starbust-stud.png",
+    offer: "Free 24KT Gold Coin on ₹50K",
+  },
+  {
+    id: "loved-prod-brilliance-drop-earrings",
+    name: "Brilliance Drop Yellow Stud Earrings",
+    slug: "brilliance-drop-yellow-stud-earrings",
+    price: 57043,
+    priceFormatted: "₹57,043",
+    category: "earrings",
+    image: "/images/products/orra/brilliance-drop-stud.png",
+    offer: "Free 24KT Gold Coin on ₹50K",
+  },
+  {
+    id: "loved-prod-swirl-studs",
+    name: "Pretty Swirl Design Diamond Studs",
+    slug: "pretty-swirl-design-diamond-studs",
+    price: 37923,
+    priceFormatted: "₹37,923",
+    category: "earrings",
+    image: "/images/products/loved-pretty-swirl-diamond-studs-v2.png",
+    offer: "Free 24KT Gold Coin on ₹50K",
+  },
+  {
+    id: "loved-prod-teardrop-earrings",
+    name: "Sparkling Teardrop Design Diamond Earrings",
+    slug: "sparkling-teardrop-design-diamond-earrings",
+    price: 38713,
+    priceFormatted: "₹38,713",
+    category: "earrings",
+    image: "/images/products/loved-sparkling-teardrop-earrings-v2.png",
+    offer: "Free 24KT Gold Coin on ₹50K",
+  },
+
+  // 4. Bracelets (Demo Products)
+  {
+    id: "loved-prod-tennis-bracelet-1",
+    name: "Loved Solitaire Diamond Tennis Bracelet",
+    slug: "loved-solitaire-diamond-tennis-bracelet",
+    price: 96800,
+    priceFormatted: "₹96,800",
+    category: "bracelets",
+    image: "/images/products/loved-diamond-tennis-bracelet.png",
+    offer: "Free 24KT Gold Coin on ₹50K",
+  },
+  {
+    id: "loved-prod-tennis-bracelet-2",
+    name: "Imperial Sparkle 18KT Diamond Tennis Bracelet",
+    slug: "imperial-sparkle-18kt-diamond-tennis-bracelet",
+    price: 134500,
+    priceFormatted: "₹1,34,500",
+    category: "bracelets",
+    image: "/images/products/loved-diamond-tennis-bracelet.png",
+    offer: "Free 24KT Gold Coin on ₹50K",
+  },
+  {
+    id: "loved-prod-fashion-bracelet-1",
+    name: "Royal Carriage 22KT Gold Fashion Bracelet",
+    slug: "royal-carriage-22kt-gold-fashion-bracelet",
+    price: 52400,
+    priceFormatted: "₹52,400",
+    category: "bracelets",
+    image: "/images/products/fashion-gold-bracelet.png",
+    offer: "Free 24KT Gold Coin on ₹50K",
+  },
+  {
+    id: "loved-prod-fashion-bracelet-2",
+    name: "Blossom Carve 18KT Diamond Fashion Bracelet",
+    slug: "blossom-carve-18kt-diamond-fashion-bracelet",
+    price: 68200,
+    priceFormatted: "₹68,200",
+    category: "bracelets",
+    image: "/images/products/fashion-gold-bracelet.png",
+    offer: "Free 24KT Gold Coin on ₹50K",
+  },
+
+  // 5. Pendants (Demo Products)
+  {
+    id: "loved-prod-solitaire-pendant",
+    name: "Solitaire Glow 18KT Diamond Pendant",
+    slug: "solitaire-glow-18kt-diamond-pendant",
+    price: 32600,
+    priceFormatted: "₹32,600",
+    category: "pendants",
+    image: "/images/products/solitaire-diamond-pendant.jpg",
+    offer: "Free 24KT Gold Coin on ₹50K",
+  },
+  {
+    id: "loved-prod-heart-pendant",
+    name: "Everlasting Love Heart Diamond Pendant",
+    slug: "everlasting-love-heart-diamond-pendant",
+    price: 28900,
+    priceFormatted: "₹28,900",
+    category: "pendants",
+    image: "/images/products/heart-love-diamond-pendant.png",
+    offer: "Free 24KT Gold Coin on ₹50K",
+  },
+  {
+    id: "loved-prod-religious-symbol-pendant",
+    name: "Divine Sacred Religious Symbol Gold Pendant",
+    slug: "divine-sacred-religious-symbol-gold-pendant",
+    price: 24500,
+    priceFormatted: "₹24,500",
+    category: "pendants",
+    image: "/images/products/religious-symbol-gold-pendant.jpg",
+    offer: "Free 24KT Gold Coin on ₹50K",
+  },
+  {
+    id: "loved-prod-initial-pendant",
+    name: "Luxe Initial 'A' Diamond Gold Pendant",
+    slug: "luxe-initial-a-diamond-gold-pendant",
+    price: 19800,
+    priceFormatted: "₹19,800",
+    category: "pendants",
+    image: "/images/products/initial-letter-diamond-pendant.png",
     offer: "Free 24KT Gold Coin on ₹50K",
   },
 ];
@@ -161,16 +233,16 @@ export const MOST_LOVED_PRODUCTS: LovedProductItem[] = [
 interface FilterCategory {
   id: string;
   label: string;
-  categoryKey: "all" | "rings" | "earrings" | "bracelets" | "necklaces" | "bangles";
+  categoryKey: "all" | "rings" | "necklaces" | "earrings" | "bracelets" | "pendants";
 }
 
 const FILTER_CATEGORIES: FilterCategory[] = [
   { id: "all", label: "All", categoryKey: "all" },
   { id: "rings", label: "Rings", categoryKey: "rings" },
+  { id: "necklaces", label: "Necklaces", categoryKey: "necklaces" },
   { id: "earrings", label: "Earrings", categoryKey: "earrings" },
   { id: "bracelets", label: "Bracelets", categoryKey: "bracelets" },
-  { id: "necklaces", label: "Necklaces", categoryKey: "necklaces" },
-  { id: "bangles", label: "Bangles", categoryKey: "bangles" },
+  { id: "pendants", label: "Pendants", categoryKey: "pendants" },
 ];
 
 interface JewelryMostLovedProps {
@@ -333,8 +405,8 @@ export function JewelryMostLoved({
               key={product.id}
               className="w-[calc((100%-12px)/2)] sm:w-[243px] xl:w-[272px] 2xl:w-[300px] shrink-0 group flex flex-col select-none snap-start"
             >
-              {/* Product Image Square Container */}
-              <div className="relative w-full aspect-square sm:w-[243px] sm:h-[243px] xl:w-[272px] xl:h-[272px] 2xl:w-[300px] 2xl:h-[300px] rounded-[7px] 2xl:rounded-[10px] bg-[#F6F6F6] overflow-hidden">
+              {/* Product Image Square Container: Pure White background with zero border */}
+              <div className="relative w-full aspect-square sm:w-[243px] sm:h-[243px] xl:w-[272px] xl:h-[272px] 2xl:w-[300px] 2xl:h-[300px] rounded-[7px] 2xl:rounded-[10px] bg-white border-0 overflow-hidden shadow-none">
                 <Link
                   href={`/products/${product.slug}`}
                   className="relative w-full h-full block focus:outline-none"

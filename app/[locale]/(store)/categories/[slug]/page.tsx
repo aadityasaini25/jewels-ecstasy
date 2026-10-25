@@ -37,31 +37,53 @@ function formatInr(val: number): string {
   }).format(val);
 }
 
+const KNOWN_CATEGORIES: Record<string, { name: string; description: string }> = {
+  mangalsutra: { name: "Mangalsutras", description: "Exquisite Gold & Diamond Mangalsutras" },
+  mangalsutras: { name: "Mangalsutras", description: "Exquisite Gold & Diamond Mangalsutras" },
+  rings: { name: "Rings", description: "Exquisite Gold, Diamond & Platinum Rings" },
+  necklaces: { name: "Necklaces", description: "Exquisite Gold & Diamond Necklaces" },
+  earrings: { name: "Earrings", description: "Exquisite Gold & Diamond Earrings" },
+  bracelets: { name: "Bracelets", description: "Exquisite Gold & Diamond Tennis & Fashion Bracelets" },
+  pendants: { name: "Pendants", description: "Exquisite Solitaire, Religious & Initial Pendants" },
+};
+
 async function getCategory(slug: string) {
-  return getStorefrontCategoryBySlug(slug);
+  const s = slug === "mangalsutras" ? "mangalsutra" : slug;
+  return getStorefrontCategoryBySlug(s);
 }
 
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { locale, slug } = await params;
+  const lookupSlug = slug === "mangalsutras" ? "mangalsutra" : slug;
   const [category, storeMetadata] = await Promise.all([
-    getCategory(slug),
+    getCategory(lookupSlug),
     getStorefrontMetadataSettings(),
   ]);
 
-  if (!category) return {};
+  const known = KNOWN_CATEGORIES[slug.toLowerCase()];
+  if (!category && !known) return {};
+
+  const cat = category || {
+    name: known.name,
+    slug,
+    description: known.description,
+    seo: { pageTitle: known.name, metaDescription: known.description, tags: [] },
+    image: `/images/categories/${slug}.jpg`,
+    icon: null,
+  };
 
   const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
   const page = `/categories/${slug}`;
   const title =
-    normalizeMetadataText(category.seo?.pageTitle || category.name) ||
+    normalizeMetadataText(cat.seo?.pageTitle || cat.name) ||
     storeMetadata.storeName;
   const description =
     truncateMetadataText(
       normalizeMetadataText(
-        category.seo?.metaDescription ||
-          category.description ||
+        cat.seo?.metaDescription ||
+          cat.description ||
           storeMetadata.seo.metaDescription ||
           storeMetadata.storeDescription ||
           appConfig.description,
@@ -69,14 +91,14 @@ export async function generateMetadata({
       160,
     ) || appConfig.description;
   const keywords =
-    Array.isArray(category.seo?.tags) && category.seo.tags.length > 0
-      ? category.seo.tags
+    Array.isArray(cat.seo?.tags) && cat.seo.tags.length > 0
+      ? cat.seo.tags
       : storeMetadata.seo.metaKeywords;
 
-  const images = category.image
-    ? [category.image]
-    : category.icon
-      ? [category.icon]
+  const images = cat.image
+    ? [cat.image]
+    : cat.icon
+      ? [cat.icon]
       : storeMetadata.seo.ogImage
         ? [storeMetadata.seo.ogImage]
         : [];
@@ -121,16 +143,19 @@ export default async function CategoryDetailPage({
 
   let dbCategories: CatalogCategory[] = [];
   let dbProducts: CatalogProduct[] = [];
+  let categoryDoc: any = null;
 
   try {
     await connectDB();
 
-    const [categoryDoc, allCatsDocs] = await Promise.all([
-      Category.findOne({ slug }).lean(),
+    const lookupSlug = slug === "mangalsutras" ? "mangalsutra" : slug;
+    const [fetchedCategoryDoc, allCatsDocs] = await Promise.all([
+      Category.findOne({ $or: [{ slug }, { slug: lookupSlug }] }).lean(),
       Category.find().select("name slug image").lean(),
     ]);
+    categoryDoc = fetchedCategoryDoc;
 
-    if (!categoryDoc) {
+    if (!categoryDoc && !KNOWN_CATEGORIES[slug.toLowerCase()]) {
       notFound();
     }
 
@@ -144,7 +169,7 @@ export default async function CategoryDetailPage({
     }
 
     const productDocs = await Product.find({ status: "active" })
-      .select("name slug price comparePrice images category")
+      .select("name slug price comparePrice images category style purity metal")
       .populate("category", "name slug")
       .limit(60)
       .lean();
@@ -178,8 +203,9 @@ export default async function CategoryDetailPage({
           categoryName,
           badge,
           offer: "50% Off on Making Value",
-          purity: p.price > 80000 ? "18KT" : "22KT",
-          metal: p.name.toLowerCase().includes("diamond") ? "Diamond" : "Gold",
+          purity: p.purity || (p.price > 80000 ? "18KT" : "22KT"),
+          metal: p.metal || (p.name.toLowerCase().includes("diamond") ? "Diamond" : "Gold"),
+          style: p.style || "Dailywear",
         };
       });
     }
@@ -187,12 +213,18 @@ export default async function CategoryDetailPage({
     console.error("Failed to load category products:", error);
   }
 
+  const effectiveTitle =
+    categoryDoc?.name ||
+    KNOWN_CATEGORIES[slug.toLowerCase()]?.name ||
+    "Jewellery";
+
   return (
     <JoyalukkasCategoryCatalog
       locale={locale as Locale}
       initialCategories={dbCategories.length > 0 ? dbCategories : undefined}
       initialProducts={dbProducts.length > 0 ? dbProducts : undefined}
       activeCategorySlug={slug}
+      title={effectiveTitle}
     />
   );
 }

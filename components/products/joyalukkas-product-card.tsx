@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { AppImage } from "@/components/ui/app-image";
 import Link from "@/components/language/link";
-import { Tag, ExternalLink } from "lucide-react";
+import { Tag, ExternalLink, Sparkles } from "lucide-react";
 import { JewelryWishlistHeart } from "@/components/store/sections/jewelry-wishlist-heart";
 import {
   FacebookGlyph,
@@ -113,30 +113,22 @@ export function JoyalukkasProductCard({
   return (
     <div
       className={cn(
-        "bg-white rounded-md overflow-hidden flex flex-col group border border-[#EBE3D7]/70 shadow-2xs hover:shadow-xs transition-shadow min-w-0 snap-start h-full",
+        "bg-white flex flex-col group min-w-0 snap-start h-full",
         className
       )}
     >
-      {/* 1. Image Container */}
-      <div className="relative aspect-square w-full bg-[#F8F8F8] overflow-hidden flex items-center justify-center p-2.5 sm:p-3">
-        {/* Top-Left Badges: Mint New badge + Try-On pill */}
-        <div className="absolute top-2 left-2 z-10 flex items-center gap-1.5 flex-wrap max-w-[85%]">
-          {/* Mint-Green "🏷️ New •" Tag Ribbon */}
-          <div className="flex items-center gap-1 bg-gradient-to-r from-[#D8F8E1] via-[#D1F5EE] to-[#C9F3F2] border border-[#9DE0C1] text-[#145C32] font-semibold text-[9.5px] px-1.5 py-0.5 rounded-xs shadow-2xs">
-            <Tag className="w-2.5 h-2.5 text-[#145C32]" />
-            <span>New</span>
-            <span className="w-1.5 h-1.5 rounded-full bg-white ml-0.5 border border-[#9DE0C1]/60 shrink-0" />
-          </div>
-
-          {/* + Try-On Pill Badge */}
-          <div className="flex items-center gap-0.5 bg-white/95 border border-[#D5CBC0] text-[#222222] text-[9.5px] font-medium px-1.5 py-0.5 rounded-xs shadow-2xs">
-            <span className="font-bold text-[#8A1528] text-[10px] leading-none">+</span>
-            <span>Try-On</span>
-          </div>
+      {/* 1. Image Container: Pure White, completely borderless */}
+      <div className="relative aspect-square w-full bg-white overflow-hidden flex items-center justify-center border-0 shadow-none">
+        {/* ✦ Try-On Badge (Top-Left) */}
+        <div className="absolute top-2 left-2 sm:top-2.5 sm:left-2.5 z-10 flex items-center gap-1 bg-white/95 border-0 shadow-[0_1px_3px_rgba(0,0,0,0.08)] rounded-[3px] px-1.5 py-0.5 sm:px-2 text-[#111111] text-[10px] sm:text-[11px] font-medium tracking-tight">
+          <Sparkles className="w-2.5 h-2.5 text-[#111111] shrink-0" />
+          <span>Try-On</span>
         </div>
 
         {/* Top-Right: Wishlist Heart */}
-        <JewelryWishlistHeart productId={product._id} />
+        <div className="absolute top-2 right-2 sm:top-2.5 sm:right-2.5 z-10">
+          <JewelryWishlistHeart productId={product._id} />
+        </div>
 
         {/* Main Product Image (Clickable) */}
         <Link
@@ -148,7 +140,7 @@ export function JoyalukkasProductCard({
             alt={product.name}
             fill
             sizes="(max-width: 768px) 50vw, 25vw"
-            className="object-contain p-2 transition-transform duration-300 group-hover:scale-105"
+            className="object-contain p-2 transition-transform duration-500 group-hover:scale-105"
           />
         </Link>
 
@@ -218,44 +210,36 @@ export function JoyalukkasProductCard({
                 setIsShareOpen(true);
               }}
               aria-label={`Share ${product.name}`}
-              className="p-1 rounded text-[#71717A] hover:text-[#8A1528] bg-white/70 hover:bg-white backdrop-blur-xs transition-colors focus:outline-none shadow-2xs cursor-pointer"
+              className="p-1 rounded-full text-[#71717A] hover:text-[#8A1528] bg-white/70 hover:bg-white backdrop-blur-xs transition-colors focus:outline-none shadow-2xs cursor-pointer opacity-0 group-hover:opacity-100"
             >
-              <ExternalLink className="w-4 h-4" />
+              <ExternalLink className="w-3.5 h-3.5" />
             </button>
           )}
         </div>
       </div>
 
       {/* 2. Card Meta */}
-      <div className="pt-2 pb-2.5 px-2 flex flex-col flex-1 justify-between">
-        <div>
-          {/* Price Row */}
-          <div className="flex items-baseline gap-1.5 leading-none">
-            <span className="font-sans text-[13.5px] sm:text-[14.5px] font-bold text-black tracking-tight">
-              {formattedPrice}
-            </span>
-            {formattedComparePrice && (
-              <span className="font-sans text-[11px] text-[#71717A] line-through font-normal">
-                {formattedComparePrice}
-              </span>
-            )}
-          </div>
-
-          {/* Discount / Offer Row */}
-          <div className="flex items-center text-[10.5px] font-bold text-[#008A12] leading-tight mt-1">
-            <span>50% Off</span>
-            <span className="font-normal text-[#1B5E20] ml-1">on Making Value</span>
-          </div>
-
-          {/* Product Title */}
-          <Link
-            href={href}
-            className="mt-1 block font-sans text-[12px] sm:text-[12.5px] text-[#27272A] font-normal line-clamp-2 leading-snug min-h-[2.5em] hover:text-[#8A1528] transition-colors"
-            title={product.name}
-          >
-            {product.name}
-          </Link>
+      <div className="pt-2 sm:pt-2.5 flex flex-col text-left min-w-0">
+        {/* Price Row */}
+        <div className="flex items-baseline gap-1.5 leading-none">
+          <span className="font-sans text-[14.5px] sm:text-[16px] font-bold text-[#111111] tracking-tight">
+            {formattedPrice}
+          </span>
         </div>
+
+        {/* Product Title (Single-line truncated with ellipsis as in reference) */}
+        <Link
+          href={href}
+          className="mt-1 sm:mt-1.5 font-sans text-[12px] sm:text-[12.5px] text-[#1A1A1A] font-normal truncate block leading-tight hover:text-[#740D20] transition-colors"
+          title={product.name}
+        >
+          {product.name}
+        </Link>
+
+        {/* Green Promotional Tag (Exact ORRA match) */}
+        <p className="mt-1 sm:mt-1.5 text-[10.5px] sm:text-[11.5px] font-medium text-[#008A00] tracking-tight leading-none truncate">
+          Free 24KT Gold Coin on ₹50K
+        </p>
       </div>
     </div>
   );

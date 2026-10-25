@@ -325,9 +325,9 @@ const DEFAULT_PRODUCT_CARD_STYLE: ProductCardStyle = {
   cardShadow: 0,
   previewBackground: "",
   previewRadius: 6,
-  // The stage as shipped: a 1px hairline (ring-1 ring-black/5).
+  // Borderless preview stage
   previewBorder: "",
-  previewBorderWidth: 1,
+  previewBorderWidth: 0,
   previewAspect: "square",
   previewHeight: 0,
   previewFit: "cover",
@@ -958,8 +958,7 @@ export function cardPreviewBorderCss(style: ProductCardStyle): CSSProperties {
 }
 
 /** The outline's default color, per scheme, when the merchant set none. */
-export const PRODUCT_CARD_PREVIEW_BORDER_CLASS =
-  "outline-black/5 dark:outline-white/10";
+export const PRODUCT_CARD_PREVIEW_BORDER_CLASS = "";
 
 /** The persistent action button's inline chrome. */
 export function cardButtonCss(style: ProductCardStyle): CSSProperties {

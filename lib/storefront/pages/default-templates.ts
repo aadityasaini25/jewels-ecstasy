@@ -43,30 +43,14 @@ export function getDefaultProductTemplateSections(
       type: "product-main",
       version: 1,
       visible: true,
-      // The buy-box arrangement is theme-driven (Minimal base, Electronics
-      // override) — see themes/overrides.tsx — so no design is stored here.
       settings: { galleryLayout },
-    },
-    {
-      id: "product-reviews",
-      type: "product-reviews",
-      version: 1,
-      visible: true,
-      settings: {},
-    },
-    {
-      id: "product-sponsored",
-      type: "product-sponsored",
-      version: 1,
-      visible: true,
-      settings: {},
     },
     {
       id: "product-related",
       type: "product-related",
       version: 1,
       visible: true,
-      settings: { title: "" },
+      settings: { title: "You May Also Like" },
     },
   ];
 }

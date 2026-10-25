@@ -28,7 +28,7 @@ const DEFAULT_JEWELRY_CATEGORIES: JewelryCategoryItem[] = [
     name: "Rings",
     displayName: "Rings",
     slug: "rings",
-    image: "/images/categories/rings.jpg",
+    image: "/ring.webp",
     href: "/categories/rings",
   },
   {
@@ -36,16 +36,16 @@ const DEFAULT_JEWELRY_CATEGORIES: JewelryCategoryItem[] = [
     name: "Earrings",
     displayName: "Earrings",
     slug: "earrings",
-    image: "/images/categories/earrings.jpg",
+    image: "/earring.webp",
     href: "/categories/earrings",
   },
-  // Second row: four secondary categories
+  // Second row: three secondary categories (Mangalsutra removed)
   {
     id: "pendants",
     name: "Pendants",
     displayName: "Pendants",
     slug: "pendants",
-    image: "/images/categories/pendants.jpg",
+    image: "/pendant.webp",
     href: "/categories/pendants",
   },
   {
@@ -53,24 +53,16 @@ const DEFAULT_JEWELRY_CATEGORIES: JewelryCategoryItem[] = [
     name: "Necklaces & Chokers",
     displayName: "Necklaces",
     slug: "necklaces",
-    image: "/images/categories/necklaces.jpg",
+    image: "/necklace.webp",
     href: "/categories/necklaces",
   },
   {
-    id: "bangles",
-    name: "Bangles",
+    id: "bracelets",
+    name: "Bracelets",
     displayName: "Bracelets",
-    slug: "bangles",
-    image: "/images/categories/bangles.jpg",
-    href: "/categories/bangles",
-  },
-  {
-    id: "mangalsutra",
-    name: "Mangalsutra",
-    displayName: "Mangalsutra",
-    slug: "mangalsutra",
-    image: "/images/categories/mangalsutra.jpg",
-    href: "/categories/mangalsutra",
+    slug: "bracelets",
+    image: "/bracelet.webp",
+    href: "/categories/bracelets",
   },
 ];
 
@@ -157,7 +149,7 @@ export function JewelryCategoryGrid({
           ...def,
           id: found.id,
           name: found.name,
-          image: found.image || def.image,
+          image: def.image,
           href: `/categories/${found.slug}`,
         };
       }
@@ -167,7 +159,7 @@ export function JewelryCategoryGrid({
   }
 
   const row1 = items.slice(0, 2);
-  const row2 = items.slice(2, 6);
+  const row2 = items.slice(2);
 
   return (
     <section className={cn("w-full bg-white text-[#1B1B1B] py-6 sm:py-10 lg:py-12 xl:py-14", className)}>
@@ -218,8 +210,8 @@ export function JewelryCategoryGrid({
           ))}
         </div>
 
-        {/* Second Row: Four Smaller Cards */}
-        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-[15px] xl:gap-[18px] 2xl:gap-[20px] mt-2.5 sm:mt-[15px] xl:mt-[18px] 2xl:mt-[20px] min-w-0">
+        {/* Second Row: Three Cards (Pendants, Necklaces, Bracelets) */}
+        <div className="grid grid-cols-3 gap-2.5 sm:gap-[15px] xl:gap-[18px] 2xl:gap-[20px] mt-2.5 sm:mt-[15px] xl:mt-[18px] 2xl:mt-[20px] min-w-0">
           {row2.map((cat) => (
             <CategoryCard
               key={cat.id}

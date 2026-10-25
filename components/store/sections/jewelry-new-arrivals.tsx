@@ -254,8 +254,8 @@ export async function JewelryNewArrivals({
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-[15px] xl:gap-[18px] 2xl:gap-[22px] min-w-0">
               {cards.map((product) => (
                 <div key={product.id} className="min-w-0 flex flex-col group text-left">
-                  {/* Image Card Box */}
-                  <div className="relative w-full aspect-square rounded-[8px] 2xl:rounded-[10px] bg-[#F5F5F5] overflow-hidden flex items-center justify-center p-2 2xl:p-3">
+                  {/* Image Card Box: Pure White background with zero border */}
+                  <div className="relative w-full aspect-square rounded-[8px] 2xl:rounded-[10px] bg-white border-0 overflow-hidden flex items-center justify-center p-2 2xl:p-3 shadow-none">
                     <Link
                       href={product.href}
                       className="relative w-full h-full block focus:outline-none"

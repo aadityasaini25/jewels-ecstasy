@@ -294,29 +294,78 @@ export function JewelryTrustPillars() {
 /**
  * Collapsible Product Details and Price Breakup accordions matching the reference screenshot.
  */
-export function JewelryPDPAccordions({
-  price = 37429,
-  productName = "Flora Yellow Diamond Ring",
-  currencySymbol = "₹",
-}: {
+export interface JewelryPDPAccordionsProps {
   price?: number;
   productName?: string;
   currencySymbol?: string;
-}) {
+  sku?: string;
+  metal?: string;
+  purity?: string;
+  diamondClarity?: string;
+  diamondWeight?: string;
+  grossWeight?: string;
+  netGoldWeight?: string;
+  gender?: string;
+  occasion?: string;
+  style?: string;
+  attributes?: Array<{ name: string; value: string }>;
+}
+
+export function JewelryPDPAccordions({
+  price = 38450,
+  productName = "Loved Floral 18KT Yellow Gold Diamond Ring",
+  currencySymbol = "₹",
+  sku,
+  metal,
+  purity,
+  diamondClarity,
+  diamondWeight,
+  grossWeight,
+  netGoldWeight,
+  gender,
+  occasion,
+  style,
+  attributes = [],
+}: JewelryPDPAccordionsProps) {
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [priceBreakupOpen, setPriceBreakupOpen] = useState(true);
 
-  // Realistic gold and diamond breakup calculations
-  const metalValue = Math.round(price * 0.68);
-  const diamondValue = Math.round(price * 0.16);
-  const makingChargesOriginal = Math.round(price * 0.18);
-  const makingChargesDiscounted = Math.round(makingChargesOriginal * 0.5);
+  const getAttr = (names: string[], fallback: string = "") => {
+    for (const n of names) {
+      const found = attributes.find(
+        (a) => a.name?.toLowerCase() === n.toLowerCase() || a.name?.toLowerCase().includes(n.toLowerCase())
+      );
+      if (found?.value) return found.value;
+    }
+    return fallback;
+  };
+
+  const finalSku = sku || getAttr(["Design No", "SKU"], "JE-RNG-FLORAL-01");
+  const finalMetal = metal || getAttr(["Metal"], "18KT Yellow Gold");
+  const finalPurity = purity || getAttr(["Purity"], "18KT (750 BIS Hallmarked)");
+  const finalDiamondClarity = diamondClarity || getAttr(["Diamond Clarity", "Diamond Clarity & Color"], "SI Clarity, IJ Colour");
+  const finalDiamondWeight = diamondWeight || getAttr(["Diamond Weight"], "0.32 Carat");
+  const finalGrossWeight = grossWeight || getAttr(["Gross Weight"], "3.45 g");
+  const finalNetGoldWeight = netGoldWeight || getAttr(["Net Gold Weight", "Net Weight"], "3.18 g");
+  const finalGender = gender || getAttr(["Gender"], "Women");
+  const finalOccasion = occasion || getAttr(["Occasion"], "Festive & Party Wear");
+  const finalStyle = style || getAttr(["Style"], "Ladies Rings");
+  const finalCertification = getAttr(["Certification"], "100% Certified by SGL / IGI & BIS Hallmarked");
+
+  const isPlatinum = finalMetal.toLowerCase().includes("platinum");
+  const hasDiamond = !finalDiamondWeight.toLowerCase().includes("none") && finalDiamondWeight !== "0" && finalDiamondWeight !== "-";
+
+  const metalRatio = isPlatinum ? 0.72 : hasDiamond ? 0.68 : 0.82;
+  const diamondRatio = hasDiamond ? 0.16 : 0;
+  const makingRatio = 1 - metalRatio - diamondRatio;
+
+  const metalValue = Math.round(price * metalRatio);
+  const diamondValue = Math.round(price * diamondRatio);
+  const makingChargesOriginal = Math.round(price * makingRatio * 1.5);
+  const makingChargesDiscounted = Math.round(price * makingRatio);
   const subTotal = metalValue + diamondValue + makingChargesDiscounted;
   const gst = Math.round(subTotal * 0.03);
   const grandTotal = subTotal + gst;
-
-  const approxNetWeight = Math.max(1.8, Number((metalValue / 5850).toFixed(3)));
-  const approxGrossWeight = Number((approxNetWeight + 0.35).toFixed(3));
 
   return (
     <div className="space-y-2.5 my-3 border-t border-[#E8E2D9] pt-3">
@@ -344,32 +393,54 @@ export function JewelryPDPAccordions({
                   <td className="py-2 font-medium">{productName}</td>
                 </tr>
                 <tr>
+                  <td className="py-2 text-muted-foreground">Design No / SKU</td>
+                  <td className="py-2 font-medium font-mono text-[11px] text-[#A01633]">{finalSku}</td>
+                </tr>
+                <tr>
                   <td className="py-2 text-muted-foreground">Metal</td>
-                  <td className="py-2 font-medium">18KT Rose Gold</td>
+                  <td className="py-2 font-medium">{finalMetal}</td>
                 </tr>
                 <tr>
                   <td className="py-2 text-muted-foreground">Purity</td>
-                  <td className="py-2 font-medium">750 BIS Hallmarked</td>
+                  <td className="py-2 font-medium">{finalPurity}</td>
                 </tr>
-                <tr>
-                  <td className="py-2 text-muted-foreground">Diamond Clarity</td>
-                  <td className="py-2 font-medium">SI Clarity, IJ Colour</td>
-                </tr>
+                {hasDiamond && (
+                  <>
+                    <tr>
+                      <td className="py-2 text-muted-foreground">Diamond Weight</td>
+                      <td className="py-2 font-medium">{finalDiamondWeight}</td>
+                    </tr>
+                    <tr>
+                      <td className="py-2 text-muted-foreground">Diamond Clarity & Color</td>
+                      <td className="py-2 font-medium">{finalDiamondClarity}</td>
+                    </tr>
+                  </>
+                )}
                 <tr>
                   <td className="py-2 text-muted-foreground">Gross Weight</td>
-                  <td className="py-2 font-medium">{approxGrossWeight} g</td>
+                  <td className="py-2 font-medium">{finalGrossWeight}</td>
                 </tr>
                 <tr>
                   <td className="py-2 text-muted-foreground">Net Gold Weight</td>
-                  <td className="py-2 font-medium">{approxNetWeight} g</td>
+                  <td className="py-2 font-medium">{finalNetGoldWeight}</td>
                 </tr>
+                {finalStyle && (
+                  <tr>
+                    <td className="py-2 text-muted-foreground">Style</td>
+                    <td className="py-2 font-medium">{finalStyle}</td>
+                  </tr>
+                )}
                 <tr>
                   <td className="py-2 text-muted-foreground">Gender</td>
-                  <td className="py-2 font-medium">Women</td>
+                  <td className="py-2 font-medium">{finalGender}</td>
                 </tr>
                 <tr>
                   <td className="py-2 text-muted-foreground">Occasion</td>
-                  <td className="py-2 font-medium">Everyday / Party Wear / Festive</td>
+                  <td className="py-2 font-medium">{finalOccasion}</td>
+                </tr>
+                <tr>
+                  <td className="py-2 text-muted-foreground">Certification</td>
+                  <td className="py-2 font-medium text-[#0B7B3E]">{finalCertification}</td>
                 </tr>
               </tbody>
             </table>
@@ -377,7 +448,7 @@ export function JewelryPDPAccordions({
         )}
       </div>
 
-      {/* ── Accordion 2: Price Breakup (Expanded by default matching screenshot) ── */}
+      {/* ── Accordion 2: Price Breakup (Expanded by default matching reference) ── */}
       <div className="rounded-lg border border-[#E8E2D9] overflow-hidden bg-white">
         <button
           type="button"
@@ -409,36 +480,38 @@ export function JewelryPDPAccordions({
                   <td className="py-2 px-2.5 font-medium text-[#A01633]">
                     Metal
                     <span className="block text-[10px] text-muted-foreground font-normal">
-                      18KT Rose Gold
+                      {finalMetal}
                     </span>
                   </td>
                   <td className="py-2 px-2.5 text-muted-foreground text-[11px]">
-                    ₹5,850/g
+                    {isPlatinum ? "₹4,200/g" : "₹6,850/g"}
                   </td>
                   <td className="py-2 px-2.5 font-medium">
-                    {approxNetWeight} g
+                    {finalNetGoldWeight}
                   </td>
                   <td className="py-2 px-2.5 text-right font-semibold">
                     {currencySymbol} {metalValue.toLocaleString("en-IN")}
                   </td>
                 </tr>
-                <tr>
-                  <td className="py-2 px-2.5 font-medium text-[#A01633]">
-                    Diamond
-                    <span className="block text-[10px] text-muted-foreground font-normal">
-                      SI IJ Certified
-                    </span>
-                  </td>
-                  <td className="py-2 px-2.5 text-muted-foreground text-[11px]">
-                    ₹48,000/ct
-                  </td>
-                  <td className="py-2 px-2.5 font-medium">
-                    0.150 ct
-                  </td>
-                  <td className="py-2 px-2.5 text-right font-semibold">
-                    {currencySymbol} {diamondValue.toLocaleString("en-IN")}
-                  </td>
-                </tr>
+                {hasDiamond && (
+                  <tr>
+                    <td className="py-2 px-2.5 font-medium text-[#A01633]">
+                      Diamond
+                      <span className="block text-[10px] text-muted-foreground font-normal">
+                        {finalDiamondClarity}
+                      </span>
+                    </td>
+                    <td className="py-2 px-2.5 text-muted-foreground text-[11px]">
+                      ₹55,000/ct
+                    </td>
+                    <td className="py-2 px-2.5 font-medium">
+                      {finalDiamondWeight}
+                    </td>
+                    <td className="py-2 px-2.5 text-right font-semibold">
+                      {currencySymbol} {diamondValue.toLocaleString("en-IN")}
+                    </td>
+                  </tr>
+                )}
                 <tr>
                   <td className="py-2 px-2.5 font-medium text-[#A01633]">
                     Making Charges

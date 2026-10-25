@@ -471,6 +471,8 @@ export function PurchaseCartRow() {
       <JewelryPDPAccordions
         price={selectedVariant?.price ?? product.price}
         productName={product.name}
+        sku={selectedVariant?.sku || product.sku}
+        attributes={product.attributes}
       />
       {preorderPurchase ? (
         <div className="space-y-3 rounded-md border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-900 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-100">

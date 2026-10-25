@@ -40,10 +40,9 @@ export const shopByGender: SectionDefinition = {
       <div className="mx-auto max-w-[1285px] px-4">
         <div className="h-8 w-48 bg-stone-200 rounded-md mx-auto mb-4" />
         <div className="h-4 w-72 bg-stone-200 rounded-md mx-auto mb-12" />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="aspect-[4/4.3] bg-stone-200 rounded-[18px]" />
-          <div className="aspect-[4/4.3] bg-stone-200 rounded-[18px]" />
-          <div className="aspect-[4/4.3] bg-stone-200 rounded-[18px]" />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="aspect-[1.91/1] bg-stone-200 rounded-2xl sm:rounded-3xl" />
+          <div className="aspect-[1.91/1] bg-stone-200 rounded-2xl sm:rounded-3xl" />
         </div>
       </div>
     </div>

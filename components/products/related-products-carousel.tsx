@@ -127,16 +127,20 @@ export function RelatedProductsCarousel({
           </div>
         </div>
       ) : (
-        <div className="mb-3.5 flex items-center justify-between gap-4 sm:mb-6">
-          <div className="min-w-0">
-            <h2 className="font-serif text-[20px] sm:text-[24px] text-[#222222] font-normal tracking-tight">
+        <div className="mb-6 sm:mb-8 flex items-center justify-between relative">
+          <div className="w-full text-center">
+            <h2 className="font-serif text-2xl sm:text-3xl text-[#111111] font-normal tracking-tight">
               {title}
             </h2>
             {subtitle && (
-              <p className="mt-0.5 text-xs text-muted-foreground">{subtitle}</p>
+              <p className="mt-1 text-xs text-neutral-500">{subtitle}</p>
             )}
           </div>
-          {arrows}
+          {arrows && (
+            <div className="absolute right-0 top-1/2 -translate-y-1/2 hidden sm:block">
+              {arrows}
+            </div>
+          )}
         </div>
       )}
 

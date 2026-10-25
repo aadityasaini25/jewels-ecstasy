@@ -77,14 +77,45 @@ const SEARCH_CATEGORIES = [
 
 const MOBILE_MENU_CATEGORIES = [
   {
+    name: "Rings",
+    href: "/categories/rings",
+    subcategories: [
+      { name: "All Rings", href: "/categories/rings" },
+      { name: "Engagement Rings", href: "/categories/rings?style=engagement" },
+      { name: "Solitaire Rings", href: "/categories/rings?style=solitaire" },
+      { name: "Wedding Rings", href: "/categories/rings?style=wedding" },
+      { name: "Men's Rings", href: "/categories/rings?style=mens" },
+      { name: "Ladies Rings", href: "/categories/rings?style=ladies" },
+    ],
+  },
+  {
+    name: "Necklaces",
+    href: "/categories/necklaces",
+    subcategories: [
+      { name: "All Necklaces", href: "/categories/necklaces" },
+      { name: "Chain Necklaces", href: "/categories/necklaces?style=chain" },
+      { name: "Pendent Necklaces", href: "/categories/necklaces?style=pendent" },
+      { name: "Tennis Necklaces", href: "/categories/necklaces?style=tennis" },
+    ],
+  },
+  {
     name: "Earrings",
     href: "/categories/earrings",
     subcategories: [
       { name: "All Earrings", href: "/categories/earrings" },
       { name: "Stud Earrings", href: "/categories/earrings?style=studs" },
-      { name: "Jhumkas", href: "/categories/earrings?style=jhumkas" },
-      { name: "Drop & Danglers", href: "/categories/earrings?style=drops" },
-      { name: "Hoops & Balis", href: "/categories/earrings?style=hoops" },
+      { name: "Hoop Earrings", href: "/categories/earrings?style=hoop" },
+      { name: "Drop & Dangle Earrings", href: "/categories/earrings?style=drops" },
+      { name: "Ear Cuffs & Climbers", href: "/categories/earrings?style=cuffs" },
+    ],
+  },
+  {
+    name: "Bracelets",
+    href: "/categories/bracelets",
+    subcategories: [
+      { name: "All Bracelets", href: "/categories/bracelets" },
+      { name: "Tennis Bracelets", href: "/categories/bracelets?style=tennis" },
+      { name: "Fashion Bracelets", href: "/categories/bracelets?style=fashion" },
     ],
   },
   {
@@ -92,61 +123,232 @@ const MOBILE_MENU_CATEGORIES = [
     href: "/categories/pendants",
     subcategories: [
       { name: "All Pendants", href: "/categories/pendants" },
-      { name: "Solitaire Pendants", href: "/categories/pendants?type=solitaire" },
-      { name: "Gemstone Pendants", href: "/categories/pendants?type=gemstone" },
-      { name: "Religious Pendants", href: "/categories/pendants?type=religious" },
+      { name: "Solitaire Pendants", href: "/categories/pendants?style=solitaire" },
+      { name: "Hearts & love Pendants", href: "/categories/pendants?style=heart" },
+      { name: "Religious Symbol Pendants", href: "/categories/pendants?style=religious" },
+      { name: "Initial Pendants", href: "/categories/pendants?style=initial" },
     ],
   },
+];
+
+interface NavDropdownItem {
+  label: string;
+  href: string;
+}
+
+interface NavCategoryConfig {
+  key: string;
+  name: string;
+  href: string;
+  align?: "left" | "right";
+  leftColumn: {
+    style: {
+      title: string;
+      items: NavDropdownItem[];
+    };
+    metal: {
+      title: string;
+      items: NavDropdownItem[];
+    };
+  };
+  rightColumn: {
+    price: {
+      title: string;
+      items: NavDropdownItem[];
+    };
+    newArrivalsHref: string;
+  };
+}
+
+const ORRA_NAV_CATEGORIES: NavCategoryConfig[] = [
   {
-    name: "Rings",
+    key: "rings",
+    name: "RINGS",
     href: "/categories/rings",
-    subcategories: [
-      { name: "All Rings", href: "/categories/rings" },
-      { name: "Solitaire Rings", href: "/categories/rings?type=solitaire" },
-      { name: "Engagement Rings", href: "/categories/rings?type=engagement" },
-      { name: "Daily Wear Rings", href: "/categories/rings?type=daily" },
-      { name: "Platinum Bands", href: "/categories/platinum" },
-      { name: "Men's Rings", href: "/categories/rings?gender=men" },
-    ],
+    align: "left",
+    leftColumn: {
+      style: {
+        title: "SUB PRODUCTS",
+        items: [
+          { label: "Engagement Rings", href: "/categories/rings?style=engagement" },
+          { label: "Solitaire Rings", href: "/categories/rings?style=solitaire" },
+          { label: "Wedding Rings", href: "/categories/rings?style=wedding" },
+          { label: "Men's Rings", href: "/categories/rings?style=mens" },
+          { label: "Ladies Rings", href: "/categories/rings?style=ladies" },
+        ],
+      },
+      metal: {
+        title: "SHOP BY METAL",
+        items: [
+          { label: "Yellow Gold", href: "/categories/rings?metal=yellow-gold" },
+          { label: "Rose Gold", href: "/categories/rings?metal=rose-gold" },
+          { label: "White Gold", href: "/categories/rings?metal=white-gold" },
+          { label: "Platinum", href: "/categories/rings?metal=platinum" },
+        ],
+      },
+    },
+    rightColumn: {
+      price: {
+        title: "SHOP BY PRICE",
+        items: [
+          { label: "Below ₹20k", href: "/categories/rings?maxPrice=20000" },
+          { label: "₹20k - ₹50k", href: "/categories/rings?minPrice=20000&maxPrice=50000" },
+          { label: "₹50k - ₹75k", href: "/categories/rings?minPrice=50000&maxPrice=75000" },
+          { label: "₹75k - ₹1L", href: "/categories/rings?minPrice=75000&maxPrice=100000" },
+          { label: "Above ₹1L", href: "/categories/rings?minPrice=100000" },
+        ],
+      },
+      newArrivalsHref: "/categories/rings?sort=newest",
+    },
   },
   {
-    name: "Nosepins",
-    href: "/categories/nosepins",
-    subcategories: [
-      { name: "All Nosepins", href: "/categories/nosepins" },
-      { name: "Diamond Stud Nosepins", href: "/categories/nosepins?type=diamond" },
-      { name: "Gold Wire Nosepins", href: "/categories/nosepins?type=gold" },
-    ],
+    key: "necklaces",
+    name: "NECKLACES",
+    href: "/categories/necklaces",
+    align: "left",
+    leftColumn: {
+      style: {
+        title: "SUB PRODUCTS",
+        items: [
+          { label: "Chain Necklaces", href: "/categories/necklaces?style=chain" },
+          { label: "Pendent Necklaces", href: "/categories/necklaces?style=pendent" },
+          { label: "Tennis Necklaces", href: "/categories/necklaces?style=tennis" },
+        ],
+      },
+      metal: {
+        title: "SHOP BY METAL",
+        items: [
+          { label: "Yellow Gold", href: "/categories/necklaces?metal=yellow-gold" },
+          { label: "Rose Gold", href: "/categories/necklaces?metal=rose-gold" },
+          { label: "White Gold", href: "/categories/necklaces?metal=white-gold" },
+        ],
+      },
+    },
+    rightColumn: {
+      price: {
+        title: "SHOP BY PRICE",
+        items: [
+          { label: "Below ₹20k", href: "/categories/necklaces?maxPrice=20000" },
+          { label: "₹20k - ₹50k", href: "/categories/necklaces?minPrice=20000&maxPrice=50000" },
+          { label: "₹50k - ₹75k", href: "/categories/necklaces?minPrice=50000&maxPrice=75000" },
+          { label: "₹75k - ₹1L", href: "/categories/necklaces?minPrice=75000&maxPrice=100000" },
+          { label: "Above ₹1L", href: "/categories/necklaces?minPrice=100000" },
+        ],
+      },
+      newArrivalsHref: "/categories/necklaces?sort=newest",
+    },
   },
   {
-    name: "Bangles & Bracelets",
-    href: "/categories/bangles-bracelets",
-    subcategories: [
-      { name: "All Bangles & Bracelets", href: "/categories/bangles-bracelets" },
-      { name: "Daily Wear Bangles", href: "/categories/bangles-bracelets?type=daily" },
-      { name: "Diamond Bracelets", href: "/categories/bangles-bracelets?type=diamond" },
-      { name: "Traditional Kada", href: "/categories/bangles-bracelets?type=kada" },
-    ],
+    key: "earrings",
+    name: "EARRINGS",
+    href: "/categories/earrings",
+    align: "left",
+    leftColumn: {
+      style: {
+        title: "SUB PRODUCTS",
+        items: [
+          { label: "Stud Earrings", href: "/categories/earrings?style=studs" },
+          { label: "Hoop Earrings", href: "/categories/earrings?style=hoop" },
+          { label: "Drop & Dangle Earrings", href: "/categories/earrings?style=drops" },
+          { label: "Ear Cuffs & Climbers", href: "/categories/earrings?style=cuffs" },
+        ],
+      },
+      metal: {
+        title: "SHOP BY METAL",
+        items: [
+          { label: "Yellow Gold", href: "/categories/earrings?metal=yellow-gold" },
+          { label: "Rose Gold", href: "/categories/earrings?metal=rose-gold" },
+          { label: "White Gold", href: "/categories/earrings?metal=white-gold" },
+        ],
+      },
+    },
+    rightColumn: {
+      price: {
+        title: "SHOP BY PRICE",
+        items: [
+          { label: "Below ₹20k", href: "/categories/earrings?maxPrice=20000" },
+          { label: "₹20k - ₹50k", href: "/categories/earrings?minPrice=20000&maxPrice=50000" },
+          { label: "₹50k - ₹75k", href: "/categories/earrings?minPrice=50000&maxPrice=75000" },
+          { label: "₹75k - ₹1L", href: "/categories/earrings?minPrice=75000&maxPrice=100000" },
+          { label: "Above ₹1L", href: "/categories/earrings?minPrice=100000" },
+        ],
+      },
+      newArrivalsHref: "/categories/earrings?sort=newest",
+    },
   },
   {
-    name: "Diamond Jewellery",
-    href: "/categories/diamond-jewellery",
-    subcategories: [
-      { name: "All Diamond Jewellery", href: "/categories/diamond-jewellery" },
-      { name: "Diamond Rings", href: "/categories/rings?type=diamond" },
-      { name: "Diamond Earrings", href: "/categories/earrings?type=diamond" },
-      { name: "Diamond Necklaces", href: "/categories/necklaces?type=diamond" },
-    ],
+    key: "bracelets",
+    name: "BRACELETS",
+    href: "/categories/bracelets",
+    align: "right",
+    leftColumn: {
+      style: {
+        title: "SUB PRODUCTS",
+        items: [
+          { label: "Tennis Bracelets", href: "/categories/bracelets?style=tennis" },
+          { label: "Fashion Bracelets", href: "/categories/bracelets?style=fashion" },
+        ],
+      },
+      metal: {
+        title: "SHOP BY METAL",
+        items: [
+          { label: "Yellow Gold", href: "/categories/bracelets?metal=yellow-gold" },
+          { label: "Rose Gold", href: "/categories/bracelets?metal=rose-gold" },
+          { label: "White Gold", href: "/categories/bracelets?metal=white-gold" },
+        ],
+      },
+    },
+    rightColumn: {
+      price: {
+        title: "SHOP BY PRICE",
+        items: [
+          { label: "Below ₹20k", href: "/categories/bracelets?maxPrice=20000" },
+          { label: "₹20k - ₹50k", href: "/categories/bracelets?minPrice=20000&maxPrice=50000" },
+          { label: "₹50k - ₹75k", href: "/categories/bracelets?minPrice=50000&maxPrice=75000" },
+          { label: "₹75k - ₹1L", href: "/categories/bracelets?minPrice=75000&maxPrice=100000" },
+          { label: "Above ₹1L", href: "/categories/bracelets?minPrice=100000" },
+        ],
+      },
+      newArrivalsHref: "/categories/bracelets?sort=newest",
+    },
   },
   {
-    name: "More Jewellery",
-    href: "/categories/gold-jewellery",
-    subcategories: [
-      { name: "24KT Gold Coins & Bars", href: "/categories/gold-coins" },
-      { name: "Auspicious Mangalsutra", href: "/categories/mangalsutra" },
-      { name: "Platinum Collection", href: "/categories/platinum" },
-      { name: "Royal Bridal Symphony", href: "/collections/royal-bridal-symphony" },
-    ],
+    key: "pendants",
+    name: "PENDANTS",
+    href: "/categories/pendants",
+    align: "right",
+    leftColumn: {
+      style: {
+        title: "SUB PRODUCTS",
+        items: [
+          { label: "Solitaire Pendants", href: "/categories/pendants?style=solitaire" },
+          { label: "Hearts & love Pendants", href: "/categories/pendants?style=heart" },
+          { label: "Religious Symbol Pendants", href: "/categories/pendants?style=religious" },
+          { label: "Initial Pendants", href: "/categories/pendants?style=initial" },
+        ],
+      },
+      metal: {
+        title: "SHOP BY METAL",
+        items: [
+          { label: "Yellow Gold", href: "/categories/pendants?metal=yellow-gold" },
+          { label: "Rose Gold", href: "/categories/pendants?metal=rose-gold" },
+          { label: "White Gold", href: "/categories/pendants?metal=white-gold" },
+        ],
+      },
+    },
+    rightColumn: {
+      price: {
+        title: "SHOP BY PRICE",
+        items: [
+          { label: "Below ₹20k", href: "/categories/pendants?maxPrice=20000" },
+          { label: "₹20k - ₹50k", href: "/categories/pendants?minPrice=20000&maxPrice=50000" },
+          { label: "₹50k - ₹75k", href: "/categories/pendants?minPrice=50000&maxPrice=75000" },
+          { label: "₹75k - ₹1L", href: "/categories/pendants?minPrice=75000&maxPrice=100000" },
+          { label: "Above ₹1L", href: "/categories/pendants?minPrice=100000" },
+        ],
+      },
+      newArrivalsHref: "/categories/pendants?sort=newest",
+    },
   },
 ];
 
@@ -232,150 +434,68 @@ export function JewelsEcstasyHeader({
   );
 
   return (
-    <header className="w-full bg-[#FCF9F5] sticky top-0 z-50 select-none shadow-[0_4px_20px_rgba(42,27,20,0.06)] font-sans">
+    <header className="w-full bg-white sticky top-0 z-50 select-none shadow-[0_2px_12px_rgba(0,0,0,0.04)] font-sans">
       {/* ============================================================ */}
-      {/* 1. TOP ANNOUNCEMENT BAR (Deep Royal Maroon with Gold Motifs) */}
+      {/* ROW 1: MINIMAL MAIN HEADER (White, Height ~76-80px)          */}
+      {/* Logo (Left) | Search Bar (Center) | Utility Icons (Right)    */}
       {/* ============================================================ */}
-      <div className="w-full bg-gradient-to-r from-[#4A0B16] via-[#61101E] to-[#4A0B16] text-[#F9EAD4] border-b border-[#D4AF37]/25">
-        <div className="max-w-[1720px] mx-auto px-3 sm:px-6 lg:px-8 xl:px-10 h-[34px] sm:h-[36px] flex items-center justify-between text-[11px] sm:text-[12px] font-medium tracking-wide">
-          {/* Left Highlights (Desktop) */}
-          <div className="hidden lg:flex items-center gap-4 text-[#E6C987]/90">
-            {/* Subtle Gold Ornamental Floral Motif */}
-            <svg
-              className="w-3.5 h-3.5 text-[#D4AF37]/70 shrink-0"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-            >
-              <path d="M12 2L13.8 8.2L20 10L13.8 11.8L12 18L10.2 11.8L4 10L10.2 8.2L12 2Z" />
-            </svg>
-            <span className="flex items-center gap-1.5 hover:text-[#FFF4DC] transition-colors">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37]" />
-              <span>100% BIS Hallmarked 22KT Gold</span>
-            </span>
-            <span className="text-[#D4AF37]/40">◆</span>
-            <span className="flex items-center gap-1.5 hover:text-[#FFF4DC] transition-colors">
-              <Gem className="w-3.5 h-3.5 text-[#D4AF37]" />
-              <span>Certified Natural Diamonds</span>
-            </span>
-          </div>
-
-          {/* Center Announcement & Easy Gold Scheme CTA */}
-          <div className="flex-1 lg:flex-initial flex items-center justify-center gap-1.5 sm:gap-2 text-center text-white/95 min-w-0">
-            <Sparkles className="w-3.5 h-3.5 text-[#E6C987] shrink-0 animate-pulse" />
-            <span className="truncate max-w-[130px] xs:max-w-[200px] sm:max-w-none text-[10px] sm:text-[12px]">
-              Save the BIG Joy for later with our <strong className="font-semibold text-[#FFDF80]">Easy Gold Scheme</strong>
-            </span>
-            <button
-              type="button"
-              onClick={() => setGoldSchemeOpen(true)}
-              className="ml-0.5 sm:ml-1 inline-flex items-center gap-0.5 sm:gap-1 bg-[#D4AF37] hover:bg-[#E6C987] text-[#4A0B16] font-bold text-[9px] sm:text-[11px] uppercase tracking-wider px-1.5 sm:px-2.5 py-0.5 rounded-full transition-all duration-200 hover:scale-105 shadow-xs cursor-pointer shrink-0"
-            >
-              <span>Join Scheme</span>
-              <ArrowRight className="w-2.5 h-2.5 stroke-[2.5]" />
-            </button>
-          </div>
-
-          {/* Right Links (Desktop: Store Locator & Currency) */}
-          <div className="hidden lg:flex items-center gap-4 text-[#E6C987]/90">
-            <Link
-              href="/contact"
-              className="flex items-center gap-1.5 hover:text-[#FFF4DC] transition-colors text-white/90"
-            >
-              <MapPin className="w-3.5 h-3.5 text-[#D4AF37]" />
-              <span>Store Locator</span>
-            </Link>
-            <span className="text-[#D4AF37]/40">◆</span>
-            {/* Country / Currency selector */}
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <button
-                  type="button"
-                  className="flex items-center gap-1.5 hover:text-[#FFF4DC] transition-colors cursor-pointer outline-hidden"
-                >
-                  <div className="w-4 h-4 rounded-full overflow-hidden shrink-0 flex items-center justify-center border border-[#D4AF37]/50">
-                    <FlagIcon countryCode="in" size={16} className="w-4 h-4 object-cover" />
-                  </div>
-                  <span className="font-semibold text-[#FFF4DC]">India (₹ INR)</span>
-                  <ChevronDown className="w-3 h-3 text-[#E6C987]" />
-                </button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-48 bg-[#FFFDF9] border border-[#D8C5A8] p-1.5 shadow-xl text-[#2A1B14] z-50">
-                {countryMenuItems}
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
-        </div>
-      </div>
-
-      {/* ============================================================ */}
-      {/* 2. MAIN LUXURY BRAND HEADER (Warm Ivory with Gold Accents)   */}
-      {/* ============================================================ */}
-      <div className="relative w-full bg-[#FCF9F5] border-b border-[#E8DAC8] py-2 sm:py-3 lg:py-3.5">
-        {/* Delicate Ornamental Corner Motifs (Desktop) */}
-        <div className="absolute top-1 left-2 pointer-events-none hidden xl:block opacity-40">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path d="M2 22V6C2 3.79086 3.79086 2 6 2H22" stroke="#C5A46D" strokeWidth="1.2" />
-            <circle cx="6" cy="6" r="2" fill="#C5A46D" />
-          </svg>
-        </div>
-        <div className="absolute top-1 right-2 pointer-events-none hidden xl:block opacity-40">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path d="M22 22V6C22 3.79086 20.2091 2 18 2H2" stroke="#C5A46D" strokeWidth="1.2" />
-            <circle cx="18" cy="6" r="2" fill="#C5A46D" />
-          </svg>
-        </div>
-
-        {/* MOBILE TOP ROW (<768px): menu · logo ········ country · wishlist · bag */}
-        <div className="md:hidden flex items-center justify-between gap-2 px-3 min-w-0">
-          <div className="flex items-center gap-1.5 min-w-0">
+      <div className="w-full bg-white border-b border-[#F0EBE1] h-[78px] sm:h-[84px] flex items-center">
+        {/* MOBILE TOP ROW (<768px) */}
+        <div className="md:hidden w-full flex items-center justify-between gap-3 px-3 min-w-0">
+          <div className="flex items-center gap-2 min-w-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
-              className="-ml-1 p-1 text-[#3D2517] hover:bg-[#F7E6DC] rounded-md transition-colors shrink-0"
+              className="-ml-1 p-1 text-[#27272A] hover:bg-[#F3F4F6] rounded-md transition-colors shrink-0"
               aria-label="Open navigation menu"
             >
               <Menu className="w-[22px] h-[22px] stroke-[1.6]" />
             </button>
             <Link href="/" className="block shrink min-w-0" aria-label="Jewels Ecstasy — Home">
               <img
-                src="/images/jewels-ecstasy-logo.png"
-                alt="Jewels Ecstasy — Luxury Indian Jewellery"
-                width={1876}
-                height={943}
-                style={{ imageRendering: "-webkit-optimize-contrast" }}
-                className="block h-[46px] min-[390px]:h-[50px] w-auto max-w-full object-contain"
+                src="/images/je-logo.webp"
+                alt="Jewels Ecstasy Logo"
+                width={2172}
+                height={724}
+                className="block h-[42px] min-[390px]:h-[48px] w-auto max-w-[150px] min-[390px]:max-w-[170px] object-contain"
               />
             </Link>
           </div>
 
-          <div className="flex items-center gap-1 min-[390px]:gap-1.5 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
+            {/* Mobile Country / Currency Selector (India) */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <button
                   type="button"
-                  className="flex items-center gap-1 h-[28px] pl-1.5 pr-1.5 rounded-full border border-[#F3CDBD] bg-white text-[12px] font-medium text-[#3D2517] cursor-pointer outline-hidden"
-                  aria-label="Select country: India"
+                  className="p-1 flex items-center gap-1 text-[#27272A] hover:text-[#740D20] transition-colors cursor-pointer"
+                  aria-label="Select Country and Currency"
                 >
-                  <span className="w-4 h-4 rounded-full overflow-hidden shrink-0 flex items-center justify-center">
-                    <FlagIcon countryCode="in" size={16} className="w-4 h-4 object-cover" />
-                  </span>
-                  <span>India</span>
-                  <ChevronDown className="w-3 h-3 text-[#E8705A] stroke-[2]" />
+                  <FlagIcon countryCode="in" size={15} className="rounded-full shadow-2xs" />
+                  <ChevronDown className="w-2.5 h-2.5 text-[#666666]" />
                 </button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-48 bg-[#FFFDF9] border border-[#D8C5A8] p-1.5 shadow-xl text-[#2A1B14] z-50">
+              <DropdownMenuContent align="end" className="w-48 bg-white border border-[#EADBCC] shadow-lg rounded-md p-1 z-50">
                 {countryMenuItems}
               </DropdownMenuContent>
             </DropdownMenu>
 
             <Link
+              href="/contact"
+              className="p-1 text-[#27272A] hover:text-[#740D20] transition-colors"
+              aria-label="Store Locator"
+            >
+              <MapPin className="w-[20px] h-[20px] stroke-[1.6]" />
+            </Link>
+
+            <Link
               href="/account/wishlist"
-              className="relative p-1.5 text-[#E8705A] hover:text-[#D4553C] transition-colors"
+              className="relative p-1 text-[#27272A] hover:text-[#740D20] transition-colors"
               aria-label="Wishlist"
             >
-              <Heart className="w-[22px] h-[22px] stroke-[1.4]" />
+              <Heart className="w-[21px] h-[21px] stroke-[1.5]" />
               {wishlistCount > 0 && (
-                <span className="absolute top-0 right-0 h-4 min-w-4 px-1 rounded-full bg-[#E8705A] text-white text-[9px] font-bold flex items-center justify-center border border-white">
+                <span className="absolute top-0 right-0 h-4 min-w-4 px-1 rounded-full bg-[#740D20] text-white text-[9px] font-bold flex items-center justify-center border border-white">
                   {wishlistCount}
                 </span>
               )}
@@ -383,12 +503,12 @@ export function JewelsEcstasyHeader({
 
             <Link
               href="/cart"
-              className="relative -mr-1 p-1.5 text-[#E8705A] hover:text-[#D4553C] transition-colors"
+              className="relative p-1 text-[#27272A] hover:text-[#740D20] transition-colors"
               aria-label="Shopping Bag"
             >
-              <ShoppingBag className="w-[22px] h-[22px] stroke-[1.4]" />
+              <ShoppingBag className="w-[21px] h-[21px] stroke-[1.5]" />
               {cartCount > 0 && (
-                <span className="absolute top-0 right-0 h-4 min-w-4 px-1 rounded-full bg-[#E8705A] text-white text-[9px] font-bold flex items-center justify-center border border-white">
+                <span className="absolute top-0 right-0 h-4 min-w-4 px-1 rounded-full bg-[#740D20] text-white text-[9px] font-bold flex items-center justify-center border border-white">
                   {cartCount}
                 </span>
               )}
@@ -396,92 +516,73 @@ export function JewelsEcstasyHeader({
           </div>
         </div>
 
-        <div className="max-w-[1720px] mx-auto px-2.5 sm:px-6 lg:px-8 xl:px-10 hidden md:flex items-center justify-between gap-1.5 sm:gap-4 lg:gap-8 min-w-0">
-          {/* Mobile Left: Menu Toggle Button */}
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen(true)}
-            className="lg:hidden p-1.5 text-[#4A0B16] hover:bg-[#F3E8DB] rounded-md transition-colors"
-            aria-label="Open navigation menu"
-          >
-            <Menu className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2]" />
-          </button>
-
-          {/* BRAND LOGO with Champagne-Gold Accents */}
+        {/* DESKTOP ROW (>=768px) */}
+        <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 hidden md:flex items-center justify-between gap-6 lg:gap-8 min-w-0">
+          {/* LEFT: BRAND LOGO (Jewels Ecstasy Luxury Logo) */}
           <Link
             href="/"
-            className="flex items-center gap-2 group shrink-0 transition-transform duration-200 hover:scale-[1.01]"
+            className="flex items-center shrink-0 transition-transform duration-200 hover:scale-[1.02]"
             aria-label="Jewels Ecstasy — Home"
           >
-            <div className="relative py-0.5">
-              <img
-                src="/images/jewels-ecstasy-logo.png"
-                alt="Jewels Ecstasy — Luxury Indian Jewellery"
-                style={{ imageRendering: "-webkit-optimize-contrast" }}
-                className="h-[38px] sm:h-[50px] lg:h-[64px] 2xl:h-[70px] w-auto max-w-[145px] sm:max-w-[200px] lg:max-w-[240px] object-contain drop-shadow-[0_2px_4px_rgba(212,175,55,0.15)]"
-              />
-            </div>
+            <img
+              src="/images/je-logo.webp"
+              alt="Jewels Ecstasy Logo"
+              width={2172}
+              height={724}
+              className="h-[52px] sm:h-[58px] lg:h-[64px] w-auto max-w-[180px] lg:max-w-[210px] object-contain"
+            />
           </Link>
 
-          {/* DESKTOP SEARCH BAR WITH JOYALUKKAS AUTOCOMPLETE */}
-          <div className="hidden md:flex flex-1 max-w-[580px] 2xl:max-w-[660px] mx-2 lg:mx-4">
+          {/* CENTER: CLEAN SEARCH BAR (~450-480px wide, height 44px, rounded-lg, thin border) */}
+          <div className="flex-1 max-w-[460px] xl:max-w-[490px] mx-auto">
             <JoyalukkasSearchBar
               variant="header-desktop"
               placeholder="Search for 22KT Gold, Solitaire Diamonds, Bridal Sets..."
             />
           </div>
 
-          {/* RIGHT ACTION CLUSTER: Concierge Phone, Gold Scheme, Account, Wishlist, Bag */}
-          <div className="flex items-center gap-1 sm:gap-4 lg:gap-6 2xl:gap-8 shrink-0">
-            {/* Desktop Concierge / Telephone area */}
-            <a
-              href="tel:+919876543210"
-              className="hidden xl:flex items-center gap-2.5 py-1 px-2.5 rounded-lg border border-[#E9DCC9] bg-[#FAF5EE] hover:border-[#C5A46D] transition-colors group"
-            >
-              <div className="w-8 h-8 rounded-full bg-[#61101E] text-[#FFDF80] flex items-center justify-center group-hover:scale-105 transition-transform">
-                <Phone className="w-3.5 h-3.5 stroke-[2]" />
-              </div>
-              <div className="flex flex-col text-left leading-tight">
-                <span className="text-[10px] uppercase tracking-wider text-[#8A7563] font-semibold">Toll-Free Concierge</span>
-                <span className="text-[13px] font-bold text-[#4A0B16] font-serif tracking-tight">+91 98765 43210</span>
-              </div>
-            </a>
-
-            {/* Gold Scheme Bullion Shortcut (Desktop/Tablet) */}
-            <button
-              type="button"
-              onClick={() => setGoldSchemeOpen(true)}
-              className="hidden lg:flex items-center gap-2 py-1 px-3 rounded-full bg-gradient-to-r from-[#FAF1E3] to-[#F5E6CC] border border-[#D4AF37]/60 hover:border-[#D4AF37] hover:shadow-xs transition-all cursor-pointer group"
-              aria-label="Easy Gold Scheme"
-            >
-              <img
-                src="/images/gold-scheme-bars.png"
-                alt="Gold Scheme"
-                className="h-[20px] w-auto object-contain shrink-0 group-hover:scale-110 transition-transform"
-              />
-              <div className="flex flex-col text-left leading-none">
-                <span className="text-[9px] uppercase tracking-wider text-[#A67C2E] font-bold">Smart Invest</span>
-                <span className="text-[11.5px] font-bold text-[#4A0B16]">Gold Scheme</span>
-              </div>
-            </button>
-
-            {/* 1. Account Button & Luxury Dropdown */}
+          {/* RIGHT: UTILITY ICONS (India Currency/Country, Stores, Account, Wishlist, Bag) */}
+          <div className="flex items-center gap-5 lg:gap-6 shrink-0 text-[#27272A]">
+            {/* Country / Currency Selector (India section in header) */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <button
                   type="button"
-                  className="flex flex-col items-center justify-center text-[#3D2517] hover:text-[#7A1122] transition-colors group p-1 cursor-pointer outline-hidden"
-                  aria-label="User Account"
+                  className="flex items-center gap-1.5 text-[#27272A] hover:text-[#740D20] transition-colors cursor-pointer text-xs font-semibold py-1 px-2 rounded-md hover:bg-[#F9F6F0]"
+                  aria-label="Select Country and Currency"
                 >
-                  <div className="relative p-1 rounded-full group-hover:bg-[#F2E5D5] transition-colors">
-                    <User className="w-5 h-5 2xl:w-6 2xl:h-6 stroke-[1.8] group-hover:scale-105 transition-transform" />
-                  </div>
-                  <span className="hidden md:inline text-[10.5px] 2xl:text-[11.5px] font-medium tracking-tight mt-0.5 truncate max-w-[64px]">
-                    {user?.name ? user.name.split(" ")[0] : "Account"}
-                  </span>
+                  <FlagIcon countryCode="in" size={15} className="rounded-full shadow-2xs shrink-0" />
+                  <span className="tracking-wide">India (₹ INR)</span>
+                  <ChevronDown className="w-3 h-3 text-[#666666]" />
                 </button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-56 bg-[#FFFDF9] border border-[#D8C5A8] p-2 shadow-2xl rounded-lg text-[#2A1B14] z-50">
+              <DropdownMenuContent align="end" className="w-48 bg-white border border-[#EADBCC] shadow-lg rounded-md p-1 z-50">
+                {countryMenuItems}
+              </DropdownMenuContent>
+            </DropdownMenu>
+
+            {/* 1. Store Locator with Pin Icon and Label */}
+            <Link
+              href="/contact"
+              className="flex items-center gap-1.5 text-[#27272A] hover:text-[#740D20] transition-colors group cursor-pointer"
+              aria-label="Stores"
+            >
+              <MapPin className="w-[19px] h-[19px] stroke-[1.8] group-hover:scale-105 transition-transform text-[#27272A]" />
+              <span className="text-xs font-semibold tracking-wider uppercase">Stores</span>
+            </Link>
+
+            {/* 2. Account Button with User Outline Icon */}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button
+                  type="button"
+                  className="flex items-center justify-center text-[#27272A] hover:text-[#740D20] transition-colors group cursor-pointer outline-hidden p-1"
+                  aria-label="User Account"
+                >
+                  <User className="w-[23px] h-[23px] stroke-[1.5] group-hover:scale-105 transition-transform text-[#27272A]" />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-60 bg-[#FFFDF9] border border-[#D8C5A8] p-2 shadow-2xl rounded-lg text-[#2A1B14] z-50">
                 {user ? (
                   <>
                     <div className="px-3 py-2 bg-gradient-to-r from-[#F9EFE6] to-[#FCF8F2] rounded-md border border-[#EADBCC] mb-2">
@@ -509,6 +610,13 @@ export function JewelsEcstasyHeader({
                     </DropdownMenuItem>
                     <DropdownMenuSeparator className="bg-[#E8DAC8] my-1" />
                     <DropdownMenuItem
+                      onClick={() => setGoldSchemeOpen(true)}
+                      className="text-xs py-2 px-3 hover:bg-[#F5EADB] rounded cursor-pointer font-medium text-[#A16207]"
+                    >
+                      Smart Invest Gold Scheme
+                    </DropdownMenuItem>
+                    <DropdownMenuSeparator className="bg-[#E8DAC8] my-1" />
+                    <DropdownMenuItem
                       onClick={() => signOutAndReload(locale)}
                       className="text-xs py-2 px-3 text-[#A81D33] hover:bg-rose-50 rounded cursor-pointer font-semibold"
                     >
@@ -519,11 +627,11 @@ export function JewelsEcstasyHeader({
                   <>
                     <div className="p-2 mb-1 text-center bg-gradient-to-b from-[#FAF3EA] to-[#F5ECE0] rounded border border-[#E8DAC8]">
                       <p className="text-[11px] text-[#735A47] mb-2 font-medium">
-                        Sign in to access your wishlist, diamond certificates & orders.
+                        Sign in to access your orders, wishlist & gold scheme.
                       </p>
                       <Link
                         href="/login"
-                        className="block w-full py-1.5 px-3 bg-[#61101E] hover:bg-[#7D1426] text-white rounded text-xs font-bold transition-colors shadow-2xs"
+                        className="block w-full py-1.5 px-3 bg-[#740D20] hover:bg-[#5E0A1A] text-white rounded text-xs font-bold transition-colors shadow-2xs"
                       >
                         Sign In
                       </Link>
@@ -532,6 +640,12 @@ export function JewelsEcstasyHeader({
                       <Link href="/register" className="text-xs py-2 px-3 hover:bg-[#F5EADB] rounded cursor-pointer font-medium">
                         Create New Account
                       </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem
+                      onClick={() => setGoldSchemeOpen(true)}
+                      className="text-xs py-2 px-3 hover:bg-[#F5EADB] rounded cursor-pointer font-medium text-[#A16207]"
+                    >
+                      Smart Invest Gold Scheme
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
                       <Link href="/contact" className="text-xs py-2 px-3 hover:bg-[#F5EADB] rounded cursor-pointer font-medium">
@@ -543,268 +657,184 @@ export function JewelsEcstasyHeader({
               </DropdownMenuContent>
             </DropdownMenu>
 
-            {/* 2. Wishlist Button */}
+            {/* 3. Wishlist Button with Heart Outline Icon */}
             <Link
               href="/account/wishlist"
-              className="flex flex-col items-center justify-center text-[#3D2517] hover:text-[#7A1122] transition-colors group p-1"
+              className="relative p-1 text-[#27272A] hover:text-[#740D20] transition-colors group"
               aria-label="Wishlist"
             >
-              <div className="relative p-1 rounded-full group-hover:bg-[#F2E5D5] transition-colors">
-                <Heart className="w-5 h-5 2xl:w-6 2xl:h-6 stroke-[1.8] group-hover:scale-105 transition-transform" />
-                {wishlistCount > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 h-4 min-w-4 px-1 rounded-full bg-[#8A162B] text-white text-[10px] font-bold flex items-center justify-center shadow-xs border border-white">
-                    {wishlistCount}
-                  </span>
-                )}
-              </div>
-              <span className="hidden md:inline text-[10.5px] 2xl:text-[11.5px] font-medium tracking-tight mt-0.5">
-                Wishlist
-              </span>
+              <Heart className="w-[23px] h-[23px] stroke-[1.5] group-hover:scale-105 transition-transform text-[#27272A]" />
+              {wishlistCount > 0 && (
+                <span className="absolute -top-1 -right-2 h-4 min-w-4 px-1 rounded-full bg-[#740D20] text-white text-[9px] font-bold flex items-center justify-center border border-white">
+                  {wishlistCount}
+                </span>
+              )}
             </Link>
 
-            {/* 3. Shopping Bag Button */}
+            {/* 4. Bag Button with Shopping Bag Outline Icon */}
             <Link
               href="/cart"
-              className="flex flex-col items-center justify-center text-[#3D2517] hover:text-[#7A1122] transition-colors group p-1"
+              className="relative p-1 text-[#27272A] hover:text-[#740D20] transition-colors group"
               aria-label="Shopping Bag"
             >
-              <div className="relative p-1 rounded-full group-hover:bg-[#F2E5D5] transition-colors">
-                <ShoppingBag className="w-5 h-5 2xl:w-6 2xl:h-6 stroke-[1.8] group-hover:scale-105 transition-transform" />
-                {cartCount > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 h-4 min-w-4 px-1 rounded-full bg-[#61101E] text-white text-[10px] font-bold flex items-center justify-center shadow-xs border border-white">
-                    {cartCount}
-                  </span>
+              <ShoppingBag className="w-[23px] h-[23px] stroke-[1.5] group-hover:scale-105 transition-transform text-[#27272A]" />
+              {cartCount > 0 && (
+                <span className="absolute -top-1 -right-2 h-4 min-w-4 px-1 rounded-full bg-[#740D20] text-white text-[9px] font-bold flex items-center justify-center border border-white">
+                  {cartCount}
+                </span>
+              )}
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* MOBILE EXPANDED SEARCH BAR (<768px) */}
+      <div className="md:hidden px-3 py-2 bg-white border-b border-[#F0EBE1]">
+        <JoyalukkasSearchBar
+          variant="header-mobile"
+          placeholder="Search for Diamond Jewellery, Gold..."
+        />
+      </div>
+
+      {/* ============================================================ */}
+      {/* ROW 2: HORIZONTAL NAVIGATION BAR (Beige #F3E2CC, Height ~42px)*/}
+      {/* Inspired by ORRA navigation row: compact uppercase text      */}
+      {/* ============================================================ */}
+      {/* ============================================================ */}
+      {/* ROW 2: HORIZONTAL NAVIGATION BAR (Beige #F6E7D6, Height ~42px)*/}
+      {/* Exact ORRA navigation row with 2-column floating dropdowns    */}
+      {/* ============================================================ */}
+      <nav className="w-full bg-[#F6E7D6] border-b border-[#E7D6C3] hidden md:block">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-[42px] flex items-center justify-center whitespace-nowrap">
+          {/* Centered Navigation Links */}
+          <div className="flex items-center justify-center gap-6 lg:gap-7 xl:gap-8 text-[12px] xl:text-[12.5px] font-semibold tracking-wider uppercase">
+            {ORRA_NAV_CATEGORIES.map((item) => (
+              <div
+                key={item.key}
+                className="relative h-[42px] flex items-center group"
+                onMouseEnter={() => handleDropdownEnter(item.key)}
+                onMouseLeave={handleDropdownLeave}
+              >
+                <Link
+                  href={item.href}
+                  className={`h-full flex items-center transition-colors duration-150 ${
+                    activeDropdown === item.key
+                      ? "text-[#740D20]"
+                      : "text-[#292524] hover:text-[#740D20]"
+                  }`}
+                >
+                  <span>{item.name}</span>
+                  <ChevronDown
+                    className={`w-3 h-3 ml-1 text-[#57534E] shrink-0 transition-transform duration-200 ${
+                      activeDropdown === item.key
+                        ? "rotate-180 text-[#740D20]"
+                        : "group-hover:text-[#740D20]"
+                    }`}
+                  />
+                </Link>
+
+                {/* ORRA-STYLE 2-COLUMN FLOATING DROPDOWN CARD */}
+                {activeDropdown === item.key && (
+                  <div
+                    className={`absolute top-full ${
+                      item.align === "right" ? "right-0" : "left-0 -translate-x-2"
+                    } z-50 w-[490px] xl:w-[510px] bg-white rounded-b-[24px] shadow-[0_20px_50px_rgba(0,0,0,0.14)] border border-t-0 border-[#ECE6DE] px-8 pt-7 pb-8 text-left normal-case tracking-normal animate-in fade-in duration-150`}
+                    onMouseEnter={() => handleDropdownEnter(item.key)}
+                    onMouseLeave={handleDropdownLeave}
+                  >
+                    <div className="flex items-stretch justify-between">
+                      {/* LEFT COLUMN: SHOP BY STYLE & SHOP BY METAL */}
+                      <div className="w-[195px] flex flex-col shrink-0">
+                        {/* 1. SHOP BY STYLE */}
+                        <div>
+                          <div className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#111111] border-b border-[#F0EBE1] pb-2 mb-3.5">
+                            {item.leftColumn.style.title}
+                          </div>
+                          <div className="space-y-2">
+                            {item.leftColumn.style.items.map((sub) => (
+                              <Link
+                                key={sub.label}
+                                href={sub.href}
+                                onClick={() => setActiveDropdown(null)}
+                                className="text-[13px] text-[#3b3b3b] hover:text-[#740D20] transition-colors duration-150 block py-0.5 font-normal"
+                              >
+                                {sub.label}
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* 2. SHOP BY METAL */}
+                        <div className="mt-7">
+                          <div className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#111111] border-b border-[#F0EBE1] pb-2 mb-3.5">
+                            {item.leftColumn.metal.title}
+                          </div>
+                          <div className="space-y-2">
+                            {item.leftColumn.metal.items.map((sub) => (
+                              <Link
+                                key={sub.label}
+                                href={sub.href}
+                                onClick={() => setActiveDropdown(null)}
+                                className="text-[13px] text-[#3b3b3b] hover:text-[#740D20] transition-colors duration-150 block py-0.5 font-normal"
+                              >
+                                {sub.label}
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* VERTICAL DIVIDER */}
+                      <div className="w-px bg-[#F0EAE1] self-stretch mx-5 shrink-0" />
+
+                      {/* RIGHT COLUMN: SHOP BY PRICE & NEW ARRIVALS */}
+                      <div className="w-[195px] flex flex-col shrink-0">
+                        {/* 1. SHOP BY PRICE */}
+                        <div>
+                          <div className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#111111] border-b border-[#F0EBE1] pb-2 mb-3.5">
+                            {item.rightColumn.price.title}
+                          </div>
+                          <div className="space-y-2">
+                            {item.rightColumn.price.items.map((sub) => (
+                              <Link
+                                key={sub.label}
+                                href={sub.href}
+                                onClick={() => setActiveDropdown(null)}
+                                className="text-[13px] text-[#3b3b3b] hover:text-[#740D20] transition-colors duration-150 block py-0.5 font-normal"
+                              >
+                                {sub.label}
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* 2. NEW ARRIVALS */}
+                        <div className="mt-7">
+                          <Link
+                            href={item.rightColumn.newArrivalsHref}
+                            onClick={() => setActiveDropdown(null)}
+                            className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#111111] hover:text-[#740D20] transition-colors duration-150 block border-b border-[#F0EBE1] pb-2 cursor-pointer"
+                          >
+                            NEW ARRIVALS
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 )}
               </div>
-              <span className="hidden md:inline text-[10.5px] 2xl:text-[11.5px] font-medium tracking-tight mt-0.5">
-                Bag
-              </span>
-            </Link>
-          </div>
-        </div>
+            ))}
 
-        {/* MOBILE EXPANDED SEARCH ROW WITH JOYALUKKAS AUTOCOMPLETE */}
-        <div className="md:hidden mt-2 px-3">
-          <JoyalukkasSearchBar
-            variant="header-mobile"
-            placeholder="Search for Diamond Jewellery, Gold..."
-          />
-        </div>
-      </div>
-
-      {/* ============================================================ */}
-      {/* 3. CATEGORY NAVIGATION ROW (Cream Ivory with Gold Dividers) */}
-      {/* ============================================================ */}
-      <nav className="w-full bg-[#FAF5EE] border-b border-[#E8DAC8] overflow-x-auto no-scrollbar hidden md:block">
-        <div className="max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 h-[44px] 2xl:h-[48px] flex items-center justify-between text-[12.5px] 2xl:text-[13.5px] font-medium text-[#2E1D13] whitespace-nowrap">
-          {/* 1. New Arrivals (Soft Blush Highlight) */}
-          <Link
-            href="/products?sort=newest"
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FCEEEA] hover:bg-[#F9DDD6] text-[#7A1325] border border-[#F4D1C7] transition-all duration-200 font-semibold shadow-2xs hover:scale-105 shrink-0"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-[#A8263E]" />
-            <span>New Arrivals</span>
-          </Link>
-
-          <span className="text-[#C5A46D]/60 select-none">·</span>
-
-          {/* 2. Gold Jewellery (With Dropdown Panel) */}
-          <div
-            className="relative"
-            onMouseEnter={() => handleDropdownEnter("gold")}
-            onMouseLeave={handleDropdownLeave}
-          >
+            {/* OFFERS (Direct Link, No Dropdown) */}
             <Link
-              href="/categories/gold-jewellery"
-              className="py-2.5 flex items-center gap-1 text-[#2E1D13] hover:text-[#61101E] transition-colors group"
+              href="/products?filter=offers"
+              className="h-[42px] flex items-center text-[#292524] hover:text-[#740D20] transition-colors duration-150"
             >
-              <span className="group-hover:border-b-2 group-hover:border-[#C5A46D] transition-all">Gold Jewellery</span>
-              <ChevronDown className="w-3 h-3 text-[#A8884F] group-hover:rotate-180 transition-transform" />
+              Offers
             </Link>
-
-            {activeDropdown === "gold" && (
-              <div className="absolute top-full left-0 w-[420px] bg-[#FFFDF9] border border-[#D8C5A8] rounded-b-lg shadow-2xl p-4 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
-                <div className="text-[10px] uppercase tracking-wider font-bold text-[#A8884F] pb-2 border-b border-[#EADCC8] mb-3">
-                  Hallmarked 22KT & 18KT Pure Gold
-                </div>
-                <div className="grid grid-cols-2 gap-2 text-xs">
-                  <Link href="/categories/gold-jewellery" className="p-2 hover:bg-[#F8EFE4] rounded transition-colors block">
-                    <strong className="block text-[#4A0B16]">Bridal Gold Sets</strong>
-                    <span className="text-[11px] text-[#786454]">Chokers, Haram & Raani Haar</span>
-                  </Link>
-                  <Link href="/categories/bangles-bracelets" className="p-2 hover:bg-[#F8EFE4] rounded transition-colors block">
-                    <strong className="block text-[#4A0B16]">Bangles & Kadas</strong>
-                    <span className="text-[11px] text-[#786454]">Kadas, Kada Bracelets, Valayal</span>
-                  </Link>
-                  <Link href="/categories/necklaces" className="p-2 hover:bg-[#F8EFE4] rounded transition-colors block">
-                    <strong className="block text-[#4A0B16]">Chains & Pendants</strong>
-                    <span className="text-[11px] text-[#786454]">Daily wear & festive chains</span>
-                  </Link>
-                  <Link href="/categories/mangalsutra" className="p-2 hover:bg-[#F8EFE4] rounded transition-colors block">
-                    <strong className="block text-[#4A0B16]">Mangalsutras</strong>
-                    <span className="text-[11px] text-[#786454]">Traditional & modern designs</span>
-                  </Link>
-                </div>
-              </div>
-            )}
           </div>
-
-          <span className="text-[#C5A46D]/60 select-none">·</span>
-
-          {/* 3. Diamond Jewellery */}
-          <div
-            className="relative"
-            onMouseEnter={() => handleDropdownEnter("diamond")}
-            onMouseLeave={handleDropdownLeave}
-          >
-            <Link
-              href="/categories/diamond-jewellery"
-              className="py-2.5 flex items-center gap-1 text-[#2E1D13] hover:text-[#61101E] transition-colors group"
-            >
-              <span className="group-hover:border-b-2 group-hover:border-[#C5A46D] transition-all">Diamond Jewellery</span>
-              <ChevronDown className="w-3 h-3 text-[#A8884F] group-hover:rotate-180 transition-transform" />
-            </Link>
-
-            {activeDropdown === "diamond" && (
-              <div className="absolute top-full left-0 w-[420px] bg-[#FFFDF9] border border-[#D8C5A8] rounded-b-lg shadow-2xl p-4 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
-                <div className="text-[10px] uppercase tracking-wider font-bold text-[#A8884F] pb-2 border-b border-[#EADCC8] mb-3">
-                  Certified Natural Diamonds (IGI / SGL)
-                </div>
-                <div className="grid grid-cols-2 gap-2 text-xs">
-                  <Link href="/categories/diamond-jewellery" className="p-2 hover:bg-[#F8EFE4] rounded transition-colors block">
-                    <strong className="block text-[#4A0B16]">Solitaires & Rings</strong>
-                    <span className="text-[11px] text-[#786454]">Engagement & anniversary rings</span>
-                  </Link>
-                  <Link href="/categories/earrings" className="p-2 hover:bg-[#F8EFE4] rounded transition-colors block">
-                    <strong className="block text-[#4A0B16]">Diamond Earrings</strong>
-                    <span className="text-[11px] text-[#786454]">Studs, drops & chandeliers</span>
-                  </Link>
-                  <Link href="/categories/necklaces" className="p-2 hover:bg-[#F8EFE4] rounded transition-colors block">
-                    <strong className="block text-[#4A0B16]">Diamond Necklaces</strong>
-                    <span className="text-[11px] text-[#786454]">Tennis necklaces & pendants</span>
-                  </Link>
-                  <Link href="/categories/bangles-bracelets" className="p-2 hover:bg-[#F8EFE4] rounded transition-colors block">
-                    <strong className="block text-[#4A0B16]">Diamond Bracelets</strong>
-                    <span className="text-[11px] text-[#786454]">Tennis bracelets & cuffs</span>
-                  </Link>
-                </div>
-              </div>
-            )}
-          </div>
-
-          <span className="text-[#C5A46D]/60 select-none">·</span>
-
-          {/* 4. Earrings */}
-          <Link
-            href="/categories/earrings"
-            className="py-2.5 text-[#2E1D13] hover:text-[#61101E] transition-colors group"
-          >
-            <span className="group-hover:border-b-2 group-hover:border-[#C5A46D] transition-all">Earrings</span>
-          </Link>
-
-          <span className="text-[#C5A46D]/60 select-none">·</span>
-
-          {/* 5. Pendants & Necklaces */}
-          <Link
-            href="/categories/necklaces"
-            className="py-2.5 text-[#2E1D13] hover:text-[#61101E] transition-colors group"
-          >
-            <span className="group-hover:border-b-2 group-hover:border-[#C5A46D] transition-all">Pendants & Necklaces</span>
-          </Link>
-
-          <span className="text-[#C5A46D]/60 select-none">·</span>
-
-          {/* 6. Rings */}
-          <Link
-            href="/categories/rings"
-            className="py-2.5 text-[#2E1D13] hover:text-[#61101E] transition-colors group"
-          >
-            <span className="group-hover:border-b-2 group-hover:border-[#C5A46D] transition-all">Rings</span>
-          </Link>
-
-          <span className="text-[#C5A46D]/60 select-none">·</span>
-
-          {/* 7. Men's Jewellery */}
-          <Link
-            href="/products?filter=men"
-            className="py-2.5 text-[#2E1D13] hover:text-[#61101E] transition-colors group"
-          >
-            <span className="group-hover:border-b-2 group-hover:border-[#C5A46D] transition-all">Men&apos;s Jewellery</span>
-          </Link>
-
-          <span className="text-[#C5A46D]/60 select-none">·</span>
-
-          {/* 8. Gifting & Gold Coins */}
-          <Link
-            href="/categories/gold-coins"
-            className="py-2.5 flex items-center gap-1.5 text-[#2E1D13] hover:text-[#61101E] transition-colors group"
-          >
-            <Gift className="w-3.5 h-3.5 text-[#A8884F]" />
-            <span className="group-hover:border-b-2 group-hover:border-[#C5A46D] transition-all">Gifting</span>
-          </Link>
-
-          <span className="text-[#C5A46D]/60 select-none">·</span>
-
-          {/* 9. Wedding Collections */}
-          <Link
-            href="/collections/royal-bridal-symphony"
-            className="py-2.5 text-[#2E1D13] hover:text-[#61101E] transition-colors group"
-          >
-            <span className="group-hover:border-b-2 group-hover:border-[#C5A46D] transition-all">Wedding Collections</span>
-          </Link>
-
-          <span className="text-[#C5A46D]/60 select-none">·</span>
-
-          {/* 10. Offers (Elegant Maroon / Gold Badge) */}
-          <Link
-            href="/products?filter=offers"
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-[#61101E] to-[#7D1426] text-[#FFF4DC] border border-[#D4AF37]/50 font-semibold text-xs tracking-wide shadow-xs hover:brightness-110 transition-all shrink-0"
-          >
-            <Sparkles className="w-3 h-3 text-[#FFDF80]" />
-            <span>Offers</span>
-          </Link>
-
-          <span className="text-[#C5A46D]/60 select-none">·</span>
-
-          {/* 11. Today's Gold Rate (Muted Antique Gold Badge) */}
-          <button
-            type="button"
-            onClick={() => setGoldRateOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#FAF2E2] hover:bg-[#F5E6C7] text-[#735000] border border-[#C5A46D] transition-colors font-semibold text-xs cursor-pointer shrink-0"
-          >
-            <Award className="w-3.5 h-3.5 text-[#916600]" />
-            <span>Today&apos;s Gold Rate</span>
-            <span className="font-bold text-[#4A0B16] ml-0.5">₹7,485/g</span>
-          </button>
         </div>
       </nav>
-
-      {/* ============================================================ */}
-      {/* 4. SLIM JEWELLERY-BENEFITS STRIP (Hallmarking, Delivery, etc)*/}
-      {/* ============================================================ */}
-      <div className="w-full bg-[#FAF7F2] border-b border-[#EAE0D2] py-1.5 text-[#635345] text-[11px] 2xl:text-[11.5px] hidden sm:block">
-        <div className="max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 flex items-center justify-between gap-4 font-medium overflow-x-auto no-scrollbar">
-          <div className="flex items-center gap-1.5 shrink-0">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#916600]" />
-            <span>100% BIS Hallmarked 22KT Gold</span>
-          </div>
-          <span className="text-[#C5A46D]/40">|</span>
-          <div className="flex items-center gap-1.5 shrink-0">
-            <Gem className="w-3.5 h-3.5 text-[#916600]" />
-            <span>IGI / SGL Certified Natural Diamonds</span>
-          </div>
-          <span className="text-[#C5A46D]/40">|</span>
-          <div className="flex items-center gap-1.5 shrink-0">
-            <Clock className="w-3.5 h-3.5 text-[#916600]" />
-            <span>Lifetime Exchange & Guaranteed Buyback</span>
-          </div>
-          <span className="text-[#C5A46D]/40">|</span>
-          <div className="flex items-center gap-1.5 shrink-0">
-            <Gift className="w-3.5 h-3.5 text-[#916600]" />
-            <span>Free Insured Pan-India Express Delivery</span>
-          </div>
-        </div>
-      </div>
 
       {/* ============================================================ */}
       {/* TODAY'S GOLD RATE DIALOG MODAL                               */}

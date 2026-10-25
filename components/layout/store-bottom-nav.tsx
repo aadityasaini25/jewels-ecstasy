@@ -155,15 +155,20 @@ export function StoreBottomNav({
         <div className="flex items-center gap-3 px-4 py-2.5">
           <button
             type="button"
+            data-testid="mobile-sticky-add-to-cart"
             onClick={() => {
-              const addBtn = document.querySelector(
+              const addBtn = (document.querySelector(
                 '[data-action="add-to-cart"]',
-              ) as HTMLButtonElement | null;
+              ) ||
+                document.getElementById("add-to-cart-button") ||
+                document.querySelector('button[data-action="add-to-cart"]')) as HTMLButtonElement | null;
               if (addBtn) {
                 addBtn.click();
+              } else {
+                window.dispatchEvent(new CustomEvent("trigger-add-to-cart"));
               }
             }}
-            className="flex-1 h-12 rounded-md bg-[#A01633] text-white flex items-center justify-center gap-2 font-bold text-xs uppercase tracking-wider hover:bg-[#800020] transition-colors shadow-sm"
+            className="flex-1 h-12 rounded-md bg-[#A01633] text-white flex items-center justify-center gap-2 font-bold text-xs uppercase tracking-wider hover:bg-[#800020] transition-colors shadow-sm cursor-pointer"
           >
             <svg
               className="w-4 h-4 fill-none stroke-current stroke-2"

@@ -1,4 +1,5 @@
 import { ProductDetails } from "@/components/products/product-details";
+import { OrraJewelryPDP } from "@/components/products/orra-jewelry-pdp";
 import { ProductDetailsSkeleton } from "@/components/products/product-details-skeleton";
 import type { ProductPageProduct } from "@/lib/products/purchase-product";
 import { getProductFulfillmentNotes } from "@/lib/products/product-fulfillment-notes";
@@ -119,33 +120,11 @@ async function renderProductMain({
   const standaloneSpecs = pageSections?.has("product-specification") ?? false;
 
   return (
-    // An inline-size container spanning the surface: the gallery's bleed
-    // (--store-content-inset in globals.css) is measured against it.
     <div className="@container w-full">
-    <div className="container mx-auto px-4 pt-6 lg:pt-8">
-      <ProductDetails
-        product={product as unknown as ProductPageProduct}
+      <OrraJewelryPDP
+        product={product as never}
         locale={ctx.locale}
-        isMultiVendor={ctx.isMultiVendorEnabled}
-        fulfillment={productFulfillment}
-        finalSale={finalSale}
-        galleryLayout={settings.galleryLayout as ProductGalleryLayout}
-        rowGroups={visibleProductDetailGroups(
-          parseProductDetailGroups(settings.rows),
-        )}
-        detail={parseProductDetailConfig(settings.detailStyle)}
-        standaloneSpecs={standaloneSpecs}
-        // The tab strip names only what the shopper can land on. The inline
-        // table always draws (with its own empty state); the standalone one
-        // draws nothing live for a product without rows. A hidden or removed
-        // Reviews section takes its tab and the rating's link with it.
-        sectionTargets={{
-          specifications:
-            !standaloneSpecs || readSpecificationRows(product).length > 0,
-          reviews: pageSections?.has("product-reviews") ?? true,
-        }}
       />
-    </div>
     </div>
   );
 }

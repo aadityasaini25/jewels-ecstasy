@@ -735,7 +735,7 @@ export const ModernProductCard = memo(function ModernProductCard({
               "relative overflow-hidden",
               !cardStyle.previewBorder && PRODUCT_CARD_PREVIEW_BORDER_CLASS,
               !cardStyle.previewBackground &&
-                "bg-[#f3f4f6] dark:bg-zinc-800/50",
+                "bg-white dark:bg-zinc-900 border-0",
             )}
             style={{
               ...cardPreviewStageCss(cardStyle),
