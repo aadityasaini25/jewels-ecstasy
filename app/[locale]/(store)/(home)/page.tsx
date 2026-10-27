@@ -61,11 +61,68 @@ export default async function HomePage({ params }: PageProps) {
   setRequestLocale(locale);
 
   const { sections, ctx } = await getHomePageRender(locale as Locale);
+
+  // Position sections as requested:
+  // 1. Move "100% Certified by International Standards" directly below "Our Collections"
+  // 2. Keep the 5-column benefits section (trust-bar) at the bottom of the homepage above the footer
+  // Clear subtitles on specific editorial sections as requested by client
+  const cleanedSections = sections.map((s) => {
+    if (
+      s.type === "category-list" ||
+      s.type === "shop-by-gender" ||
+      s.type === "collection-list" ||
+      s.type === "product-group"
+    ) {
+      return {
+        ...s,
+        settings: {
+          ...s.settings,
+          subtitle: "",
+        },
+      };
+    }
+    return s;
+  });
+
+  const certSection = cleanedSections.find(
+    (s) =>
+      s.id === "certifications-jewelry-1" ||
+      (s.type === "service-benefits" && s.settings?.variant === "jewelry"),
+  );
+  const trustSection = cleanedSections.find(
+    (s) => s.type === "trust-bar" || s.id === "jewelry-trust-bar-6",
+  );
+
+  const contentSections = cleanedSections.filter(
+    (s) =>
+      s.id !== certSection?.id &&
+      s.id !== trustSection?.id &&
+      s.type !== "trust-bar" &&
+      !(s.type === "service-benefits" && s.settings?.variant === "jewelry"),
+  );
+
+  const collectionIndex = contentSections.findIndex(
+    (s) => s.type === "collection-list",
+  );
+
+  const middleWithCert = [...contentSections];
+  if (certSection) {
+    if (collectionIndex !== -1) {
+      middleWithCert.splice(collectionIndex + 1, 0, certSection);
+    } else {
+      middleWithCert.push(certSection);
+    }
+  }
+
+  const orderedSections = trustSection
+    ? [...middleWithCert, trustSection]
+    : middleWithCert;
+
   return (
     <>
       {/* Joyalukkas-style quick-category scrollable row — above hero banner, mobile only */}
       <JewelryQuickCategories className="md:hidden" />
-      <StoreSections sections={sections} ctx={ctx} />
+      <StoreSections sections={orderedSections} ctx={ctx} />
     </>
   );
 }

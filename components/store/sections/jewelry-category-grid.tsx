@@ -131,7 +131,7 @@ function CategoryCard({
 
 export function JewelryCategoryGrid({
   title = "Shop By Categories",
-  subtitle = "Find your perfect sparkle across every category",
+  subtitle,
   locale,
   categories,
   className,

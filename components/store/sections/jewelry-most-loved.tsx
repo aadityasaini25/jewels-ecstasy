@@ -253,7 +253,7 @@ interface JewelryMostLovedProps {
 
 export function JewelryMostLoved({
   title = "Our Most Loved Designs",
-  subtitle = "Discover diamonds that become part of your most precious moments.",
+  subtitle,
   className,
 }: JewelryMostLovedProps) {
   const [activeCategory, setActiveCategory] = useState<string>("all");

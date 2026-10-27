@@ -244,6 +244,7 @@ const DEFAULT_FOOTER_SETTINGS: FooterSettings = {
       links: [
         { label: "Terms of Service", href: "/terms", target: "_self", visible: true },
         { label: "Privacy Policy", href: "/privacy", target: "_self", visible: true },
+        { label: "Disclaimer", href: "/disclaimer", target: "_self", visible: true },
         { label: "Cookie Policy", href: "/cookies", target: "_self", visible: true },
         { label: "Accessibility", href: "/accessibility", target: "_self", visible: true },
       ],

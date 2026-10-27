@@ -68,7 +68,7 @@ const jewelry: SectionDefinition["Render"] = (renderProps) => {
   return (
     <JewelryNewArrivals
       title={t || "Latest Introductions"}
-      subtitle={st !== undefined ? st : "Discover our newest diamond designs."}
+      subtitle={st}
     />
   );
 };
@@ -80,7 +80,7 @@ const mostLoved: SectionDefinition["Render"] = (renderProps) => {
   return (
     <JewelryMostLoved
       title={t || "Our Most Loved Designs"}
-      subtitle={st !== undefined ? st : "Discover diamonds that become part of your most precious moments."}
+      subtitle={st}
     />
   );
 };

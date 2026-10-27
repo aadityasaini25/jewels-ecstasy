@@ -75,8 +75,7 @@ const jewelry: SectionDefinition["Render"] = async function JewelryRender({ sett
         "Shop By Categories"
       }
       subtitle={
-        lt(settings.subtitle as LocalizedText, ctx.locale, ctx.defaultLanguage) ||
-        "Find your perfect sparkle across every category"
+        lt(settings.subtitle as LocalizedText, ctx.locale, ctx.defaultLanguage)
       }
       locale={ctx.locale}
       categories={categories}

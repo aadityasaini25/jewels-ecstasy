@@ -208,7 +208,7 @@ export function JoyalukkasFooter({
       id: "policies",
       title: "Policies",
       links: [
-        { label: "Disclaimer", href: "/terms" },
+        { label: "Disclaimer", href: "/disclaimer" },
         { label: "Privacy Policy", href: "/privacy" },
         { label: "Shipping Policy", href: "/about" },
         { label: "Terms & Conditions", href: "/terms" },

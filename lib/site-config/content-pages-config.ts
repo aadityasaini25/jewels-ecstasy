@@ -554,6 +554,7 @@ export const CONTENT_PAGE_META: Record<
 export const RESERVED_CONTENT_PAGE_HANDLES = new Set([
   "terms",
   "privacy",
+  "disclaimer",
   "cookies",
   "accessibility",
   "faq",

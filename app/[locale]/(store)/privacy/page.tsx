@@ -1,11 +1,22 @@
 import { getLocaleRouting } from "@/lib/i18n/locale-routing";
+import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { ContentPageView } from "@/components/store/content-page-view";
+import { PrivacyView } from "@/components/store/legal/privacy-view";
 import { getStorefrontSettings } from "@/lib/storefront/storefront-settings";
 
 interface PageProps {
   params: Promise<{ locale: string }>;
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { storeName } = await getStorefrontSettings();
+  const name = storeName || "Jewels Ecstasy";
+  return {
+    title: `Privacy Policy | ${name}`,
+    description:
+      "We Jewels Ecstasy carry out business by online mode through our website, we respect your privacy and are commited to take reasonable precautions to protect your information and comply with our obligation related to policy.",
+  };
 }
 
 export default async function PrivacyPage({ params }: PageProps) {
@@ -14,16 +25,14 @@ export default async function PrivacyPage({ params }: PageProps) {
   const { storeDefault } = await getLocaleRouting();
 
   const { contentPages } = await getStorefrontSettings();
-  if (!contentPages.privacy.visible) {
+  if (contentPages.privacy && !contentPages.privacy.visible) {
     notFound();
   }
 
   return (
-    <ContentPageView
+    <PrivacyView
       locale={locale}
       storeDefault={storeDefault}
-      title={contentPages.privacy.title}
-      content={contentPages.privacy.content}
     />
   );
 }

@@ -90,7 +90,7 @@ function formatInr(val: number): string {
 
 export async function JewelryNewArrivals({
   title = "Latest Introductions",
-  subtitle = "Discover our newest diamond designs.",
+  subtitle,
   className,
 }: JewelryNewArrivalsProps) {
   let cards: ReferenceProductCard[] = FALLBACK_PRODUCTS;

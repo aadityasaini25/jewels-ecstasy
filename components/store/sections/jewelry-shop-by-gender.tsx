@@ -13,7 +13,7 @@ interface JewelryShopByGenderProps {
 
 export function JewelryShopByGender({
   title = "Shop by Gender",
-  subtitle = "Discover jewellery crafted with timeless elegance for him & her.",
+  subtitle,
   className,
 }: JewelryShopByGenderProps) {
   return (

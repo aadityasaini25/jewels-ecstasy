@@ -60,7 +60,7 @@ interface JewelryCollectionsCarouselProps {
 
 export function JewelryCollectionsCarousel({
   title = "Our Collections",
-  subtitle = "Discover Diamonds that become part of your precious moments.",
+  subtitle,
   className,
 }: JewelryCollectionsCarouselProps) {
   // Cosmos (index 2) is the initial central featured card

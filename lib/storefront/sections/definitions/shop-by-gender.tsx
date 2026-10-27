@@ -29,8 +29,7 @@ export const shopByGender: SectionDefinition = {
           "Shop by Gender"
         }
         subtitle={
-          lt(settings.subtitle as LocalizedText, ctx.locale, ctx.defaultLanguage) ||
-          "Discover jewellery designed for every generation."
+          lt(settings.subtitle as LocalizedText, ctx.locale, ctx.defaultLanguage)
         }
       />
     );

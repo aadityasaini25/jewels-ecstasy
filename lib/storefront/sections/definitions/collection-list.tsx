@@ -16,7 +16,7 @@ const standard = ({ settings, ctx }: SectionRenderProps) => (
 const jewelry = ({ settings, ctx }: SectionRenderProps) => (
   <JewelryCollectionsCarousel
     title={lt(settings.title as LocalizedText, ctx.locale, ctx.defaultLanguage) || "Our Collections"}
-    subtitle={lt(settings.subtitle as LocalizedText, ctx.locale, ctx.defaultLanguage) || "Discover Diamonds that become part of your precious moments."}
+    subtitle={lt(settings.subtitle as LocalizedText, ctx.locale, ctx.defaultLanguage)}
   />
 );
 
