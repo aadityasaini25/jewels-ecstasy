@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="#1A1A1A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Necklace chain curve -->
+  <path d="M4 6C8 18 24 18 28 6" />
+  <path d="M8 9C11 16 21 16 24 9" stroke-dasharray="1 2" />
+  <!-- Center drop pendant -->
+  <path d="M16 16V20" />
+  <path d="M16 20L18.5 24L16 28L13.5 24Z" fill="#1A1A1A" fill-opacity="0.08" />
+  <circle cx="16" cy="24" r="1.2" fill="#1A1A1A" />
+</svg>

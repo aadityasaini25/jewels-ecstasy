@@ -10,6 +10,7 @@ import {
   Check,
   ChevronDown,
   ChevronUp,
+  ChevronRight,
   Tag,
   Sparkles,
   ArrowUpDown,
@@ -83,67 +84,6 @@ export const PDF_CATEGORY_SUBPRODUCTS: Record<string, string[]> = {
     "Initial Pendants",
   ],
 };
-
-interface MobileCategoryOption {
-  slug: string;
-  name: string;
-  shortLabel: string;
-  href: string;
-  image?: string;
-  isAll?: boolean;
-}
-
-const MOBILE_CATEGORY_OPTIONS: MobileCategoryOption[] = [
-  {
-    slug: "all",
-    name: "All Jewellery",
-    shortLabel: "All",
-    href: "/categories",
-    isAll: true,
-  },
-  {
-    slug: "rings",
-    name: "Rings",
-    shortLabel: "Rings",
-    href: "/categories/rings",
-    image: "/ring.webp",
-  },
-  {
-    slug: "earrings",
-    name: "Earrings",
-    shortLabel: "Earrings",
-    href: "/categories/earrings",
-    image: "/earring.webp",
-  },
-  {
-    slug: "necklaces",
-    name: "Necklaces",
-    shortLabel: "Necklaces",
-    href: "/categories/necklaces",
-    image: "/necklace.webp",
-  },
-  {
-    slug: "bracelets",
-    name: "Bracelets",
-    shortLabel: "Bracelets",
-    href: "/categories/bracelets",
-    image: "/bracelet.webp",
-  },
-  {
-    slug: "pendants",
-    name: "Pendants",
-    shortLabel: "Pendants",
-    href: "/categories/pendants",
-    image: "/pendant.webp",
-  },
-  {
-    slug: "mangalsutra",
-    name: "Mangalsutras",
-    shortLabel: "Mangalsutra",
-    href: "/categories/mangalsutra",
-    image: "/images/products/orra/otn26v74.png",
-  },
-];
 
 /* ==========================================================================
    AUTHENTIC ORRA & JEWELS ECSTASY PRODUCT CATALOG (100% Matching Reference)
@@ -907,22 +847,10 @@ export function JoyalukkasCategoryCatalog({
 
   // Mobile drawer state
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
+  const [isMobileSortOpen, setIsMobileSortOpen] = useState(false);
 
   // Style see more state
   const [showAllStyles, setShowAllStyles] = useState(false);
-
-  // Active category ref for mobile category rail auto-scrolling
-  const activeCategoryRef = useRef<HTMLAnchorElement>(null);
-
-  useEffect(() => {
-    if (activeCategoryRef.current) {
-      activeCategoryRef.current.scrollIntoView({
-        behavior: "smooth",
-        block: "nearest",
-        inline: "center",
-      });
-    }
-  }, [normalizedActiveSlug]);
 
   // Close sort dropdown when clicking outside
   useEffect(() => {
@@ -1137,6 +1065,8 @@ export function JoyalukkasCategoryCatalog({
     if (normalizedActiveSlug === "platinum") return "Platinum Collection";
     return "Jewellery Designs";
   }, [normalizedActiveSlug, title]);
+
+  const displayTitle = title || activeCategoryTitle;
 
   // Available styles to display: dynamic based on category or default
   const styleFilterList = useMemo(() => {
@@ -1481,217 +1411,38 @@ export function JoyalukkasCategoryCatalog({
   return (
     <div className="w-full bg-white font-sans min-h-screen text-[#111111]">
       {/* ========================================================================= */}
-      {/* MOBILE LUXURY CATEGORY CHOOSER RAIL (Below Search Section)                */}
-      {/* Bespoke, ultra-high-end jewelry category selector for mobile shoppers     */}
+      {/* CATEGORY TITLE BANNER: Clean, Royal & Understated                         */}
       {/* ========================================================================= */}
-      <div className="lg:hidden w-full bg-[#FAF7F2] border-b border-[#EFEAE1] select-none">
-        {/* Section Header */}
-        <div className="flex items-center justify-between px-4 pt-3 pb-2">
-          <div className="flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#740D20]" />
-            <span className="text-[10.5px] font-bold tracking-[0.14em] uppercase text-[#78716C]">
-              Choose Category
-            </span>
-          </div>
-          <span className="text-[10.5px] font-medium text-[#8C827A]">
-            {filteredProducts.length} {filteredProducts.length === 1 ? "Design" : "Designs"}
-          </span>
-        </div>
-
-        {/* Category Horizontal Scroll Rail */}
-        <nav
-          aria-label="Select jewellery category"
-          className={cn(
-            "flex items-start gap-3 overflow-x-auto px-4 pb-2.5",
-            "scroll-smooth snap-x snap-proximity",
-            "[-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          )}
-        >
-          {MOBILE_CATEGORY_OPTIONS.map((cat) => {
-            const isSelected =
-              (cat.slug === "all" && (!normalizedActiveSlug || normalizedActiveSlug === "all")) ||
-              normalizedActiveSlug === cat.slug ||
-              (cat.slug === "mangalsutra" && (normalizedActiveSlug === "mangalsutra" || normalizedActiveSlug === "mangalsutras")) ||
-              (cat.slug === "bracelets" && (normalizedActiveSlug === "bracelets" || normalizedActiveSlug === "bangles" || normalizedActiveSlug === "bangles-bracelets"));
-
-            return (
-              <Link
-                key={cat.slug}
-                href={cat.href}
-                ref={isSelected ? activeCategoryRef : null}
-                prefetch={true}
-                className="group flex flex-col items-center shrink-0 w-[66px] snap-start focus:outline-none"
-                aria-label={cat.name}
-                aria-current={isSelected ? "page" : undefined}
-              >
-                {/* Squircle Image Frame */}
-                <div
-                  className={cn(
-                    "relative w-[62px] h-[62px] rounded-[18px] overflow-hidden transition-all duration-300",
-                    "flex items-center justify-center",
-                    isSelected
-                      ? "ring-2 ring-[#740D20] ring-offset-2 ring-offset-[#FAF7F2] bg-white shadow-[0_4px_14px_rgba(116,13,32,0.14)] scale-[1.03]"
-                      : "border border-[#E7DFD3] bg-white shadow-2xs group-hover:border-[#740D20]/50 group-active:scale-95"
-                  )}
-                >
-                  {cat.isAll ? (
-                    <div
-                      className={cn(
-                        "w-full h-full flex flex-col items-center justify-center relative",
-                        isSelected
-                          ? "bg-gradient-to-br from-[#FAF3EA] via-[#F4E8D7] to-[#EBDCC5]"
-                          : "bg-gradient-to-br from-[#FAF7F2] to-[#F1ECE1]"
-                      )}
-                    >
-                      <Gem
-                        className={cn(
-                          "w-6 h-6 transition-transform duration-300 group-hover:scale-110",
-                          isSelected ? "text-[#740D20]" : "text-[#8C6D46]"
-                        )}
-                        strokeWidth={1.8}
-                      />
-                      <Sparkles
-                        className={cn(
-                          "w-3 h-3 absolute top-1.5 right-1.5",
-                          isSelected ? "text-[#740D20]/80 animate-pulse" : "text-[#B38E5B]"
-                        )}
-                      />
-                    </div>
-                  ) : (
-                    <div className="relative w-full h-full p-1.5">
-                      <Image
-                        src={cat.image || ""}
-                        alt={cat.name}
-                        fill
-                        sizes="64px"
-                        className="object-contain object-center transition-transform duration-300 group-hover:scale-108"
-                      />
-                    </div>
-                  )}
-                </div>
-
-                {/* Category Label */}
-                <span
-                  className={cn(
-                    "text-[11px] tracking-tight text-center mt-1.5 leading-tight transition-colors duration-200",
-                    isSelected
-                      ? "font-bold text-[#740D20]"
-                      : "font-medium text-[#2B2B2B] group-hover:text-black"
-                  )}
-                >
-                  {cat.shortLabel}
-                </span>
-
-                {/* Active indicator dot */}
-                <span
-                  className={cn(
-                    "w-1.5 h-1.5 rounded-full mt-0.5 transition-all duration-200",
-                    isSelected ? "bg-[#740D20] scale-100 opacity-100" : "scale-0 opacity-0"
-                  )}
-                />
-              </Link>
-            );
-          })}
-        </nav>
-
-        {/* Quick Subcategory Filter Chips (if current category has subproducts) */}
-        {currentCategorySubproducts.length > 0 && (
-          <div className="px-4 pb-2.5 pt-1 border-t border-[#EFEAE1]/70">
-            <div
-              className={cn(
-                "flex items-center gap-1.5 overflow-x-auto",
-                "[-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-              )}
-            >
-              <button
-                type="button"
-                onClick={() => setSelectedStyles([])}
-                className={cn(
-                  "shrink-0 px-2.5 py-1 rounded-full text-[10.5px] transition-all",
-                  selectedStyles.length === 0
-                    ? "bg-[#740D20] text-white font-semibold shadow-xs"
-                    : "bg-white text-[#555555] border border-[#DDD6C9] hover:border-[#740D20]/40"
-                )}
-              >
-                All {activeCategoryTitle}
-              </button>
-              {currentCategorySubproducts.map((sub) => {
-                const isSubSelected = selectedStyles.includes(sub);
-                const cleanLabel = sub.replace(/ Rings| Necklaces| Earrings| Bracelets| Pendants/gi, "");
-                return (
-                  <button
-                    key={sub}
-                    type="button"
-                    onClick={() => {
-                      if (isSubSelected) {
-                        setSelectedStyles(selectedStyles.filter((s) => s !== sub));
-                      } else {
-                        setSelectedStyles([...selectedStyles, sub]);
-                      }
-                    }}
-                    className={cn(
-                      "shrink-0 px-2.5 py-1 rounded-full text-[10.5px] transition-all whitespace-nowrap",
-                      isSubSelected
-                        ? "bg-[#740D20] text-white font-semibold shadow-xs"
-                        : "bg-white text-[#555555] border border-[#DDD6C9] hover:border-[#740D20]/40"
-                    )}
-                  >
-                    {cleanLabel}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* TOP BREADCRUMB & CATEGORY TITLE BANNER (Exact ORRA Reference) */}
-      <div className="w-full bg-[#FAF7F2] border-b border-[#EFEAE1] px-4 sm:px-6 lg:px-8 py-2.5 sm:py-4">
+      <div className="w-full bg-white border-b border-[#EFEBE4] px-4 sm:px-6 lg:px-8 py-3 select-none">
         <div className="max-w-[1440px] mx-auto">
-          {/* Breadcrumb: Home / Earrings */}
-          <nav className="text-[12px] sm:text-[13px] text-[#444444] flex items-center gap-1.5 mb-1 sm:mb-1.5 font-normal">
-            <Link href="/" className="hover:text-black transition-colors">
+          {/* Breadcrumb: Home / Rings */}
+          <nav
+            aria-label="Breadcrumb navigation"
+            className="flex items-center gap-1.5 text-[11px] sm:text-[12px] text-[#888888] font-normal mb-1 font-sans"
+          >
+            <Link href="/" className="hover:text-[#740D20] transition-colors">
               Home
             </Link>
-            <span>/</span>
-            <span className="capitalize">{title || activeCategoryTitle}</span>
+            <span className="text-[#D0C8BC]">/</span>
+            <span className="text-[#333333] font-medium capitalize">{displayTitle}</span>
           </nav>
-          {/* Heading: Earrings (978 Designs) */}
+
+          {/* Heading: Rings (15 Designs) */}
           <div className="flex items-baseline gap-2">
-            <h1 className="font-serif text-[20px] sm:text-[24px] lg:text-[26px] font-bold text-[#111111] tracking-tight leading-tight">
-              {title || activeCategoryTitle}
+            <h1
+              style={{ fontFamily: '"Fraunces", ui-serif, Georgia, serif' }}
+              className="font-fraunces text-[22px] sm:text-[26px] font-normal text-[#413F3A] tracking-normal leading-none capitalize"
+            >
+              {displayTitle}
             </h1>
-            <span className="text-[13px] sm:text-[15px] text-[#333333] font-normal">
+            <span className="text-[12.5px] sm:text-[13.5px] text-[#777777] font-normal font-sans">
               ({filteredProducts.length} {filteredProducts.length === 1 ? "Design" : "Designs"})
             </span>
           </div>
         </div>
       </div>
 
-      <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
-        {/* MOBILE TOP ACTION BAR (<lg screens): Filter & Sort Action Trigger Bar */}
-        <div className="lg:hidden flex items-center justify-between gap-3 pb-3.5 mb-4 border-b border-[#EAEAEA]">
-          <button
-            type="button"
-            onClick={() => setIsMobileFilterOpen(true)}
-            className="flex-1 flex items-center justify-center gap-2 py-2 px-3 rounded-md border border-[#D5D5D5] bg-white text-xs font-semibold text-[#111111] shadow-2xs hover:bg-[#FAF9F7]"
-          >
-            <SlidersHorizontal className="w-3.5 h-3.5" />
-            <span>Filters {hasActiveFilters && `(${selectedJewelleryTypes.length + selectedProductTypes.length + selectedPurities.length + selectedColors.length + selectedStyles.length + selectedOccasions.length})`}</span>
-          </button>
-
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => setIsSortDropdownOpen(!isSortDropdownOpen)}
-              className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-md border border-[#D5D5D5] bg-white text-xs font-semibold text-[#111111] shadow-2xs hover:bg-[#FAF9F7]"
-            >
-              <ArrowUpDown className="w-3.5 h-3.5" />
-              <span>Sort: {sortBy === "popular" ? "Popular" : sortBy === "price_asc" ? "Low to High" : sortBy === "price_desc" ? "High to Low" : "Newest"}</span>
-            </button>
-          </div>
-        </div>
-
+      <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-3.5 sm:py-5 pb-24 lg:pb-8">
         {/* 2-COLUMN MAIN LAYOUT: LEFT SIDEBAR FILTERS + RIGHT PRODUCT GRID */}
         <div className="flex items-start gap-8 xl:gap-10">
           {/* DESKTOP LEFT FILTER SIDEBAR (Exact ORRA Look & Spacing) */}
@@ -1849,12 +1600,6 @@ export function JoyalukkasCategoryCatalog({
                   >
                     {/* Top Image Container: Pure White, completely borderless */}
                     <div className="relative aspect-square w-full bg-white overflow-hidden flex items-center justify-center border-0 shadow-none">
-                      {/* ✦ Try-On Badge (Top-Left) */}
-                      <div className="absolute top-2 left-2 sm:top-2.5 sm:left-2.5 z-10 flex items-center gap-1 bg-white/95 border-0 shadow-[0_1px_3px_rgba(0,0,0,0.08)] rounded-[3px] px-1.5 py-0.5 sm:px-2 text-[#111111] text-[10px] sm:text-[11px] font-medium tracking-tight">
-                        <Sparkles className="w-2.5 h-2.5 text-[#111111] shrink-0" />
-                        <span>Try-On</span>
-                      </div>
-
                       {/* Wishlist Heart Icon (Top-Right) */}
                       <div className="absolute top-2 right-2 sm:top-2.5 sm:right-2.5 z-10">
                         <JewelryWishlistHeart productId={product.id || product.slug} />
@@ -1965,6 +1710,127 @@ export function JoyalukkasCategoryCatalog({
               >
                 Apply Filters
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ========================================================================= */}
+      {/* MOBILE FIXED BOTTOM ACTION BAR: SORT BY | FILTER BY (Exact ORRA Look)    */}
+      {/* ========================================================================= */}
+      <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-[#E5E5E5] shadow-[0_-4px_16px_rgba(0,0,0,0.08)]">
+        <div className="grid grid-cols-2 divide-x divide-[#E5E5E5] items-stretch">
+          {/* 1. SORT BY BUTTON */}
+          <button
+            type="button"
+            onClick={() => setIsMobileSortOpen(true)}
+            className="flex items-center justify-between px-4 py-2.5 text-left active:bg-[#F8F7F4] transition-colors cursor-pointer"
+          >
+            <div className="flex flex-col min-w-0 pr-1">
+              <span className="text-[11.5px] font-bold text-[#111111] uppercase tracking-wider leading-none">
+                Sort By
+              </span>
+              <span className="text-[10.5px] text-[#777777] font-normal leading-tight mt-1 truncate capitalize">
+                {sortBy === "popular"
+                  ? "Popular"
+                  : sortBy === "price_asc"
+                  ? "Price: Low to High"
+                  : sortBy === "price_desc"
+                  ? "Price: High to Low"
+                  : "Newest"}
+              </span>
+            </div>
+            <ArrowUpDown className="w-3.5 h-3.5 text-[#222222] shrink-0" />
+          </button>
+
+          {/* 2. FILTER BY BUTTON */}
+          <button
+            type="button"
+            onClick={() => setIsMobileFilterOpen(true)}
+            className="flex items-center justify-between px-4 py-2.5 text-left active:bg-[#F8F7F4] transition-colors cursor-pointer"
+          >
+            <div className="flex flex-col min-w-0 pr-1">
+              <div className="flex items-center gap-1.5">
+                <span className="text-[11.5px] font-bold text-[#111111] uppercase tracking-wider leading-none">
+                  Filter By
+                </span>
+                {hasActiveFilters && (
+                  <span className="w-2 h-2 rounded-full bg-[#740D20]" />
+                )}
+              </div>
+              <span className="text-[10.5px] text-[#777777] font-normal leading-tight mt-1 truncate">
+                {hasActiveFilters
+                  ? `${selectedJewelleryTypes.length + selectedProductTypes.length + selectedPurities.length + selectedColors.length + selectedStyles.length + selectedOccasions.length} Applied`
+                  : "All Filters"}
+              </span>
+            </div>
+            <SlidersHorizontal className="w-3.5 h-3.5 text-[#222222] shrink-0" />
+          </button>
+        </div>
+      </div>
+
+      {/* MOBILE SORT BOTTOM SHEET MODAL */}
+      {isMobileSortOpen && (
+        <div className="fixed inset-0 z-50 flex lg:hidden">
+          <div
+            className="fixed inset-0 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200"
+            onClick={() => setIsMobileSortOpen(false)}
+          />
+
+          <div className="relative mt-auto w-full bg-white rounded-t-2xl shadow-2xl z-10 flex flex-col animate-in slide-in-from-bottom duration-300 max-h-[80vh]">
+            <div className="p-4 border-b border-[#ECEBE8] flex items-center justify-between">
+              <span className="font-serif text-[15px] font-bold text-[#111111] uppercase tracking-wider">
+                Sort By
+              </span>
+              <button
+                type="button"
+                onClick={() => setIsMobileSortOpen(false)}
+                className="w-7 h-7 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center text-stone-700 transition-colors cursor-pointer"
+                aria-label="Close sort menu"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="p-2 space-y-1 pb-6 mb-2">
+              {[
+                { key: "popular", label: "Popular" },
+                { key: "price_asc", label: "Price: Low to High" },
+                { key: "price_desc", label: "Price: High to Low" },
+                { key: "newest", label: "Newest" },
+              ].map(({ key, label }) => {
+                const isSelected = sortBy === key;
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => {
+                      setSortBy(key as any);
+                      setIsMobileSortOpen(false);
+                    }}
+                    className={cn(
+                      "w-full flex items-center justify-between px-4 py-3 rounded-lg text-[13.5px] transition-colors cursor-pointer",
+                      isSelected
+                        ? "bg-[#FAF5EC] text-[#740D20] font-bold"
+                        : "text-[#333333] hover:bg-[#F9F9F9] font-medium"
+                    )}
+                  >
+                    <span>{label}</span>
+                    <div
+                      className={cn(
+                        "w-5 h-5 rounded-full border flex items-center justify-center transition-colors",
+                        isSelected
+                          ? "border-[#740D20] bg-[#740D20]"
+                          : "border-stone-300 bg-white"
+                      )}
+                    >
+                      {isSelected && (
+                        <div className="w-2 h-2 rounded-full bg-white" />
+                      )}
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>

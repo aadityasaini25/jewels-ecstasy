@@ -14,6 +14,7 @@ import {
   ShoppingBag,
   X,
   ChevronDown,
+  ChevronRight,
   ShieldCheck,
   Award,
   Layers,
@@ -30,13 +31,14 @@ import {
   LayoutDashboard,
   Truck,
   Calendar,
+  Headphones,
+  MessageCircle,
 } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 import { useCart } from "@/hooks/use-cart";
 import { useWishlist } from "@/hooks/use-wishlist";
 import { useMobileMenu } from "@/stores/mobile-menu";
 import { getRoleDashboardPath } from "@/lib/access/role-dashboard";
-import { FlagIcon } from "@/components/ui/flag-icon";
 import { JoyalukkasSearchBar } from "@/components/search/joyalukkas-search-bar";
 import {
   DropdownMenu,
@@ -52,6 +54,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { signOutAndReload } from "@/lib/auth/auth-client";
+import { cn } from "@/lib/utils";
 
 interface JewelsEcstasyHeaderProps {
   locale: Locale;
@@ -75,59 +78,51 @@ const SEARCH_CATEGORIES = [
   { label: "Gold Coins & Bars", value: "gold-coins" },
 ];
 
-const MOBILE_MENU_CATEGORIES = [
+const STORE_MOBILE_MENU_ITEMS = [
   {
-    name: "Rings",
+    label: "All Jewellery",
+    href: "/products",
+    icon: "/images/mobile-menu/all-jewellery.svg",
+  },
+  {
+    label: "Rings",
     href: "/categories/rings",
-    subcategories: [
-      { name: "All Rings", href: "/categories/rings" },
-      { name: "Engagement Rings", href: "/categories/rings?style=engagement" },
-      { name: "Solitaire Rings", href: "/categories/rings?style=solitaire" },
-      { name: "Wedding Rings", href: "/categories/rings?style=wedding" },
-      { name: "Men's Rings", href: "/categories/rings?style=mens" },
-      { name: "Ladies Rings", href: "/categories/rings?style=ladies" },
-    ],
+    icon: "/images/mobile-menu/rings.svg",
   },
   {
-    name: "Necklaces",
-    href: "/categories/necklaces",
-    subcategories: [
-      { name: "All Necklaces", href: "/categories/necklaces" },
-      { name: "Chain Necklaces", href: "/categories/necklaces?style=chain" },
-      { name: "Pendent Necklaces", href: "/categories/necklaces?style=pendent" },
-      { name: "Tennis Necklaces", href: "/categories/necklaces?style=tennis" },
-    ],
-  },
-  {
-    name: "Earrings",
+    label: "Earrings",
     href: "/categories/earrings",
-    subcategories: [
-      { name: "All Earrings", href: "/categories/earrings" },
-      { name: "Stud Earrings", href: "/categories/earrings?style=studs" },
-      { name: "Hoop Earrings", href: "/categories/earrings?style=hoop" },
-      { name: "Drop & Dangle Earrings", href: "/categories/earrings?style=drops" },
-      { name: "Ear Cuffs & Climbers", href: "/categories/earrings?style=cuffs" },
-    ],
+    icon: "/images/mobile-menu/earrings.svg",
   },
   {
-    name: "Bracelets",
+    label: "Necklaces",
+    href: "/categories/necklaces",
+    icon: "/images/mobile-menu/necklaces.svg",
+  },
+  {
+    label: "Bracelets & Bangles",
     href: "/categories/bracelets",
-    subcategories: [
-      { name: "All Bracelets", href: "/categories/bracelets" },
-      { name: "Tennis Bracelets", href: "/categories/bracelets?style=tennis" },
-      { name: "Fashion Bracelets", href: "/categories/bracelets?style=fashion" },
-    ],
+    icon: "/images/mobile-menu/bracelets.svg",
   },
   {
-    name: "Pendants",
+    label: "Pendants",
     href: "/categories/pendants",
-    subcategories: [
-      { name: "All Pendants", href: "/categories/pendants" },
-      { name: "Solitaire Pendants", href: "/categories/pendants?style=solitaire" },
-      { name: "Hearts & love Pendants", href: "/categories/pendants?style=heart" },
-      { name: "Religious Symbol Pendants", href: "/categories/pendants?style=religious" },
-      { name: "Initial Pendants", href: "/categories/pendants?style=initial" },
-    ],
+    icon: "/images/mobile-menu/pendants.svg",
+  },
+  {
+    label: "Gold Jewellery",
+    href: "/categories/gold-jewellery",
+    icon: "/images/mobile-menu/gold.svg",
+  },
+  {
+    label: "Diamond Jewellery",
+    href: "/categories/diamond-jewellery",
+    icon: "/images/mobile-menu/diamond.svg",
+  },
+  {
+    label: "Help Desk",
+    href: "/contact",
+    icon: "/images/mobile-menu/help-desk.svg",
   },
 ];
 
@@ -367,7 +362,6 @@ export function JewelsEcstasyHeader({
   const setMobileMenuOpen = useMobileMenu((state) => state.setOpen);
   const [goldRateOpen, setGoldRateOpen] = useState(false);
   const [goldSchemeOpen, setGoldSchemeOpen] = useState(false);
-  const [expandedCategory, setExpandedCategory] = useState<string | null>(null);
 
   // Desktop hover megamenu states
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
@@ -408,30 +402,18 @@ export function JewelsEcstasyHeader({
     setActiveDropdown(null);
   }, [pathname]);
 
-  // Shared by the desktop announcement-bar selector and the mobile pill.
-  const countryMenuItems = (
-    <>
-      <DropdownMenuItem className="text-xs py-2 px-3 cursor-pointer flex items-center justify-between font-semibold text-[#61101E] bg-[#F9EFE6]/60 rounded">
-        <span className="flex items-center gap-2">
-          <FlagIcon countryCode="in" size={16} className="rounded-full shadow-2xs" />
-          <span>India (₹ INR)</span>
-        </span>
-        <Check className="w-3.5 h-3.5 text-[#61101E]" />
-      </DropdownMenuItem>
-      <DropdownMenuItem className="text-xs py-2 px-3 cursor-pointer flex items-center gap-2 hover:bg-[#F9EFE6] rounded transition-colors">
-        <FlagIcon countryCode="ae" size={16} className="rounded-full shadow-2xs" />
-        <span>UAE (AED)</span>
-      </DropdownMenuItem>
-      <DropdownMenuItem className="text-xs py-2 px-3 cursor-pointer flex items-center gap-2 hover:bg-[#F9EFE6] rounded transition-colors">
-        <FlagIcon countryCode="us" size={16} className="rounded-full shadow-2xs" />
-        <span>USA ($ USD)</span>
-      </DropdownMenuItem>
-      <DropdownMenuItem className="text-xs py-2 px-3 cursor-pointer flex items-center gap-2 hover:bg-[#F9EFE6] rounded transition-colors">
-        <FlagIcon countryCode="gb" size={16} className="rounded-full shadow-2xs" />
-        <span>UK (£ GBP)</span>
-      </DropdownMenuItem>
-    </>
-  );
+  // Lock background scroll when mobile drawer is open
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileMenuOpen]);
+
 
   return (
     <header className="w-full bg-white sticky top-0 z-50 select-none shadow-[0_2px_12px_rgba(0,0,0,0.04)] font-sans">
@@ -439,7 +421,7 @@ export function JewelsEcstasyHeader({
       {/* ROW 1: MINIMAL MAIN HEADER (White, Height ~76-80px)          */}
       {/* Logo (Left) | Search Bar (Center) | Utility Icons (Right)    */}
       {/* ============================================================ */}
-      <div className="w-full bg-white border-b border-[#F0EBE1] h-[78px] sm:h-[84px] flex items-center">
+      <div className="w-full bg-white md:border-b md:border-[#F0EBE1] h-[58px] sm:h-[64px] md:h-[84px] flex items-center">
         {/* MOBILE TOP ROW (<768px) */}
         <div className="md:hidden w-full flex items-center justify-between gap-3 px-3 min-w-0">
           <div className="flex items-center gap-2 min-w-0">
@@ -462,23 +444,7 @@ export function JewelsEcstasyHeader({
             </Link>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
-            {/* Mobile Country / Currency Selector (India) */}
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <button
-                  type="button"
-                  className="p-1 flex items-center gap-1 text-[#27272A] hover:text-[#740D20] transition-colors cursor-pointer"
-                  aria-label="Select Country and Currency"
-                >
-                  <FlagIcon countryCode="in" size={15} className="rounded-full shadow-2xs" />
-                  <ChevronDown className="w-2.5 h-2.5 text-[#666666]" />
-                </button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-48 bg-white border border-[#EADBCC] shadow-lg rounded-md p-1 z-50">
-                {countryMenuItems}
-              </DropdownMenuContent>
-            </DropdownMenu>
+          <div className="flex items-center gap-1.5 shrink-0">
 
             <Link
               href="/contact"
@@ -541,25 +507,8 @@ export function JewelsEcstasyHeader({
             />
           </div>
 
-          {/* RIGHT: UTILITY ICONS (India Currency/Country, Stores, Account, Wishlist, Bag) */}
+          {/* RIGHT: UTILITY ICONS (Stores, Account, Wishlist, Bag) */}
           <div className="flex items-center gap-5 lg:gap-6 shrink-0 text-[#27272A]">
-            {/* Country / Currency Selector (India section in header) */}
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <button
-                  type="button"
-                  className="flex items-center gap-1.5 text-[#27272A] hover:text-[#740D20] transition-colors cursor-pointer text-xs font-semibold py-1 px-2 rounded-md hover:bg-[#F9F6F0]"
-                  aria-label="Select Country and Currency"
-                >
-                  <FlagIcon countryCode="in" size={15} className="rounded-full shadow-2xs shrink-0" />
-                  <span className="tracking-wide">India (₹ INR)</span>
-                  <ChevronDown className="w-3 h-3 text-[#666666]" />
-                </button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-48 bg-white border border-[#EADBCC] shadow-lg rounded-md p-1 z-50">
-                {countryMenuItems}
-              </DropdownMenuContent>
-            </DropdownMenu>
 
             {/* 1. Store Locator with Pin Icon and Label */}
             <Link
@@ -688,8 +637,8 @@ export function JewelsEcstasyHeader({
         </div>
       </div>
 
-      {/* MOBILE EXPANDED SEARCH BAR (<768px) */}
-      <div className="md:hidden px-3 py-2 bg-white border-b border-[#F0EBE1]">
+      {/* MOBILE EXPANDED SEARCH BAR (<768px) — Clean White & Positioned Snug to Header */}
+      <div className="md:hidden px-3.5 pt-0.5 pb-2.5 bg-white border-b border-stone-200/80">
         <JoyalukkasSearchBar
           variant="header-mobile"
           placeholder="Search for Diamond Jewellery, Gold..."
@@ -952,241 +901,180 @@ export function JewelsEcstasyHeader({
       </Dialog>
 
       {/* ============================================================ */}
-      {/* MOBILE LUXURY NAVIGATION DRAWER                             */}
+      {/* MOBILE LUXURY NAVIGATION DRAWER (Smooth Slide-In from Left) */}
       {/* ============================================================ */}
-      {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 flex lg:hidden">
-          <div
-            className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity"
-            onClick={() => setMobileMenuOpen(false)}
-          />
+      <div
+        className={cn(
+          "fixed inset-0 z-50 flex lg:hidden transition-[visibility] duration-300",
+          mobileMenuOpen ? "visible" : "invisible delay-300"
+        )}
+        aria-hidden={!mobileMenuOpen}
+      >
+        {/* Backdrop overlay with gentle fade animation */}
+        <div
+          className={cn(
+            "fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity duration-300 ease-out",
+            mobileMenuOpen ? "opacity-100" : "opacity-0 pointer-events-none"
+          )}
+          onClick={() => setMobileMenuOpen(false)}
+        />
 
-          <div className="relative w-[85%] max-w-[340px] bg-white h-full shadow-2xl flex flex-col z-10 overflow-y-auto">
-            {/* 1. Drawer Header (Account + Yellow Circular Close Button) */}
-            <div className="p-3.5 bg-white border-b border-[#ECEBE8] flex items-center justify-between">
-              <Link
-                href={user ? (getRoleDashboardPath(locale, user.role) || `/${locale}/account`) : "/login"}
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2 text-[#222222] hover:text-[#8A1528] font-medium text-[13.5px] transition-colors"
-              >
-                <User className="w-4 h-4 text-[#222222]" />
-                <span>{user ? (user.name || "Account") : "Account"}</span>
-              </Link>
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-6 h-6 rounded-full bg-[#E5B32A] hover:bg-[#D4A017] flex items-center justify-center text-white shadow-2xs transition-colors cursor-pointer"
-                aria-label="Close menu"
-              >
-                <X className="w-3.5 h-3.5 stroke-[2.5]" />
-              </button>
-            </div>
+        {/* Sliding menu drawer from left (Exact match to luxury reference) */}
+        <div
+          className={cn(
+            "relative w-[88%] max-w-[360px] bg-white h-full shadow-2xl flex flex-col z-10 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform overflow-hidden",
+            mobileMenuOpen ? "translate-x-0" : "-translate-x-full pointer-events-none"
+          )}
+        >
+          {/* 1. Drawer Header: Profile Avatar (Left) & Bare Close Icon (Right) */}
+          <div className="px-5 pt-4 pb-2.5 bg-white flex items-center justify-between shrink-0">
+            <Link
+              href={user ? (getRoleDashboardPath(locale, user.role) || `/${locale}/account`) : "/login"}
+              onClick={() => setMobileMenuOpen(false)}
+              className="p-1 -ml-1 text-[#300708] hover:text-[#832729] transition-colors"
+              aria-label="Account"
+            >
+              <User className="w-[22px] h-[22px] stroke-[1.5]" />
+            </Link>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(false)}
+              className="p-1 -mr-1 text-[#300708] hover:text-[#832729] transition-colors cursor-pointer"
+              aria-label="Close menu"
+            >
+              <X className="w-5 h-5 stroke-[1.6]" />
+            </button>
+          </div>
 
-            {/* 2. Top Category Showcase Cards (3 Column) */}
-            <div className="grid grid-cols-3 gap-2 px-3 pt-3 pb-3 border-b border-[#ECEBE8] bg-white">
-              {/* Gold Jewellery */}
-              <Link
-                href="/categories/gold-jewellery"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex flex-col items-center group text-center"
-              >
-                <div className="relative aspect-square w-full rounded-md overflow-hidden bg-[#5B1024] border border-[#EBE3D7]/60 shadow-2xs group-hover:scale-102 transition-transform">
-                  <AppImage
-                    src="/images/menu/gold-jewellery.jpg"
-                    alt="Gold Jewellery"
-                    fill
-                    sizes="100px"
-                    className="object-cover"
-                  />
-                </div>
-                <span className="mt-1.5 font-medium text-[11px] text-[#222222] group-hover:text-[#8A1528] leading-tight">
-                  Gold Jewellery
-                </span>
-              </Link>
+          {/* 2. Account Ticket Notch Card */}
+          <div className="px-4 pt-1 pb-3 shrink-0">
+            <div className="relative w-full rounded-[10px] overflow-hidden bg-[#FFF5F5] border border-[#EAE3E3] shadow-xs">
+              {/* Semicircular Ticket Cutouts on Left & Right */}
+              <div className="absolute -left-2 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-white border border-[#EAE3E3] z-10 pointer-events-none" />
+              <div className="absolute -right-2 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-white border border-[#EAE3E3] z-10 pointer-events-none" />
 
-              {/* Diamond Jewellery */}
-              <Link
-                href="/categories/diamond-jewellery"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex flex-col items-center group text-center"
-              >
-                <div className="relative aspect-square w-full rounded-md overflow-hidden bg-[#5B1024] border border-[#EBE3D7]/60 shadow-2xs group-hover:scale-102 transition-transform">
-                  <AppImage
-                    src="/images/menu/diamond-jewellery.jpg"
-                    alt="Diamond Jewellery"
-                    fill
-                    sizes="100px"
-                    className="object-cover"
-                  />
-                </div>
-                <span className="mt-1.5 font-medium text-[11px] text-[#222222] group-hover:text-[#8A1528] leading-tight">
-                  Diamond Jewellery
-                </span>
-              </Link>
-
-              {/* Platinum Jewellery */}
-              <Link
-                href="/categories/platinum"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex flex-col items-center group text-center"
-              >
-                <div className="relative aspect-square w-full rounded-md overflow-hidden bg-[#5B1024] border border-[#EBE3D7]/60 shadow-2xs group-hover:scale-102 transition-transform">
-                  <AppImage
-                    src="/images/menu/platinum-jewellery.jpg"
-                    alt="Platinum Jewellery"
-                    fill
-                    sizes="100px"
-                    className="object-cover"
-                  />
-                </div>
-                <span className="mt-1.5 font-medium text-[11px] text-[#222222] group-hover:text-[#8A1528] leading-tight">
-                  Platinum Jewellery
-                </span>
-              </Link>
-            </div>
-
-            {/* 3. Category Accordion List */}
-            <div className="bg-white flex-1">
-              {MOBILE_MENU_CATEGORIES.map((cat) => {
-                const isExpanded = expandedCategory === cat.name;
-                return (
-                  <div key={cat.name} className="border-b border-[#F0EFEB]">
-                    <button
-                      type="button"
-                      onClick={() => setExpandedCategory(isExpanded ? null : cat.name)}
-                      className="w-full flex items-center justify-between py-2.5 px-3.5 text-left hover:bg-[#FAF9F7] transition-colors cursor-pointer group"
-                    >
-                      <span className="flex items-center gap-2.5 font-normal text-[13px] text-[#222222] group-hover:text-[#8A1528]">
-                        <span className="text-[#666666] font-light text-base leading-none w-3">
-                          {isExpanded ? "−" : "+"}
-                        </span>
-                        <span>{cat.name}</span>
-                      </span>
-                    </button>
-
-                    {/* Subcategories */}
-                    {isExpanded && (
-                      <div className="bg-[#FAF9F7] px-6 py-2 space-y-1.5 border-t border-[#F0EFEB]">
-                        {cat.subcategories.map((sub) => (
-                          <Link
-                            key={sub.name}
-                            href={sub.href}
-                            onClick={() => setMobileMenuOpen(false)}
-                            className="block py-1 text-[12px] text-[#555555] hover:text-[#8A1528] transition-colors"
-                          >
-                            {sub.name}
-                          </Link>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* 4. Promotional Pills & Service Badges */}
-            <div className="p-3 bg-white space-y-2.5 border-t border-[#ECEBE8]">
-              {/* Row 1: 3 Promotional Pills */}
-              <div className="grid grid-cols-3 gap-1.5 text-center">
-                {/* Express Delivery */}
-                <div className="border border-[#F28B20] text-[#D4710A] bg-white rounded-sm p-1.5 flex items-center justify-between gap-1 shadow-2xs">
-                  <div className="text-left leading-none">
-                    <span className="block text-[8.5px] font-semibold text-[#888888] uppercase">Express</span>
-                    <span className="block text-[9.5px] font-bold text-[#D4710A]">Delivery</span>
-                  </div>
-                  <Truck className="w-4 h-4 text-[#F28B20] shrink-0" />
-                </div>
-
-                {/* Gold Scheme */}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    setGoldSchemeOpen(true);
-                  }}
-                  className="border border-[#D4A017] text-[#9A7100] bg-white rounded-sm p-1.5 flex items-center justify-between gap-1 shadow-2xs cursor-pointer hover:bg-[#FFFDF5]"
-                >
-                  <div className="text-left leading-none">
-                    <span className="block text-[8.5px] font-semibold text-[#888888] uppercase">Gold</span>
-                    <span className="block text-[9.5px] font-bold text-[#B78103]">Scheme</span>
-                  </div>
-                  <Award className="w-4 h-4 text-[#D4A017] shrink-0" />
-                </button>
-
-                {/* Offers */}
+              <div className="flex items-center py-2.5 px-3 min-w-0">
+                {/* Left: Jewels Ecstasy Brand Logo Emblem */}
                 <Link
-                  href="/products?filter=offers"
+                  href={user ? (getRoleDashboardPath(locale, user.role) || `/${locale}/account`) : "/"}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="border border-[#F28B20] text-[#D4710A] bg-white rounded-sm p-1.5 flex items-center justify-between gap-1 shadow-2xs hover:bg-[#FFF9F5]"
+                  className="w-[36%] shrink-0 pr-3 border-r border-dashed border-[#EAE3E3] flex items-center justify-center hover:opacity-90 transition-opacity"
+                  title="Jewels Ecstasy"
                 >
-                  <div className="text-left leading-none">
-                    <span className="block text-[10px] font-bold text-[#D4710A]">Offers</span>
-                  </div>
-                  <span className="w-3.5 h-3.5 rounded-full bg-[#F28B20] text-white text-[9px] font-bold flex items-center justify-center shrink-0">
-                    %
-                  </span>
+                  <img
+                    src="/images/jewels-ecstasy-symbol.png"
+                    alt="Jewels Ecstasy"
+                    className="w-14 h-14 object-contain"
+                  />
                 </Link>
+
+                {/* Right: Account Details & Auth Links */}
+                <div className="flex-1 pl-3.5 min-w-0 flex flex-col justify-center">
+                  <h4
+                    style={{ fontFamily: '"Fraunces", ui-serif, Georgia, serif' }}
+                    className="font-fraunces font-normal text-[18px] sm:text-[19px] text-[#270607] leading-tight truncate capitalize"
+                    title={user ? (user.name || "Account") : "Account"}
+                  >
+                    {user ? (user.name || "Account") : "Account"}
+                  </h4>
+                  <p className="font-sans text-[12px] text-[#270607]/80 leading-tight mt-0.5 truncate">
+                    {user ? (user.email || "Welcome back") : "Login to view orders & wishlist"}
+                  </p>
+
+                  {user ? (
+                    <div className="flex items-center gap-2 mt-2 pt-1 border-t border-[#EAE3E3]/60 text-[11px] font-semibold text-[#7A0B0B] tracking-[0.04em] uppercase">
+                      <Link
+                        href={getRoleDashboardPath(locale, user.role) || `/${locale}/account`}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="hover:underline"
+                      >
+                        MY ACCOUNT
+                      </Link>
+                      <span className="text-[#832729]/30">|</span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setMobileMenuOpen(false);
+                          signOutAndReload(locale);
+                        }}
+                        className="hover:underline cursor-pointer"
+                      >
+                        LOGOUT
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="flex items-center gap-2 mt-2 pt-1 border-t border-[#EAE3E3]/60 text-[11px] font-semibold text-[#7A0B0B] tracking-[0.04em] uppercase">
+                      <Link
+                        href="/login"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="hover:underline"
+                      >
+                        LOGIN
+                      </Link>
+                      <span className="text-[#832729]/30">|</span>
+                      <Link
+                        href="/register"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="hover:underline"
+                      >
+                        SIGN UP
+                      </Link>
+                    </div>
+                  )}
+                </div>
               </div>
-
-              {/* Row 2 & 3: 2x2 Grid of Service Buttons */}
-              <div className="grid grid-cols-2 gap-1.5">
-                {/* Diamond Certificate */}
-                <Link
-                  href="/about"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="border border-[#F2A299] text-[#C0392B] bg-white rounded-sm px-2 py-2 flex items-center gap-1.5 text-[11px] font-medium hover:bg-[#FFF5F4] transition-colors"
-                >
-                  <Gem className="w-3.5 h-3.5 text-[#C0392B] shrink-0" />
-                  <span className="truncate">Diamond Certificate</span>
-                </Link>
-
-                {/* Gold Rate */}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    setGoldRateOpen(true);
-                  }}
-                  className="border border-[#F2A299] text-[#C0392B] bg-white rounded-sm px-2 py-2 flex items-center gap-1.5 text-[11px] font-medium hover:bg-[#FFF5F4] transition-colors cursor-pointer text-left"
-                >
-                  <Award className="w-3.5 h-3.5 text-[#C0392B] shrink-0" />
-                  <span className="truncate">Gold Rate</span>
-                </button>
-
-                {/* Advance Booking */}
-                <Link
-                  href="/contact?type=advance-booking"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="border border-[#F2A299] text-[#C0392B] bg-white rounded-sm px-2 py-2 flex items-center gap-1.5 text-[11px] font-medium hover:bg-[#FFF5F4] transition-colors"
-                >
-                  <Calendar className="w-3.5 h-3.5 text-[#C0392B] shrink-0" />
-                  <span className="truncate">Advance Booking</span>
-                </Link>
-
-                {/* Store Locator */}
-                <Link
-                  href="/contact"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="border border-[#F2A299] text-[#C0392B] bg-white rounded-sm px-2 py-2 flex items-center gap-1.5 text-[11px] font-medium hover:bg-[#FFF5F4] transition-colors"
-                >
-                  <Store className="w-3.5 h-3.5 text-[#C0392B] shrink-0" />
-                  <span className="truncate">Store Locator</span>
-                </Link>
-              </div>
-
-              {/* Row 4: Buy Gift Card */}
-              <Link
-                href="/contact?type=gift-card"
-                onClick={() => setMobileMenuOpen(false)}
-                className="border border-[#F2A299] text-[#C0392B] bg-white rounded-sm px-2.5 py-2 flex items-center gap-2 text-[11px] font-medium hover:bg-[#FFF5F4] transition-colors w-full"
-              >
-                <Gift className="w-3.5 h-3.5 text-[#C0392B] shrink-0" />
-                <span>Buy Gift Card</span>
-              </Link>
             </div>
           </div>
+
+          {/* 3. Category List Items (Mapped to Store Categories) */}
+          <div className="flex-1 overflow-y-auto px-5 pb-8 divide-y divide-[#F5F5F4]">
+            {STORE_MOBILE_MENU_ITEMS.map((item) => (
+              <Link
+                key={item.label}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center justify-between py-3.5 group hover:bg-[#FAF9F7] transition-colors"
+              >
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <img
+                    src={item.icon}
+                    alt=""
+                    className="w-[22px] h-[22px] object-contain shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span
+                    style={{ fontFamily: '"Fraunces", ui-serif, Georgia, serif' }}
+                    className="font-fraunces font-normal text-[14.5px] text-[#1A1A1A] group-hover:text-[#832729] transition-colors"
+                  >
+                    {item.label}
+                  </span>
+                </div>
+                <ChevronRight className="w-4 h-4 text-[#888888] group-hover:text-[#832729] transition-colors shrink-0 stroke-[1.6]" />
+              </Link>
+            ))}
+          </div>
+
+          {/* 4. Genuine, Professional Bottom Action Pills (Matching original mobile drawer layout) */}
+          <div className="shrink-0 px-5 pt-3 pb-6 flex items-center justify-center gap-3 bg-white border-t border-[#F5F2EB]">
+            <a
+              href="tel:+919876543210"
+              className="flex-1 max-w-[150px] h-10 px-3.5 rounded-full bg-[#300708] hover:bg-[#4A0B16] text-white text-[12px] font-medium flex items-center justify-center gap-2 transition-colors shadow-xs"
+            >
+              <Phone className="w-3.5 h-3.5 stroke-[1.8] shrink-0" />
+              <span className="truncate">Call Helpline</span>
+            </a>
+            <a
+              href="https://wa.me/919876543210"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 max-w-[150px] h-10 px-3.5 rounded-full bg-[#FAF5EE] hover:bg-[#F2E8DC] text-[#300708] border border-[#E0D1BF] text-[12px] font-medium flex items-center justify-center gap-2 transition-colors shadow-2xs"
+            >
+              <MessageCircle className="w-3.5 h-3.5 stroke-[1.8] text-[#25D366] shrink-0" />
+              <span className="truncate">WhatsApp</span>
+            </a>
+          </div>
         </div>
-      )}
+        </div>
     </header>
   );
 }

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <!-- Headset arch -->
+  <path d="M6 16C6 10.477 10.477 6 16 6C21.523 6 26 10.477 26 16" stroke="#000000" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Left earpad -->
+  <rect x="4" y="15" width="4.5" height="8.5" rx="2.25" stroke="#000000" stroke-width="1.8" fill="none"/>
+  <!-- Right earpad -->
+  <rect x="23.5" y="15" width="4.5" height="8.5" rx="2.25" stroke="#000000" stroke-width="1.8" fill="none"/>
+  <!-- Microphone arm -->
+  <path d="M25 23.5V25C25 27 23.5 28.5 21.5 28.5H18" stroke="#000000" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="16.5" cy="28.5" r="1.5" fill="#000000"/>
+  <!-- Subtle luxury diamond jewel in center -->
+  <polygon points="16,9 18,12 16,15 14,12" stroke="#000000" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+</svg>

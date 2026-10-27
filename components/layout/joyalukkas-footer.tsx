@@ -12,8 +12,10 @@ import {
   ArrowUp,
   MessageCircle,
   ChevronDown,
+  ShieldCheck,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { GovtLicenseModal } from "@/components/store/govt-license-modal";
 
 export interface JoyalukkasFooterProps {
   locale: Locale;
@@ -213,7 +215,7 @@ export function JoyalukkasFooter({
         { label: "Shipping Policy", href: "/about" },
         { label: "Terms & Conditions", href: "/terms" },
         { label: "Return & Refund", href: "/returns" },
-        { label: "Cancellation Policy", href: "/terms" },
+        { label: "Govt. Registration (GST)", href: "/licence.pdf" },
         { label: "Exchange", href: "/returns" },
         { label: "Buyback Policy", href: "/about" },
       ],
@@ -389,13 +391,19 @@ export function JoyalukkasFooter({
             <h4 className="text-[13.5px] font-semibold text-[#1F1A17] mb-1.5">Help Desk</h4>
             <div className="text-[11.5px] text-[#554B46] space-y-1">
               <p>Ph: +91 98765 43210</p>
-              <p className="text-[10.5px] text-[#756A63]">(Mon To Saturday 10AM-6:30PM)</p>
+              <p className="text-[10.5px] text-[#756A63]">(Mon To Saturday 10AM-7:00PM)</p>
               <p className="pt-0.5">
+                GSTIN: <span className="font-mono text-[#841319] font-medium">27OVIPS7123H2ZV</span>
+              </p>
+              <p>
                 General: <a href="mailto:care@jewelsecstasy.com" className="text-[#841319] underline">care@jewelsecstasy.com</a>
               </p>
               <p>
                 Corporate: <a href="mailto:corporate@jewelsecstasy.com" className="text-[#841319] underline">corporate@jewelsecstasy.com</a>
               </p>
+              <div className="pt-1">
+                <GovtLicenseModal />
+              </div>
             </div>
           </div>
 
@@ -464,8 +472,11 @@ export function JoyalukkasFooter({
             
             <div className="text-[11px] text-[#554B46] space-y-1 leading-snug">
               <p>Ph: +91 98765 43210</p>
-              <p className="text-[10px] text-[#756A63]">(Mon To Saturday 10AM-6:30PM)</p>
-              <p className="pt-1">
+              <p className="text-[10px] text-[#756A63]">(Mon To Saturday 10AM-7:00PM)</p>
+              <p className="pt-0.5">
+                GSTIN: <span className="font-mono text-[#D16750] font-semibold">27OVIPS7123H2ZV</span>
+              </p>
+              <p>
                 General:{" "}
                 <a href="mailto:care@jewelsecstasy.com" className="text-[#D16750] hover:underline font-medium">
                   care@jewelsecstasy.com
@@ -477,6 +488,9 @@ export function JoyalukkasFooter({
                   corporate@jewelsecstasy.com
                 </a>
               </p>
+              <div className="pt-1">
+                <GovtLicenseModal />
+              </div>
             </div>
 
             {/* Outlined Action Buttons */}
@@ -529,7 +543,34 @@ export function JoyalukkasFooter({
       </section>
 
       {/* ====================================================================
-          SECTION C: APP DOWNLOADS, COPYRIGHT & PAYMENT METHODS
+          SECTION C.1: STATUTORY COMPLIANCE & LEGAL ENTITY DISCLOSURE
+          ==================================================================== */}
+      <section className="border-t border-[#E8D4C4] bg-[#FAF1E6] py-3 text-[#5A4E47]">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left">
+          <div className="space-y-0.5 text-[11px] leading-relaxed">
+            <p className="font-medium text-[#251E1B]">
+              <strong>Legal Entity:</strong> NEEL HITESH SONAR (Proprietor) &bull; <strong>Trade Name:</strong> KESHAV GOLD &bull; <strong>Platform:</strong> jewelsecstasy.com
+            </p>
+            <p className="text-[10.5px] text-[#73655C]">
+              <strong>GSTIN:</strong> 27OVIPS7123H2ZV (Form GST REG-06) &bull; <strong>Registered Address:</strong> Floor 1, S. N. 1546, Chavdi Chawk, Kukdel, Shahada, Nandurbar, Maharashtra - 425409 &bull; <strong>Grievance Officer:</strong> Neel Hitesh Sonar (<a href="mailto:grievance@jewelsecstasy.com" className="text-[#841319] underline">grievance@jewelsecstasy.com</a>)
+            </p>
+          </div>
+          <div className="shrink-0 flex items-center gap-2">
+            <GovtLicenseModal>
+              <button
+                type="button"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-[#FFFDF9] border border-[#D8C5A8] text-xs font-semibold text-[#61101E] shadow-2xs transition-colors cursor-pointer"
+              >
+                <ShieldCheck className="w-3.5 h-3.5 text-[#008A12]" />
+                <span>Govt. Registration Certificate</span>
+              </button>
+            </GovtLicenseModal>
+          </div>
+        </div>
+      </section>
+
+      {/* ====================================================================
+          SECTION C.2: APP DOWNLOADS, COPYRIGHT & PAYMENT METHODS
           ==================================================================== */}
       <section className="border-t border-b border-[#E8D4C4] bg-[#FAF3EB] py-3.5">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">

@@ -11,7 +11,6 @@ import {
 import { StoreChromeHeight } from "@/components/store/store-chrome-height";
 import { type Locale } from "@/config/i18n.config";
 import { setRequestLocale } from "next-intl/server";
-import { StoreBottomNav } from "@/components/layout/store-bottom-nav";
 import { CompareBar } from "@/components/store/compare/compare-bar";
 import { StoreSections } from "@/components/store/store-sections";
 import { TemplateDemoPill } from "@/components/store/template-demo-pill";
@@ -286,12 +285,6 @@ export default async function StoreLayout({ children, params }: LayoutProps) {
             />
           ) : null}
           <div data-store-chrome="extras" className="shrink-0">
-            {/* Reserves the space the fixed bottom nav occupies so it never
-                covers the end of the footer. */}
-            <div
-              aria-hidden="true"
-              className="h-[calc(3.75rem+env(safe-area-inset-bottom))] xl:hidden"
-            />
             <CompareBar locale={locale as Locale} />
             <ScrollToTop />
             {/* Mounted only when the assistant is on: an idle widget still
@@ -302,15 +295,6 @@ export default async function StoreLayout({ children, params }: LayoutProps) {
                 config={aiSalesAgent}
               />
             ) : null}
-            <StoreBottomNav
-              locale={locale as Locale}
-              oauthEnabled={{
-                google: authSettings.googleOAuthEnabled,
-                facebook: authSettings.facebookOAuthEnabled,
-              }}
-              demoCredentials={demoLoginCredentials()}
-              emailVerificationRequired={authSettings.emailVerificationRequired}
-            />
           </div>
         </div>
       </QuickViewProvider>

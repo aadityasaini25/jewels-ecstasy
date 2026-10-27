@@ -77,22 +77,49 @@ export function PrivacyView({ locale, storeDefault }: PrivacyViewProps) {
           </section>
         </article>
 
-        {/* Customer Support & Registered Office (Independently verified against client-provided terms and conditions.pdf) */}
+        {/* Customer Support & Registered Office & Statutory Grievance Redressal */}
         <section className="mt-14 pt-8 border-t border-stone-200 dark:border-stone-800">
           <div className="bg-stone-50 dark:bg-stone-900/40 rounded-lg p-6 sm:p-8 border border-stone-200/80 dark:border-stone-800/80">
-            <h2 className="text-base font-serif font-semibold text-stone-900 dark:text-stone-100">
-              Registered Office
-            </h2>
-            <div className="mt-3 text-xs sm:text-sm text-stone-600 dark:text-stone-400 space-y-1">
-              <p>
-                <strong>Operating Entity:</strong> Keshav Gold
-              </p>
-              <p>
-                <strong>Registered Place of Business:</strong> S.N. 1546, Chavdi Chawk, Kukdel, Shahada, Nandurbar, 425409
-              </p>
-              <p>
-                <strong>Website:</strong> jewelsecstasy.com
-              </p>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-200 dark:border-stone-800 pb-3 mb-4">
+              <h2 className="text-base font-serif font-semibold text-stone-900 dark:text-stone-100">
+                Registered Office &amp; Grievance Redressal
+              </h2>
+              <a
+                href="/licence.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-800 dark:text-amber-400 hover:underline"
+              >
+                <span>View Govt. Registration Certificate (GST REG-06)</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm text-stone-600 dark:text-stone-400">
+              <div className="space-y-1.5">
+                <p>
+                  <strong>Legal Entity:</strong> Neel Hitesh Sonar (Proprietor)
+                </p>
+                <p>
+                  <strong>Trade Name:</strong> Keshav Gold
+                </p>
+                <p>
+                  <strong>Online Brand:</strong> jewelsecstasy.com
+                </p>
+                <p>
+                  <strong>GSTIN:</strong> <span className="font-mono font-semibold text-stone-900 dark:text-stone-100">27OVIPS7123H2ZV</span>
+                </p>
+              </div>
+              <div className="space-y-1.5">
+                <p>
+                  <strong>Registered Place of Business:</strong> Floor 1, S. N. 1546, Chavdi Chawk, Kukdel, Shahada, District Nandurbar, Maharashtra - 425409
+                </p>
+                <p>
+                  <strong>Grievance Officer:</strong> Neel Hitesh Sonar (<a href="mailto:grievance@jewelsecstasy.com" className="text-stone-900 dark:text-stone-100 underline">grievance@jewelsecstasy.com</a>)
+                </p>
+                <p>
+                  <strong>Contact Helpline:</strong> +91 98765 43210
+                </p>
+              </div>
             </div>
           </div>
         </section>

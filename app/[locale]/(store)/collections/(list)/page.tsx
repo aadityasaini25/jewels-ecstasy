@@ -80,7 +80,7 @@ export default async function CollectionsPage({
           (typeof p.images?.[0] === "string" ? p.images[0] : null) ||
           "/images/products/loved-cluster-gold-diamond-ring-v2.jpg";
 
-        const badge = (p.price || 0) % 3 === 0 ? "Best Seller" : "+ Try-On";
+        const badge = (p.price || 0) % 3 === 0 ? "Best Seller" : undefined;
 
         return {
           id: p._id.toString(),

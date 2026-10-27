@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="#1A1A1A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Double strand auspicious beaded chain -->
+  <path d="M4 8C9 17 23 17 28 8" />
+  <path d="M6 10C10 18 22 18 26 10" stroke-dasharray="1 2.5" />
+  <!-- Traditional black bead clusters -->
+  <circle cx="11" cy="13.5" r="1.1" fill="#1A1A1A" />
+  <circle cx="21" cy="13.5" r="1.1" fill="#1A1A1A" />
+  <!-- Traditional Tanmaniya gold pendant cup -->
+  <path d="M12 18C12 21 20 21 20 18" fill="#1A1A1A" fill-opacity="0.1" />
+  <circle cx="16" cy="23" r="1.3" fill="#1A1A1A" />
+</svg>

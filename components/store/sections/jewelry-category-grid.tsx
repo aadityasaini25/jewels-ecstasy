@@ -1,7 +1,10 @@
+"use client";
+
 import Link from "@/components/language/link";
 import { AppImage } from "@/components/ui/app-image";
 import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useMobileMenu } from "@/stores/mobile-menu";
 import type { CategoryTile } from "@/lib/storefront/sections/category-list-style";
 
 export interface JewelryCategoryItem {
@@ -136,6 +139,8 @@ export function JewelryCategoryGrid({
   categories,
   className,
 }: JewelryCategoryGridProps) {
+  const setMobileMenuOpen = useMobileMenu((state) => state.setOpen);
+
   // Map or reorder store categories into the 2 prominent + 4 secondary layout
   let items = DEFAULT_JEWELRY_CATEGORIES;
 
@@ -222,14 +227,15 @@ export function JewelryCategoryGrid({
           ))}
         </div>
 
-        {/* Mobile: link to the full category list */}
+        {/* Mobile: trigger the full category side drawer */}
         <div className="md:hidden flex justify-center mt-5">
-          <Link
-            href="/categories"
-            className="inline-flex items-center justify-center h-[42px] px-6 rounded-md border border-[#C0263F] bg-white text-[14px] font-medium text-[#C0263F] tracking-[0.01em] transition-colors hover:bg-[#FDF1F3] active:bg-[#FBE4E8]"
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(true)}
+            className="inline-flex items-center justify-center h-[42px] px-6 rounded-md border border-[#740D20] bg-white text-[13.5px] font-medium text-[#740D20] tracking-wide transition-colors hover:bg-[#FAF4EC] active:scale-95 cursor-pointer shadow-2xs"
           >
             View All Categories
-          </Link>
+          </button>
         </div>
       </div>
     </section>

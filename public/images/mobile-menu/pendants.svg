@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="#1A1A1A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Fine V-chain -->
+  <path d="M7 4L16 14L25 4" />
+  <!-- Pendant bale & drop -->
+  <ellipse cx="16" cy="14" rx="1.5" ry="2" />
+  <path d="M16 16C12.5 21 12 25 16 28C20 25 19.5 21 16 16Z" fill="#1A1A1A" fill-opacity="0.08" />
+  <circle cx="16" cy="23.5" r="1.5" fill="#1A1A1A" />
+</svg>

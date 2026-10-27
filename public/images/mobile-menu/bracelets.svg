@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="#1A1A1A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Elliptical bangle silhouette -->
+  <ellipse cx="16" cy="16" rx="12" ry="7.5" />
+  <ellipse cx="16" cy="16" rx="9.5" ry="5.5" stroke-dasharray="2 3" />
+  <!-- Gemstone stations -->
+  <circle cx="16" cy="8.5" r="1.5" fill="#1A1A1A" />
+  <circle cx="7" cy="13.5" r="1.2" fill="#1A1A1A" />
+  <circle cx="25" cy="13.5" r="1.2" fill="#1A1A1A" />
+</svg>

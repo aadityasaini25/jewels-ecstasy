@@ -2,7 +2,7 @@ import { getLocaleRouting } from "@/lib/i18n/locale-routing";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { Clock3, Mail, MapPin, Phone } from "lucide-react";
+import { Clock3, Mail, MapPin, Phone, ShieldCheck, Building2, FileText, Download, ExternalLink } from "lucide-react";
 import { setRequestLocale } from "next-intl/server";
 import { ContactForm } from "@/components/store/contact-form";
 import { StoreBreadcrumb } from "@/components/store/store-breadcrumb";
@@ -13,6 +13,7 @@ import {
 } from "@/components/store/store-contact-rows";
 import { contactMapEmbedUrl, contactMapExternalUrl } from "@/lib/storefront/contact-map";
 import { getStorefrontSettings } from "@/lib/storefront/storefront-settings";
+import { GovtLicenseModal, GOVT_COMPLIANCE_DETAILS } from "@/components/store/govt-license-modal";
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -149,6 +150,16 @@ export default async function ContactPage({ params }: PageProps) {
                     title={page.hoursTitle}
                     value={page.supportHours}
                   />
+                  <ContactRow
+                    icon={ShieldCheck}
+                    title="Govt. Registration & GSTIN"
+                    value={`${GOVT_COMPLIANCE_DETAILS.gstin} (${GOVT_COMPLIANCE_DETAILS.formNumber})`}
+                  />
+                  <ContactRow
+                    icon={Building2}
+                    title="Legal Entity"
+                    value={`${GOVT_COMPLIANCE_DETAILS.legalName} (${GOVT_COMPLIANCE_DETAILS.tradeName})`}
+                  />
                 </div>
 
                 {socialItems.length > 0 ? (
@@ -168,6 +179,90 @@ export default async function ContactPage({ params }: PageProps) {
                 </p>
                 <div className="mt-6">
                   <ContactForm />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Statutory Government Registration & Grievance Redressal Disclosures */}
+          <div className="mt-8 rounded-lg border border-border/70 bg-card p-6 md:p-8 shadow-md">
+            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-border/70 pb-5">
+              <div>
+                <div className="flex items-center gap-2">
+                  <ShieldCheck className="w-5 h-5 text-emerald-600" />
+                  <h3 className="text-lg font-semibold tracking-tight text-foreground">
+                    Government Statutory &amp; Legal Compliance
+                  </h3>
+                </div>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  In compliance with Rule 4 of the Consumer Protection (E-Commerce) Rules, 2020 &amp; Rule 18(1) of the Central Goods and Services Tax Rules, 2017.
+                </p>
+              </div>
+
+              <div className="flex items-center gap-2 shrink-0">
+                <GovtLicenseModal>
+                  <button
+                    type="button"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 text-xs font-semibold transition-colors shadow-xs cursor-pointer"
+                  >
+                    <FileText className="w-4 h-4" />
+                    <span>View Registration Certificate (PDF)</span>
+                  </button>
+                </GovtLicenseModal>
+                <a
+                  href="/licence.pdf"
+                  download="licence.pdf"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-border hover:bg-accent text-xs font-semibold transition-colors shadow-2xs"
+                >
+                  <Download className="w-4 h-4" />
+                  <span>Download</span>
+                </a>
+              </div>
+            </div>
+
+            <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6 text-xs">
+              {/* Col 1: Legal Entity & Tax */}
+              <div className="space-y-2 p-4 rounded-md bg-muted/40 border border-border/50">
+                <h4 className="font-semibold text-xs text-foreground uppercase tracking-wider flex items-center gap-1.5">
+                  <Building2 className="w-3.5 h-3.5 text-muted-foreground" />
+                  Legal Identity
+                </h4>
+                <div className="space-y-1 text-muted-foreground">
+                  <p><strong className="text-foreground">Legal Name:</strong> {GOVT_COMPLIANCE_DETAILS.legalName}</p>
+                  <p><strong className="text-foreground">Trade Name:</strong> {GOVT_COMPLIANCE_DETAILS.tradeName}</p>
+                  <p><strong className="text-foreground">Online Brand:</strong> {GOVT_COMPLIANCE_DETAILS.additionalTradeNames}</p>
+                  <p><strong className="text-foreground">Constitution:</strong> {GOVT_COMPLIANCE_DETAILS.constitution}</p>
+                  <p><strong className="text-foreground">GSTIN:</strong> <span className="font-mono font-semibold text-foreground">{GOVT_COMPLIANCE_DETAILS.gstin}</span></p>
+                </div>
+              </div>
+
+              {/* Col 2: Registered Office Address */}
+              <div className="space-y-2 p-4 rounded-md bg-muted/40 border border-border/50">
+                <h4 className="font-semibold text-xs text-foreground uppercase tracking-wider flex items-center gap-1.5">
+                  <MapPin className="w-3.5 h-3.5 text-muted-foreground" />
+                  Registered Office Address
+                </h4>
+                <p className="text-muted-foreground leading-relaxed">
+                  {GOVT_COMPLIANCE_DETAILS.address.formatted}
+                </p>
+                <p className="text-[11px] text-muted-foreground pt-1 border-t border-border/50">
+                  State of Maharashtra (Jurisdiction Code: 27)
+                </p>
+              </div>
+
+              {/* Col 3: Statutory Grievance Redressal Officer */}
+              <div className="space-y-2 p-4 rounded-md bg-muted/40 border border-border/50">
+                <h4 className="font-semibold text-xs text-foreground uppercase tracking-wider flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-muted-foreground" />
+                  Grievance Officer (Rule 4(4))
+                </h4>
+                <div className="space-y-1 text-muted-foreground">
+                  <p><strong className="text-foreground">Officer:</strong> {GOVT_COMPLIANCE_DETAILS.grievanceOfficer.name}</p>
+                  <p><strong className="text-foreground">Email:</strong> <a href={`mailto:${GOVT_COMPLIANCE_DETAILS.grievanceOfficer.email}`} className="text-primary hover:underline">{GOVT_COMPLIANCE_DETAILS.grievanceOfficer.email}</a></p>
+                  <p><strong className="text-foreground">Helpline:</strong> <a href={`tel:${GOVT_COMPLIANCE_DETAILS.grievanceOfficer.helpline.replace(/[^\d+]/g, "")}`} className="text-primary hover:underline">{GOVT_COMPLIANCE_DETAILS.grievanceOfficer.helpline}</a></p>
+                  <p className="text-[11px] text-muted-foreground pt-1 border-t border-border/50">
+                    Acknowledgement within 48 hrs &bull; Resolution within 30 days
+                  </p>
                 </div>
               </div>
             </div>

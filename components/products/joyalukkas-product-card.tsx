@@ -119,12 +119,6 @@ export function JoyalukkasProductCard({
     >
       {/* 1. Image Container: Pure White, completely borderless */}
       <div className="relative aspect-square w-full bg-white overflow-hidden flex items-center justify-center border-0 shadow-none">
-        {/* ✦ Try-On Badge (Top-Left) */}
-        <div className="absolute top-2 left-2 sm:top-2.5 sm:left-2.5 z-10 flex items-center gap-1 bg-white/95 border-0 shadow-[0_1px_3px_rgba(0,0,0,0.08)] rounded-[3px] px-1.5 py-0.5 sm:px-2 text-[#111111] text-[10px] sm:text-[11px] font-medium tracking-tight">
-          <Sparkles className="w-2.5 h-2.5 text-[#111111] shrink-0" />
-          <span>Try-On</span>
-        </div>
-
         {/* Top-Right: Wishlist Heart */}
         <div className="absolute top-2 right-2 sm:top-2.5 sm:right-2.5 z-10">
           <JewelryWishlistHeart productId={product._id} />

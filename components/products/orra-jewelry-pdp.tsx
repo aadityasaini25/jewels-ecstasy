@@ -97,6 +97,26 @@ export function OrraJewelryPDP({ product, locale = "en" }: OrraJewelryPDPProps) 
   const productName = product.name || "Refined Casual Yellow Diamond Bangle";
   const isWishlisted = isInWishlist(product._id);
 
+  const categoryName =
+    product.category?.name ||
+    (product.name?.toLowerCase().includes("ring")
+      ? "Rings"
+      : product.name?.toLowerCase().includes("earring")
+      ? "Earrings"
+      : product.name?.toLowerCase().includes("necklace")
+      ? "Necklaces"
+      : product.name?.toLowerCase().includes("bangle") || product.name?.toLowerCase().includes("bracelet")
+      ? "Bracelets"
+      : product.name?.toLowerCase().includes("pendant")
+      ? "Pendants"
+      : product.name?.toLowerCase().includes("mangalsutra")
+      ? "Mangalsutras"
+      : "Jewellery");
+
+  const categorySlug =
+    product.category?.slug ||
+    (categoryName === "Jewellery" ? "all" : categoryName.toLowerCase());
+
   const handleToggleWishlist = () => {
     if (isWishlisted) {
       removeFromWishlist(product._id);
@@ -207,20 +227,23 @@ export function OrraJewelryPDP({ product, locale = "en" }: OrraJewelryPDPProps) 
   return (
     <div className="w-full bg-white text-neutral-900 pb-12 pt-3">
       <div className="container mx-auto px-4 max-w-7xl">
-        {/* ── Breadcrumb ── */}
+        {/* ── Breadcrumb Trail ── */}
         <nav
-          aria-label="Breadcrumb"
-          className="flex items-center gap-1.5 text-xs text-neutral-500 mb-4 sm:mb-6"
+          aria-label="Breadcrumb navigation"
+          className="flex items-center gap-1.5 text-[11.5px] sm:text-xs text-neutral-500 mb-3 sm:mb-5 font-sans"
         >
-          <Link href="/" className="hover:text-neutral-900 transition-colors">
+          <Link href="/" className="hover:text-[#740D20] transition-colors">
             Home
           </Link>
-          <span className="text-neutral-400 font-normal">&gt;</span>
-          <Link href="/products" className="hover:text-neutral-900 transition-colors">
-            All Jewellery
+          <span className="text-neutral-300 font-normal">/</span>
+          <Link
+            href={`/categories/${categorySlug}`}
+            className="hover:text-[#740D20] transition-colors capitalize"
+          >
+            {categoryName}
           </Link>
-          <span className="text-neutral-400 font-normal">&gt;</span>
-          <span className="text-neutral-800 font-medium truncate max-w-xs sm:max-w-md">
+          <span className="text-neutral-300 font-normal">/</span>
+          <span className="text-neutral-800 font-medium truncate max-w-[170px] sm:max-w-xs md:max-w-md">
             {productName}
           </span>
         </nav>
@@ -247,12 +270,6 @@ export function OrraJewelryPDP({ product, locale = "en" }: OrraJewelryPDPProps) 
                     onClick={() => setActiveImageModal(imgSrc)}
                     className="w-full shrink-0 snap-center relative aspect-square bg-[#FBFBFA] flex items-center justify-center p-3 cursor-pointer overflow-hidden border border-neutral-100 rounded-xl"
                   >
-                    {/* ✦ Try-On Badge (Top-Left) */}
-                    <div className="absolute top-2.5 left-2.5 z-10 flex items-center gap-1 bg-white/95 backdrop-blur-xs border border-neutral-200/70 shadow-[0_1px_4px_rgba(0,0,0,0.06)] rounded-[4px] px-2 py-0.5 text-neutral-900 text-[10.5px] font-medium tracking-tight">
-                      <Sparkles className="w-2.5 h-2.5 text-neutral-800 shrink-0" />
-                      <span>Try-On</span>
-                    </div>
-
                     {/* Product Image */}
                     <div className="relative w-full h-full flex items-center justify-center">
                       <AppImage
@@ -338,12 +355,6 @@ export function OrraJewelryPDP({ product, locale = "en" }: OrraJewelryPDPProps) 
                     index === 4 ? "col-span-1" : ""
                   )}
                 >
-                  {/* ✦ Try-On Badge (Top-Left) */}
-                  <div className="absolute top-2.5 left-2.5 z-10 flex items-center gap-1 bg-white/95 backdrop-blur-xs border border-neutral-200/70 shadow-[0_1px_4px_rgba(0,0,0,0.06)] rounded-[4px] px-2 py-0.5 text-neutral-900 text-[10.5px] sm:text-[11px] font-medium tracking-tight">
-                    <Sparkles className="w-2.5 h-2.5 text-neutral-800 shrink-0" />
-                    <span>Try-On</span>
-                  </div>
-
                   {/* Product Image */}
                   <div className="relative w-full h-full flex items-center justify-center p-2">
                     <AppImage
@@ -364,8 +375,23 @@ export function OrraJewelryPDP({ product, locale = "en" }: OrraJewelryPDPProps) 
               RIGHT COLUMN: STICKY BUY BOX & DETAILS (5 COLS)
               ══════════════════════════════════════════ */}
           <div className="lg:col-span-5 lg:sticky lg:top-[calc(var(--storefront-header-height,4rem)+1.5rem)] space-y-4">
-            {/* 1. Price & Social Action Row */}
-            <div className="flex items-center justify-between gap-4">
+            {/* 1. Main Product Title Header — Styled with Fraunces font to match reference */}
+            <div className="space-y-1 pb-1">
+              <h1
+                style={{ fontFamily: '"Fraunces", ui-serif, Georgia, serif' }}
+                className="font-fraunces font-normal text-[20px] sm:text-[24px] lg:text-[27px] text-[#413F3A] tracking-normal leading-[1.28]"
+              >
+                {productName}
+              </h1>
+              {sku && (
+                <p className="text-[11px] sm:text-[12px] font-sans font-normal text-[#56544E] tracking-[0.04em] uppercase">
+                  SKU ID : {sku}
+                </p>
+              )}
+            </div>
+
+            {/* 2. Price & Social Action Row */}
+            <div className="flex items-center justify-between gap-4 pt-0.5">
               <div className="flex items-baseline gap-2">
                 <span className="font-sans text-2xl sm:text-3xl font-bold text-neutral-900 tracking-tight">
                   ₹{price.toLocaleString("en-IN")}
@@ -384,7 +410,7 @@ export function OrraJewelryPDP({ product, locale = "en" }: OrraJewelryPDPProps) 
                   onClick={handleCopyLink}
                   aria-label="Share product"
                   title="Copy link"
-                  className="w-9 h-9 rounded-full border border-neutral-200 flex items-center justify-center text-neutral-600 hover:text-black hover:border-neutral-400 transition-colors cursor-pointer"
+                  className="w-9 h-9 rounded-[13px] border border-neutral-200 flex items-center justify-center text-neutral-600 hover:text-black hover:border-neutral-400 transition-colors cursor-pointer"
                 >
                   {isCopied ? (
                     <Check className="w-4 h-4 text-emerald-600" />
@@ -397,7 +423,7 @@ export function OrraJewelryPDP({ product, locale = "en" }: OrraJewelryPDPProps) 
                   onClick={handleToggleWishlist}
                   aria-label="Add to wishlist"
                   title={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
-                  className="w-9 h-9 rounded-full border border-neutral-200 flex items-center justify-center text-neutral-600 hover:text-[#8C6514] hover:border-neutral-400 transition-colors cursor-pointer"
+                  className="w-9 h-9 rounded-[13px] border border-neutral-200 flex items-center justify-center text-neutral-600 hover:text-[#8C6514] hover:border-neutral-400 transition-colors cursor-pointer"
                 >
                   <Heart
                     className={cn(
@@ -409,14 +435,14 @@ export function OrraJewelryPDP({ product, locale = "en" }: OrraJewelryPDPProps) 
               </div>
             </div>
 
-            {/* 2. Gold Coin Promotional Pill */}
+            {/* 3. Gold Coin Promotional Pill */}
             <div>
-              <span className="inline-block bg-[#F5EEDC] text-[#8C6514] text-[11px] sm:text-xs font-semibold px-3 py-1 rounded-full">
+              <span className="inline-block bg-[#F5EEDC] text-[#8C6514] text-[11px] sm:text-xs font-semibold px-3 py-1 rounded-[13px]">
                 Free 24KT Gold Coin on ₹50K
               </span>
             </div>
 
-            {/* 3. Size Selector & Size Chart */}
+            {/* 4. Size Selector & Size Chart */}
             <div className="flex items-center justify-between gap-3 pt-1">
               <div className="flex items-center gap-2.5">
                 <label htmlFor="bangle-size" className="text-xs font-medium text-neutral-800">
@@ -427,7 +453,7 @@ export function OrraJewelryPDP({ product, locale = "en" }: OrraJewelryPDPProps) 
                     id="bangle-size"
                     value={selectedSize}
                     onChange={(e) => setSelectedSize(e.target.value)}
-                    className="h-9 pl-3 pr-8 rounded-md border border-neutral-300 bg-white text-xs font-semibold text-neutral-900 focus:outline-none focus:border-neutral-900 cursor-pointer appearance-none"
+                    className="h-10 pl-3.5 pr-8 rounded-[13px] sm:rounded-[14px] border border-neutral-300 bg-white text-xs font-semibold text-neutral-900 focus:outline-none focus:border-neutral-900 cursor-pointer appearance-none"
                   >
                     <option value="2.2">2.2 (2-2/16&quot;)</option>
                     <option value="2.4">2.4 (2-4/16&quot;)</option>
@@ -439,19 +465,19 @@ export function OrraJewelryPDP({ product, locale = "en" }: OrraJewelryPDPProps) 
                 </div>
               </div>
 
-              {/* Size Chart Button */}
+              {/* Size Chart Button — rounded like search bar */}
               <button
                 type="button"
                 onClick={() => setIsSizeChartOpen(true)}
-                className="flex items-center gap-1.5 text-xs font-medium text-neutral-800 hover:text-black border border-neutral-300 rounded-md px-3 py-1.5 hover:bg-neutral-50 transition-colors cursor-pointer"
+                className="h-10 flex items-center gap-1.5 text-xs font-medium text-neutral-800 hover:text-black border border-neutral-300 rounded-[13px] sm:rounded-[14px] px-3.5 hover:bg-neutral-50 transition-colors cursor-pointer"
               >
                 <Ruler className="w-3.5 h-3.5 text-neutral-600" />
                 <span>Size Chart</span>
               </button>
             </div>
 
-            {/* 4. Pincode Availability Card */}
-            <div className="border border-neutral-200 rounded-xl p-3.5 bg-[#FAF9F6]/50 space-y-2.5">
+            {/* 5. Pincode Availability Card */}
+            <div className="border border-neutral-200 rounded-[14px] p-3.5 bg-[#FAF9F6]/50 space-y-2.5">
               {/* Pincode Input Row */}
               <div className="relative flex items-center">
                 <MapPin className="w-4 h-4 text-neutral-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -475,19 +501,19 @@ export function OrraJewelryPDP({ product, locale = "en" }: OrraJewelryPDPProps) 
                       handlePincodeCheck();
                     }
                   }}
-                  className="w-full h-10 pl-9 pr-24 rounded-lg border border-neutral-300 bg-white text-xs text-neutral-900 focus:outline-none focus:border-neutral-900"
+                  className="w-full h-11 pl-9 pr-24 rounded-[13px] sm:rounded-[14px] border border-neutral-300 bg-white text-xs text-neutral-900 focus:outline-none focus:border-neutral-900 transition-colors"
                 />
                 <button
                   type="button"
                   onClick={handlePincodeCheck}
-                  className="absolute right-1.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-white bg-black hover:bg-neutral-800 px-3.5 py-1.5 rounded-md transition-colors cursor-pointer"
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-white bg-black hover:bg-neutral-800 px-4 py-2 rounded-[11px] transition-colors cursor-pointer"
                 >
                   Check
                 </button>
               </div>
 
               {pincodeStatus === "valid" ? (
-                <div className="flex items-center gap-1.5 text-xs font-medium text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-md p-2">
+                <div className="flex items-center gap-1.5 text-xs font-medium text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-[11px] p-2">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
                   <span>Available</span>
                 </div>
@@ -498,7 +524,7 @@ export function OrraJewelryPDP({ product, locale = "en" }: OrraJewelryPDPProps) 
               ) : null}
             </div>
 
-            {/* 6. Primary Action: ADD TO CART Button */}
+            {/* 6. Primary Action: ADD TO CART Button — rounded like search bar */}
             <div>
               <button
                 type="button"
@@ -506,7 +532,7 @@ export function OrraJewelryPDP({ product, locale = "en" }: OrraJewelryPDPProps) 
                 id="add-to-cart-button"
                 onClick={handleAddToCart}
                 disabled={isAddingToCart}
-                className="w-full bg-black hover:bg-neutral-900 text-white font-bold text-sm tracking-widest uppercase py-4 rounded-lg shadow-sm transition-all duration-200 cursor-pointer flex items-center justify-center gap-2"
+                className="w-full bg-black hover:bg-neutral-900 text-white font-bold text-sm tracking-widest uppercase py-4 rounded-[13px] sm:rounded-[14px] shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer flex items-center justify-center gap-2 active:scale-[0.99]"
               >
                 {isAddingToCart ? "Adding..." : "ADD TO CART"}
               </button>
@@ -609,7 +635,10 @@ export function OrraJewelryPDP({ product, locale = "en" }: OrraJewelryPDPProps) 
               </div>
 
               {/* Title & Narrative Description */}
-              <h4 className="font-semibold text-sm text-neutral-900 leading-snug">
+              <h4
+                style={{ fontFamily: '"Fraunces", ui-serif, Georgia, serif' }}
+                className="font-fraunces font-normal text-base text-[#413F3A] leading-snug"
+              >
                 {productName}
               </h4>
               <p className="text-xs text-neutral-600 leading-relaxed">
@@ -622,7 +651,7 @@ export function OrraJewelryPDP({ product, locale = "en" }: OrraJewelryPDPProps) 
                   type="button"
                   onClick={() => setActiveTab("details")}
                   className={cn(
-                    "text-xs font-bold px-4 py-2 rounded-full transition-all cursor-pointer",
+                    "text-xs font-bold px-4 py-2 rounded-[13px] transition-all cursor-pointer",
                     activeTab === "details"
                       ? "bg-[#222222] text-white shadow-2xs"
                       : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200"
@@ -634,7 +663,7 @@ export function OrraJewelryPDP({ product, locale = "en" }: OrraJewelryPDPProps) 
                   type="button"
                   onClick={() => setActiveTab("priceBreakup")}
                   className={cn(
-                    "text-xs font-bold px-4 py-2 rounded-full transition-all cursor-pointer",
+                    "text-xs font-bold px-4 py-2 rounded-[13px] transition-all cursor-pointer",
                     activeTab === "priceBreakup"
                       ? "bg-[#222222] text-white shadow-2xs"
                       : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200"
@@ -852,7 +881,7 @@ export function OrraJewelryPDP({ product, locale = "en" }: OrraJewelryPDPProps) 
               <button
                 type="button"
                 onClick={() => setIsSizeChartOpen(false)}
-                className="w-full bg-black text-white font-bold py-2.5 rounded-lg text-xs"
+                className="w-full bg-black text-white font-bold py-3 rounded-[13px] sm:rounded-[14px] text-xs hover:bg-neutral-900 transition-colors cursor-pointer"
               >
                 Close Sizing Guide
               </button>
