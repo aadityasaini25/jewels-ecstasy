@@ -150,11 +150,12 @@ export function OrraJewelryPDP({ product, locale = "en" }: OrraJewelryPDPProps) 
       : defaultImages;
 
   // Use cache-busted -v2- filenames for regenerated b2b-samples images
-  const galleryImages = rawImages.map((src) =>
-    src.includes("/b2b-samples/")
-      ? src.replace(/\?v=\d+$/, "").replace(/-(\d+)\.(webp|jpg)$/, "-v2-$1.$2")
-      : src
-  );
+  const galleryImages = rawImages.map((src) => {
+    const clean = src.replace(/\?v=\d+$/, "");
+    return clean.includes("/b2b-samples/") && !clean.includes("-v2-")
+      ? clean.replace(/-(\d+)\.(webp|jpg)$/, "-v2-$1.$2")
+      : clean;
+  });
 
   // Resolve product video (from product.media or B2B sample slug convention)
   const mediaVideo = product.media?.find((m) => m.type === "video" && m.url);
