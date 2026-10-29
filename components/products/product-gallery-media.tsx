@@ -166,8 +166,12 @@ export function GalleryMediaFrame({
   if (kind === "video") {
     return (
       <video
+        key={item.id}
         src={item.url}
         poster={item.thumbnailUrl}
+        autoPlay
+        muted
+        loop
         controls
         playsInline
         className="h-full w-full object-cover"

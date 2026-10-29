@@ -339,8 +339,8 @@ export function JoyalukkasCategoryCatalog({
     selectedColors.length > 0 ||
     selectedStyles.length > 0 ||
     selectedOccasions.length > 0 ||
-    priceRange[0] > 20000 ||
-    priceRange[1] < 250000;
+    priceRange[0] > 0 ||
+    priceRange[1] < 500000;
 
   const clearAllFilters = () => {
     setSelectedJewelleryTypes([]);
@@ -349,7 +349,7 @@ export function JoyalukkasCategoryCatalog({
     setSelectedColors([]);
     setSelectedStyles([]);
     setSelectedOccasions([]);
-    setPriceRange([20000, 250000]);
+    setPriceRange([0, 500000]);
   };
 
   const activeCategoryTitle = useMemo(() => {
