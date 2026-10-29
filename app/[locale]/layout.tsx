@@ -293,6 +293,13 @@ export default async function RootLayout({
       suppressHydrationWarning
       style={customColorVars as React.CSSProperties}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){function isExt(f,s,m){var t=(f||"")+" "+(s||"")+" "+(m||"");return t.indexOf("chrome-extension://")!==-1||t.indexOf("moz-extension://")!==-1||t.indexOf("safari-web-extension://")!==-1||t.indexOf("reading 'M_ID'")!==-1;}window.addEventListener("error",function(e){if(isExt(e.filename,e.error&&e.error.stack,e.message)){e.stopImmediatePropagation();e.preventDefault();return true;}},true);window.addEventListener("unhandledrejection",function(e){var r=e.reason;if(isExt("",r&&r.stack,r&&(r.message||String(r)))){e.stopImmediatePropagation();e.preventDefault();return true;}},true);})();`,
+          }}
+        />
+      </head>
       <body
         className={`${inter.className} ${inter.variable} ${geistMono.variable} antialiased`}
       >
