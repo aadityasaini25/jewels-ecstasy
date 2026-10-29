@@ -24,58 +24,65 @@ interface ReferenceProductCard {
   offer: string;
 }
 
-// Fallback reference data matching screenshot values exactly
 const FALLBACK_PRODUCTS: ReferenceProductCard[] = [
   {
-    id: "moonlit-shades-9kt-ring",
-    name: "Moonlit Shades 9KT Diamond Ring",
-    displayName: "Moonlit Shades 9KT Diamond ...",
-    href: "/products/moonlit-shades-9kt-diamond-ring",
-    price: 28905,
-    priceFormatted: "₹28,905",
-    comparePrice: 30426,
-    comparePriceFormatted: "₹30,426",
-    image: "/images/products/moonlit-shades-9kt-diamond-ring.png",
-    offer: "Flat 5% Selling Price",
-  },
-  {
-    id: "glamorous-cosmos-14kt-necklace",
-    name: "Glamorous Cosmos 14KT Diamond Necklace",
-    displayName: "Glamorous Cosmos 14KT Dia...",
-    href: "/products/glamorous-cosmos-14kt-diamond-necklace",
-    price: 154244,
-    priceFormatted: "₹1,54,244",
-    image: "/images/products/glamorous-cosmos-14kt-diamond-necklace.png",
+    id: "aura-delicate-diamond-daily-wear-ring",
+    name: "Aura Delicate 18KT Diamond Daily Wear Ring",
+    displayName: "Aura Delicate 18KT Diamond…",
+    href: "/products/aura-delicate-diamond-daily-wear-ring",
+    price: 38500,
+    priceFormatted: "₹38,500",
+    comparePrice: 44000,
+    comparePriceFormatted: "₹44,000",
+    image: "/images/products/b2b-samples/aura-delicate-diamond-daily-wear-ring/aura-delicate-diamond-daily-wear-ring-1.webp",
     offer: "Free 24KT Gold Coin on ₹50K",
   },
   {
-    id: "eternal-shades-14kt-necklace",
-    name: "Eternal Shades 14KT Diamond Necklace",
-    displayName: "Eternal Shades 14KT Diamond...",
-    href: "/products/eternal-shades-14kt-diamond-necklace",
-    price: 115334,
-    priceFormatted: "₹1,15,334",
-    image: "/images/products/eternal-shades-14kt-diamond-necklace.png",
+    id: "valentine-heart-diamond-pendant-necklace",
+    name: "Valentine Heart 18KT Diamond Pendant Necklace",
+    displayName: "Valentine Heart 18KT Diamon…",
+    href: "/products/valentine-heart-diamond-pendant-necklace",
+    price: 49800,
+    priceFormatted: "₹49,800",
+    comparePrice: 56500,
+    comparePriceFormatted: "₹56,500",
+    image: "/images/products/b2b-samples/valentine-heart-diamond-pendant-necklace/valentine-heart-diamond-pendant-necklace-1.webp",
     offer: "Free 24KT Gold Coin on ₹50K",
   },
   {
-    id: "swirling-shades-14kt-ring",
-    name: "Swirling Shades 14KT Diamond Ring",
-    displayName: "Swirling Shades 14KT Diamon...",
-    href: "/products/swirling-shades-14kt-diamond-ring",
-    price: 262948,
-    priceFormatted: "₹2,62,948",
-    image: "/images/products/swirling-shades-14kt-diamond-ring.png",
+    id: "shimmer-huggie-diamond-hoop-earrings",
+    name: "Shimmer Huggie 18KT Diamond Hoop Earrings",
+    displayName: "Shimmer Huggie 18KT Diamond…",
+    href: "/products/shimmer-huggie-diamond-hoop-earrings",
+    price: 59500,
+    priceFormatted: "₹59,500",
+    comparePrice: 68000,
+    comparePriceFormatted: "₹68,000",
+    image: "/images/products/b2b-samples/shimmer-huggie-diamond-hoop-earrings/shimmer-huggie-diamond-hoop-earrings-1.webp",
     offer: "Free 24KT Gold Coin on ₹50K",
   },
   {
-    id: "sparkling-cosmos-14kt-earrings",
-    name: "Sparkling Cosmos 14KT Diamond Earrings",
-    displayName: "Sparkling Cosmos 14KT Diam...",
-    href: "/products/sparkling-cosmos-14kt-diamond-earrings",
-    price: 129913,
-    priceFormatted: "₹1,29,913",
-    image: "/images/products/sparkling-cosmos-14kt-diamond-earrings.png",
+    id: "timeless-solitaire-diamond-pendant",
+    name: "Timeless Solitaire 18KT Diamond Pendant",
+    displayName: "Timeless Solitaire 18KT Dia…",
+    href: "/products/timeless-solitaire-diamond-pendant",
+    price: 115000,
+    priceFormatted: "₹1,15,000",
+    comparePrice: 130000,
+    comparePriceFormatted: "₹1,30,000",
+    image: "/images/products/b2b-samples/timeless-solitaire-diamond-pendant/timeless-solitaire-diamond-pendant-1.webp",
+    offer: "Free 24KT Gold Coin on ₹50K",
+  },
+  {
+    id: "crown-solitaire-diamond-ring",
+    name: "Crown Solitaire 18KT Diamond Ring (1.50 Ct)",
+    displayName: "Crown Solitaire 18KT Diamon…",
+    href: "/products/crown-solitaire-diamond-ring",
+    price: 168000,
+    priceFormatted: "₹1,68,000",
+    comparePrice: 190000,
+    comparePriceFormatted: "₹1,90,000",
+    image: "/images/products/b2b-samples/crown-solitaire-diamond-ring/crown-solitaire-diamond-ring-1.webp",
     offer: "Free 24KT Gold Coin on ₹50K",
   },
 ];
@@ -93,38 +100,45 @@ export async function JewelryNewArrivals({
   subtitle,
   className,
 }: JewelryNewArrivalsProps) {
-  let cards: ReferenceProductCard[] = FALLBACK_PRODUCTS;
+  let cards: ReferenceProductCard[] = [];
 
   try {
     await connectDB();
-    const slugs = FALLBACK_PRODUCTS.map((p) => p.href.replace("/products/", ""));
-    const dbProducts = await Product.find({ slug: { $in: slugs } }).lean();
+    // Always fetch the actual live products from DB (newest 5, active)
+    const dbProducts = await Product.find({ status: "active" })
+      .sort({ createdAt: -1 })
+      .limit(5)
+      .lean();
 
     if (dbProducts.length > 0) {
-      cards = FALLBACK_PRODUCTS.map((fallback) => {
-        const slug = fallback.href.replace("/products/", "");
-        const matched = dbProducts.find((p) => p.slug === slug);
-        if (matched) {
-          const offerAttr = matched.attributes?.find((a: any) => a.name === "Offer")?.value;
-          return {
-            ...fallback,
-            id: String(matched._id),
-            price: matched.price,
-            priceFormatted: formatInr(matched.price),
-            comparePrice: fallback.comparePrice ? matched.comparePrice : undefined,
-            comparePriceFormatted:
-              fallback.comparePrice && matched.comparePrice
-                ? formatInr(matched.comparePrice)
-                : undefined,
-            offer: offerAttr || fallback.offer,
-          };
-        }
-        return fallback;
+      cards = dbProducts.map((p: any) => {
+        const img =
+          p.images?.[0]?.url ||
+          (typeof p.images?.[0] === "string" ? p.images[0] : null) ||
+          "/images/products/loved-cluster-gold-diamond-ring-v2.jpg";
+        return {
+          id: String(p._id),
+          name: p.name,
+          displayName: p.name.length > 28 ? p.name.slice(0, 28) + "…" : p.name,
+          href: `/products/${p.slug}`,
+          price: p.price,
+          priceFormatted: formatInr(p.price),
+          comparePrice: p.compareAtPrice || p.comparePrice,
+          comparePriceFormatted:
+            p.compareAtPrice || p.comparePrice
+              ? formatInr(p.compareAtPrice || p.comparePrice)
+              : undefined,
+          image: img,
+          offer: "Free 24KT Gold Coin on ₹50K",
+        };
       });
     }
   } catch {
-    cards = FALLBACK_PRODUCTS;
+    // silently fall through — cards stays empty, section hides gracefully
   }
+
+  // If no live products exist, render nothing rather than fake hardcoded data
+  if (cards.length === 0) return null;
 
   return (
     <section
