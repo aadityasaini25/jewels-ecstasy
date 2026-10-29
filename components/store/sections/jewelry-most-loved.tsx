@@ -26,7 +26,7 @@ export const MOST_LOVED_PRODUCTS: LovedProductItem[] = [
     price: 168000,
     priceFormatted: "₹1,68,000",
     category: "rings",
-    image: "/images/products/b2b-samples/crown-solitaire-diamond-ring/crown-solitaire-diamond-ring-1.webp",
+    image: "/images/products/b2b-samples/crown-solitaire-diamond-ring/crown-solitaire-diamond-ring-v2-1.webp",
     offer: "Free 24KT Gold Coin on ₹50K",
   },
   {
@@ -36,7 +36,7 @@ export const MOST_LOVED_PRODUCTS: LovedProductItem[] = [
     price: 49800,
     priceFormatted: "₹49,800",
     category: "necklaces",
-    image: "/images/products/b2b-samples/valentine-heart-diamond-pendant-necklace/valentine-heart-diamond-pendant-necklace-1.webp",
+    image: "/images/products/b2b-samples/valentine-heart-diamond-pendant-necklace/valentine-heart-diamond-pendant-necklace-v2-1.webp",
     offer: "Free 24KT Gold Coin on ₹50K",
   },
   {
@@ -46,7 +46,7 @@ export const MOST_LOVED_PRODUCTS: LovedProductItem[] = [
     price: 59500,
     priceFormatted: "₹59,500",
     category: "earrings",
-    image: "/images/products/b2b-samples/shimmer-huggie-diamond-hoop-earrings/shimmer-huggie-diamond-hoop-earrings-1.webp",
+    image: "/images/products/b2b-samples/shimmer-huggie-diamond-hoop-earrings/shimmer-huggie-diamond-hoop-earrings-v2-1.webp",
     offer: "Free 24KT Gold Coin on ₹50K",
   },
   {
@@ -56,7 +56,7 @@ export const MOST_LOVED_PRODUCTS: LovedProductItem[] = [
     price: 345000,
     priceFormatted: "₹3,45,000",
     category: "bracelets",
-    image: "/images/products/b2b-samples/classic-heritage-diamond-tennis-bracelet/classic-heritage-diamond-tennis-bracelet-1.webp",
+    image: "/images/products/b2b-samples/classic-heritage-diamond-tennis-bracelet/classic-heritage-diamond-tennis-bracelet-v2-1.webp",
     offer: "Free 24KT Gold Coin on ₹50K",
   },
   {
@@ -66,7 +66,7 @@ export const MOST_LOVED_PRODUCTS: LovedProductItem[] = [
     price: 115000,
     priceFormatted: "₹1,15,000",
     category: "pendants",
-    image: "/images/products/b2b-samples/timeless-solitaire-diamond-pendant/timeless-solitaire-diamond-pendant-1.webp",
+    image: "/images/products/b2b-samples/timeless-solitaire-diamond-pendant/timeless-solitaire-diamond-pendant-v2-1.webp",
     offer: "Free 24KT Gold Coin on ₹50K",
   },
 ];

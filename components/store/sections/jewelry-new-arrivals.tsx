@@ -34,7 +34,7 @@ const FALLBACK_PRODUCTS: ReferenceProductCard[] = [
     priceFormatted: "₹38,500",
     comparePrice: 44000,
     comparePriceFormatted: "₹44,000",
-    image: "/images/products/b2b-samples/aura-delicate-diamond-daily-wear-ring/aura-delicate-diamond-daily-wear-ring-1.webp",
+    image: "/images/products/b2b-samples/aura-delicate-diamond-daily-wear-ring/aura-delicate-diamond-daily-wear-ring-v2-1.webp",
     offer: "Free 24KT Gold Coin on ₹50K",
   },
   {
@@ -46,7 +46,7 @@ const FALLBACK_PRODUCTS: ReferenceProductCard[] = [
     priceFormatted: "₹49,800",
     comparePrice: 56500,
     comparePriceFormatted: "₹56,500",
-    image: "/images/products/b2b-samples/valentine-heart-diamond-pendant-necklace/valentine-heart-diamond-pendant-necklace-1.webp",
+    image: "/images/products/b2b-samples/valentine-heart-diamond-pendant-necklace/valentine-heart-diamond-pendant-necklace-v2-1.webp",
     offer: "Free 24KT Gold Coin on ₹50K",
   },
   {
@@ -58,7 +58,7 @@ const FALLBACK_PRODUCTS: ReferenceProductCard[] = [
     priceFormatted: "₹59,500",
     comparePrice: 68000,
     comparePriceFormatted: "₹68,000",
-    image: "/images/products/b2b-samples/shimmer-huggie-diamond-hoop-earrings/shimmer-huggie-diamond-hoop-earrings-1.webp",
+    image: "/images/products/b2b-samples/shimmer-huggie-diamond-hoop-earrings/shimmer-huggie-diamond-hoop-earrings-v2-1.webp",
     offer: "Free 24KT Gold Coin on ₹50K",
   },
   {
@@ -70,7 +70,7 @@ const FALLBACK_PRODUCTS: ReferenceProductCard[] = [
     priceFormatted: "₹1,15,000",
     comparePrice: 130000,
     comparePriceFormatted: "₹1,30,000",
-    image: "/images/products/b2b-samples/timeless-solitaire-diamond-pendant/timeless-solitaire-diamond-pendant-1.webp",
+    image: "/images/products/b2b-samples/timeless-solitaire-diamond-pendant/timeless-solitaire-diamond-pendant-v2-1.webp",
     offer: "Free 24KT Gold Coin on ₹50K",
   },
   {
@@ -82,7 +82,7 @@ const FALLBACK_PRODUCTS: ReferenceProductCard[] = [
     priceFormatted: "₹1,68,000",
     comparePrice: 190000,
     comparePriceFormatted: "₹1,90,000",
-    image: "/images/products/b2b-samples/crown-solitaire-diamond-ring/crown-solitaire-diamond-ring-1.webp",
+    image: "/images/products/b2b-samples/crown-solitaire-diamond-ring/crown-solitaire-diamond-ring-v2-1.webp",
     offer: "Free 24KT Gold Coin on ₹50K",
   },
 ];
