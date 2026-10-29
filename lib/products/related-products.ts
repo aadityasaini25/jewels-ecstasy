@@ -14,13 +14,34 @@ export async function getRelatedProductCards(
   productId: string,
   categoryId: string | undefined,
 ): Promise<StorefrontProductCard[]> {
-  if (!categoryId) return [];
-  const products = await getStorefrontProductCards({
-    categoryIds: [categoryId],
-    excludeIds: [productId],
-    limit: RELATED_PRODUCTS_LIMIT,
+  const sameCategory = categoryId
+    ? await getStorefrontProductCards({
+        categoryIds: [categoryId],
+        excludeIds: [productId],
+        limit: RELATED_PRODUCTS_LIMIT,
+        sortBy: "createdAt",
+        sortOrder: "desc",
+      })
+    : [];
+
+  if (sameCategory.length >= 4) {
+    return sameCategory.slice(0, RELATED_PRODUCTS_LIMIT);
+  }
+
+  const excludeIds = [
+    productId,
+    ...sameCategory.map((p) => String(p._id)),
+  ].filter(Boolean);
+
+  const otherCategoryProducts = await getStorefrontProductCards({
+    excludeIds,
+    limit: RELATED_PRODUCTS_LIMIT - sameCategory.length,
     sortBy: "createdAt",
     sortOrder: "desc",
   });
-  return products.slice(0, RELATED_PRODUCTS_LIMIT);
+
+  return [...sameCategory, ...otherCategoryProducts].slice(
+    0,
+    RELATED_PRODUCTS_LIMIT,
+  );
 }

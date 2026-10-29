@@ -37,6 +37,14 @@ export interface OrraJewelryPDPProps {
     price: number;
     compareAtPrice?: number;
     images?: string[];
+    media?: Array<{
+      _id?: string;
+      type?: string;
+      url?: string;
+      mimeType?: string;
+      thumbnailUrl?: string;
+      position?: number;
+    }>;
     description?: string;
     shortDescription?: string;
     attributes?: Array<{ name: string; value: string }>;
@@ -76,7 +84,7 @@ export function OrraJewelryPDP({ product, locale = "en" }: OrraJewelryPDPProps) 
     const { scrollLeft, clientWidth } = mobileSliderRef.current;
     if (clientWidth > 0) {
       const newIndex = Math.round(scrollLeft / clientWidth);
-      if (newIndex >= 0 && newIndex < galleryImages.length && newIndex !== activeMobileSlide) {
+      if (newIndex >= 0 && newIndex < galleryItems.length && newIndex !== activeMobileSlide) {
         setActiveMobileSlide(newIndex);
       }
     }
@@ -127,19 +135,51 @@ export function OrraJewelryPDP({ product, locale = "en" }: OrraJewelryPDPProps) 
     }
   };
 
-  // Product Gallery Images (fallback to cropped reference images if fewer than 5)
+  // Product Gallery Images & Video
   const defaultImages = [
-    "/images/products/refined-bangle/bangle-1.png",
-    "/images/products/refined-bangle/bangle-2.png",
-    "/images/products/refined-bangle/bangle-3.png",
-    "/images/products/refined-bangle/bangle-4.png",
-    "/images/products/refined-bangle/bangle-5.png",
+    "/images/products/b2b-samples/crown-solitaire-diamond-ring/crown-solitaire-diamond-ring-v2-1.webp",
+    "/images/products/b2b-samples/crown-solitaire-diamond-ring/crown-solitaire-diamond-ring-v2-2.webp",
+    "/images/products/b2b-samples/crown-solitaire-diamond-ring/crown-solitaire-diamond-ring-v2-3.webp",
+    "/images/products/b2b-samples/crown-solitaire-diamond-ring/crown-solitaire-diamond-ring-v2-4.webp",
+    "/images/products/b2b-samples/crown-solitaire-diamond-ring/crown-solitaire-diamond-ring-v2-5.webp",
   ];
 
-  const galleryImages =
+  const rawImages =
     product.images && product.images.length >= 3
       ? product.images
       : defaultImages;
+
+  // Use cache-busted -v2- filenames for regenerated b2b-samples images
+  const galleryImages = rawImages.map((src) =>
+    src.includes("/b2b-samples/")
+      ? src.replace(/\?v=\d+$/, "").replace(/-(\d+)\.(webp|jpg)$/, "-v2-$1.$2")
+      : src
+  );
+
+  // Resolve product video (from product.media or B2B sample slug convention)
+  const mediaVideo = product.media?.find((m) => m.type === "video" && m.url);
+  const videoUrl =
+    mediaVideo?.url ||
+    (product.slug && galleryImages[0]?.includes("/b2b-samples/")
+      ? `/images/products/b2b-samples/${product.slug}/${product.slug}-video.mp4`
+      : null);
+  const videoPoster =
+    mediaVideo?.thumbnailUrl ||
+    (product.slug && videoUrl
+      ? `/images/products/b2b-samples/${product.slug}/${product.slug}-video-thumb.webp`
+      : galleryImages[0]);
+
+  const galleryItems: Array<{
+    type: "image" | "video";
+    src: string;
+    poster?: string;
+  }> = videoUrl
+    ? [
+        { type: "image", src: galleryImages[0] },
+        { type: "video", src: videoUrl, poster: videoPoster },
+        ...galleryImages.slice(1).map((src) => ({ type: "image" as const, src })),
+      ]
+    : galleryImages.map((src) => ({ type: "image" as const, src }));
 
   // Attributes lookup helper
   const getAttr = (names: string[], fallback: string) => {
@@ -264,29 +304,43 @@ export function OrraJewelryPDP({ product, locale = "en" }: OrraJewelryPDPProps) 
                 className="flex w-full overflow-x-auto snap-x snap-mandatory scrollbar-none scroll-smooth rounded-xl"
                 style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
               >
-                {galleryImages.map((imgSrc, index) => (
+                {galleryItems.map((item, index) => (
                   <div
                     key={index}
-                    onClick={() => setActiveImageModal(imgSrc)}
+                    onClick={() => {
+                      if (item.type === "image") setActiveImageModal(item.src);
+                    }}
                     className="w-full shrink-0 snap-center relative aspect-square bg-[#FBFBFA] flex items-center justify-center p-3 cursor-pointer overflow-hidden border border-neutral-100 rounded-xl"
                   >
-                    {/* Product Image */}
                     <div className="relative w-full h-full flex items-center justify-center">
-                      <AppImage
-                        src={imgSrc}
-                        alt={`${productName} view ${index + 1}`}
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 50vw"
-                        className="object-contain"
-                        priority={index === 0}
-                      />
+                      {item.type === "video" ? (
+                        <video
+                          src={item.src}
+                          poster={item.poster}
+                          autoPlay
+                          muted
+                          loop
+                          playsInline
+                          controls
+                          className="w-full h-full object-contain rounded-lg"
+                        />
+                      ) : (
+                        <AppImage
+                          src={item.src}
+                          alt={`${productName} view ${index + 1}`}
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 50vw"
+                          className="object-contain"
+                          priority={index === 0}
+                        />
+                      )}
                     </div>
                   </div>
                 ))}
               </div>
 
               {/* Mobile Arrows (Overlayed) */}
-              {galleryImages.length > 1 && (
+              {galleryItems.length > 1 && (
                 <>
                   {activeMobileSlide > 0 && (
                     <button
@@ -302,7 +356,7 @@ export function OrraJewelryPDP({ product, locale = "en" }: OrraJewelryPDPProps) 
                     </button>
                   )}
 
-                  {activeMobileSlide < galleryImages.length - 1 && (
+                  {activeMobileSlide < galleryItems.length - 1 && (
                     <button
                       type="button"
                       onClick={(e) => {
@@ -319,7 +373,7 @@ export function OrraJewelryPDP({ product, locale = "en" }: OrraJewelryPDPProps) 
                   {/* Pagination Dots & Counter */}
                   <div className="flex items-center justify-between px-1 pt-2.5">
                     <div className="flex items-center gap-1.5">
-                      {galleryImages.map((_, i) => (
+                      {galleryItems.map((_, i) => (
                         <button
                           key={i}
                           type="button"
@@ -336,7 +390,7 @@ export function OrraJewelryPDP({ product, locale = "en" }: OrraJewelryPDPProps) 
                     </div>
 
                     <span className="text-[11px] font-medium text-neutral-500 bg-neutral-100 rounded-full px-2 py-0.5">
-                      {activeMobileSlide + 1} / {galleryImages.length}
+                      {activeMobileSlide + 1} / {galleryItems.length}
                     </span>
                   </div>
                 </>
@@ -345,26 +399,41 @@ export function OrraJewelryPDP({ product, locale = "en" }: OrraJewelryPDPProps) 
 
             {/* ── Desktop 2-Column Gallery (>= lg) ── */}
             <div className="hidden lg:grid grid-cols-2 gap-3 sm:gap-4">
-              {galleryImages.map((imgSrc, index) => (
+              {galleryItems.map((item, index) => (
                 <div
                   key={index}
-                  onClick={() => setActiveImageModal(imgSrc)}
+                  onClick={() => {
+                    if (item.type === "image") setActiveImageModal(item.src);
+                  }}
                   className={cn(
                     "relative aspect-square bg-[#FBFBFA] rounded-md overflow-hidden cursor-pointer border border-neutral-100 group shadow-2xs hover:shadow-sm transition-all",
-                    // If odd number of images, 5th image stays single in column 1 (matching reference)
-                    index === 4 ? "col-span-1" : ""
+                    galleryItems.length % 2 === 1 && index === galleryItems.length - 1
+                      ? "col-span-1"
+                      : ""
                   )}
                 >
-                  {/* Product Image */}
                   <div className="relative w-full h-full flex items-center justify-center p-2">
-                    <AppImage
-                      src={imgSrc}
-                      alt={`${productName} view ${index + 1}`}
-                      fill
-                      sizes="(max-width: 1024px) 50vw, 30vw"
-                      className="object-contain transition-transform duration-500 group-hover:scale-105"
-                      priority={index < 2}
-                    />
+                    {item.type === "video" ? (
+                      <video
+                        src={item.src}
+                        poster={item.poster}
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        controls
+                        className="w-full h-full object-contain rounded-sm"
+                      />
+                    ) : (
+                      <AppImage
+                        src={item.src}
+                        alt={`${productName} view ${index + 1}`}
+                        fill
+                        sizes="(max-width: 1024px) 50vw, 30vw"
+                        className="object-contain transition-transform duration-500 group-hover:scale-105"
+                        priority={index < 2}
+                      />
+                    )}
                   </div>
                 </div>
               ))}
