@@ -103,10 +103,18 @@ export async function getStorageConfig(): Promise<StorageConfig> {
     // the store picks one of the four and migrates.
     "local",
   ];
+  // STORAGE_PROVIDER in .env overrides the settings document — e.g.
+  // STORAGE_PROVIDER=local keeps uploads on this server's disk no matter
+  // what Settings → Storage says.
+  const envProvider = process.env.STORAGE_PROVIDER?.trim().toLowerCase();
+  const requestedProvider =
+    envProvider && KNOWN_PROVIDERS.includes(envProvider as StorageConfig["provider"])
+      ? envProvider
+      : storage.provider;
   const provider: StorageConfig["provider"] = KNOWN_PROVIDERS.includes(
-    storage.provider as StorageConfig["provider"],
+    requestedProvider as StorageConfig["provider"],
   )
-    ? (storage.provider as StorageConfig["provider"])
+    ? (requestedProvider as StorageConfig["provider"])
     : "cloudflare_r2";
 
   // Resolve credentials for the provider decided above: its own block wins,

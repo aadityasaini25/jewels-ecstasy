@@ -23,7 +23,7 @@
  * private path, which nothing else can serve.
  */
 
-import { promises as fs, createReadStream } from "fs";
+import { promises as fs, constants as fsConstants, createReadStream } from "fs";
 import { Readable } from "stream";
 import path from "path";
 import {
@@ -38,13 +38,7 @@ import {
   ListFilesResult,
   StorageObject,
 } from "../types";
-import { ownerPrefix } from "../key";
-
-const RETIRED =
-  "Local storage was retired in v1.5. Configure Cloudflare R2, AWS S3, MinIO " +
-  "or DigitalOcean Spaces in Settings → Storage, then run " +
-  "`pnpm db:migrate media-to-cloud` to move the files already on this server. " +
-  "See docs/STORAGE_SETUP.md.";
+import { generateStorageKey, ownerPrefix } from "../key";
 
 export class LegacyLocalProvider implements StorageService {
   private config: StorageConfig;
@@ -186,33 +180,60 @@ export class LegacyLocalProvider implements StorageService {
     return { success: true, key };
   }
 
-  /**
-   * Reports the store as unconfigured, which is exactly what it is: the admin
-   * sees a red status chip and the reason, rather than a green one on a
-   * provider that cannot accept a single new file.
-   */
+  /** Local disk needs no credentials — check the folder is writable. */
   async testConnection(): Promise<{ success: boolean; message: string }> {
-    return { success: false, message: RETIRED };
+    try {
+      await fs.mkdir(this.baseDir, { recursive: true });
+      await fs.access(this.baseDir, fsConstants.W_OK);
+      return { success: true, message: "Server (local disk) storage is writable" };
+    } catch (error) {
+      return {
+        success: false,
+        message: `Cannot write to ${this.baseDir}: ${(error as Error).message}`,
+      };
+    }
   }
 
-  // Writing is what was actually removed. The signatures still match
-  // StorageService so nothing has to special-case this provider — callers get
-  // an error that names the fix instead of a file in a folder about to be
-  // deleted.
-  async uploadFile(_file: Buffer, _options: UploadOptions): Promise<UploadResult> {
-    throw new Error(RETIRED);
+  private async write(base: string, key: string, file: Buffer): Promise<void> {
+    const fullPath = this.resolve(base, key);
+    await fs.mkdir(path.dirname(fullPath), { recursive: true });
+    await fs.writeFile(fullPath, file);
+  }
+
+  async uploadFile(file: Buffer, options: UploadOptions): Promise<UploadResult> {
+    const key = generateStorageKey(
+      (this.config.pathPrefix || "uploads/").replace(/^\/+/, ""),
+      options,
+    );
+    await this.write(this.baseDir, key, file);
+    return {
+      success: true,
+      key,
+      url: this.getPublicUrl(key),
+      size: options.fileSize,
+      contentType: options.contentType,
+    };
   }
 
   async uploadPrivateFile(
-    _file: Buffer,
-    _options: UploadOptions,
+    file: Buffer,
+    options: UploadOptions,
   ): Promise<UploadResult> {
-    throw new Error(RETIRED);
+    const key = generateStorageKey(undefined, options);
+    await this.write(this.privateBaseDir, key, file);
+    return {
+      success: true,
+      key,
+      url: "",
+      size: options.fileSize,
+      contentType: options.contentType,
+    };
   }
 
+  /** Disk has no presigned URLs; the client falls back to POST /api/upload. */
   async getPresignedUploadUrl(
     _options: UploadOptions,
   ): Promise<PresignedUrlResult> {
-    throw new Error(RETIRED);
+    throw new Error("Local storage does not support presigned uploads");
   }
 }

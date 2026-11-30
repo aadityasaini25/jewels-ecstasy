@@ -22,10 +22,8 @@ export function isStorageConfigured(
   provider: string,
   has: (field: StorageReadinessField) => boolean,
 ): boolean {
-  // Retired in v1.5. A store still on it can serve what it already has but
-  // cannot accept a single new upload, so reporting it as configured would
-  // put a green chip on a storefront that is one product away from failing.
-  if (provider === "local") return false;
+  // Local disk (server storage) needs no credentials.
+  if (provider === "local") return true;
 
   if (!has("bucketName") || !has("accessKeyId") || !has("secretAccessKey")) {
     return false;
