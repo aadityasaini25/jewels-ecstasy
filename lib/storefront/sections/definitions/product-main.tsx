@@ -1,5 +1,5 @@
 import { ProductDetails } from "@/components/products/product-details";
-import { OrraJewelryPDP } from "@/components/products/orra-jewelry-pdp";
+import { JewelryPDP } from "@/components/products/jewelry-pdp";
 import { ProductDetailsSkeleton } from "@/components/products/product-details-skeleton";
 import type { ProductPageProduct } from "@/lib/products/purchase-product";
 import { getProductFulfillmentNotes } from "@/lib/products/product-fulfillment-notes";
@@ -119,11 +119,23 @@ async function renderProductMain({
   const pageSections = ctx.pageSectionTypes;
   const standaloneSpecs = pageSections?.has("product-specification") ?? false;
 
+  // Real store facts for the buy box — the same notes the template's own
+  // buy box would show, never fixed promises.
+  const codAvailable = Boolean(
+    (storeSettings.payment as { cod?: { enabled?: boolean } } | undefined)?.cod?.enabled,
+  );
+  const storeFacts = {
+    returnWindowDays: productFulfillment.returns ? productFulfillment.returns.windowDays : undefined,
+    deliveryDays: productFulfillment.deliveryDays,
+    codAvailable,
+  };
+
   return (
     <div className="@container w-full">
-      <OrraJewelryPDP
+      <JewelryPDP
         product={product as never}
         locale={ctx.locale}
+        storeFacts={storeFacts}
       />
     </div>
   );

@@ -2,7 +2,10 @@ const CACHE_PREFIX = "storify-pwa-";
 // Prefixes shipped by earlier versions, cleaned up on activate. Keep in sync
 // with LEGACY_PWA_CACHE_PREFIXES in lib/pwa.ts.
 const LEGACY_CACHE_PREFIXES = ["marketify-pwa-"];
-const STATIC_CACHE = `${CACHE_PREFIX}v5-static`;
+// v6: v5 served every /_next/static file cache-first, which pinned stale
+// `next dev` bundles (unhashed names). Bumping the name makes activate purge
+// whatever v5 kept.
+const STATIC_CACHE = `${CACHE_PREFIX}v6-static`;
 
 // The one document kept for offline navigations. Stored under a key of its own
 // so it can never be confused with a live page response.
@@ -171,29 +174,42 @@ self.addEventListener("fetch", (event) => {
 
   const isStaticAsset =
     /\.(?:png|jpg|jpeg|gif|webp|svg|ico|woff2?)$/i.test(url.pathname) ||
-    // Hashed build output: the filename changes whenever the content does, so
-    // serving it from cache can never pin a stale bundle.
     url.pathname.startsWith("/_next/static/");
 
   if (!isStaticAsset) return;
 
   event.respondWith(
     caches.match(request).then((cached) => {
-      if (cached) return cached;
+      // Cache-first only for what the server marks immutable — content-hashed
+      // production build output, whose URL changes whenever its content does.
+      // `next dev` serves the same unhashed chunk URL for new code, and
+      // /public images can be replaced under the same name, so those go to
+      // the network first and fall back to the cached copy only offline.
+      if (cached && isImmutable(cached)) return cached;
 
-      return fetch(request).then((response) => {
-        if (response.ok) {
-          const copy = response.clone();
-          caches
-            .open(STATIC_CACHE)
-            .then((cache) => cache.put(request, copy))
-            .catch(() => undefined);
-        }
-        return response;
-      });
+      return fetch(request)
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches
+              .open(STATIC_CACHE)
+              .then((cache) => cache.put(request, copy))
+              .catch(() => undefined);
+          }
+          return response;
+        })
+        .catch((error) => {
+          if (cached) return cached;
+          throw error;
+        });
     }),
   );
 });
+
+/** Whether the response says it never changes under its URL. */
+function isImmutable(response) {
+  return /\bimmutable\b/i.test(response.headers.get("Cache-Control") || "");
+}
 
 function parsePushPayload(event) {
   if (!event.data) return {};

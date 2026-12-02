@@ -2,7 +2,8 @@ import { type Locale } from "@/config/i18n.config";
 import { JewelsEcstasyHeader } from "@/components/layout/jewels-ecstasy-header";
 import { StoreHeader } from "@/components/layout/store-header";
 import { StoreFooter } from "@/components/layout/store-footer";
-import { JoyalukkasFooter } from "@/components/layout/joyalukkas-footer";
+import { JewelsEcstasyFooter } from "@/components/layout/jewels-ecstasy-footer";
+import { getStoreContact } from "@/lib/storefront/store-contact";
 import {
   getMenuByHandle,
   getMenusByLocation,
@@ -230,10 +231,12 @@ export async function HeaderBar({ locale }: { locale: Locale }) {
     { combinedHeaderMenuItems, headerSettings },
     headerMegaMenus,
     categoriesResult,
+    contact,
   ] = await Promise.all([
     buildHeaderMenuItems(locale),
     getMenusByLocation("header-mega"),
     getStorefrontCategories({ flat: false, page: 1, limit: 20 }),
+    getStoreContact(),
   ]);
 
   // Collection nav count is configurable via header settings, so this
@@ -291,18 +294,27 @@ export async function HeaderBar({ locale }: { locale: Locale }) {
       headerSettings={headerSettings}
       initialCategories={categoriesResult.categories}
       initialCollections={collectionsResult.data}
+      contact={contact}
     />
   );
 }
 
-export function FooterBar({
+export async function FooterBar({
   locale,
   templateType,
 }: {
   locale: Locale;
   templateType?: string;
 }) {
-  return <JoyalukkasFooter locale={locale} templateType={templateType} />;
+  const contact = await getStoreContact();
+  return (
+    <JewelsEcstasyFooter
+      locale={locale}
+      templateType={templateType}
+      contact={contact}
+      year={new Date().getFullYear()}
+    />
+  );
 }
 
 /**

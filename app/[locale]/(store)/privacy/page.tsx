@@ -4,6 +4,7 @@ import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { PrivacyView } from "@/components/store/legal/privacy-view";
 import { getStorefrontSettings } from "@/lib/storefront/storefront-settings";
+import { getStoreContact } from "@/lib/storefront/store-contact";
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -31,6 +32,7 @@ export default async function PrivacyPage({ params }: PageProps) {
 
   return (
     <PrivacyView
+      helpline={(await getStoreContact()).phone}
       locale={locale}
       storeDefault={storeDefault}
     />

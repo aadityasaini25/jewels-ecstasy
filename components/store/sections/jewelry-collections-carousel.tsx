@@ -14,59 +14,24 @@ export interface CollectionCardData {
   alt: string;
 }
 
-export const JEWELRY_COLLECTIONS: CollectionCardData[] = [
-  {
-    id: "solis",
-    name: "Solis",
-    image: "/images/collections/collection-solis-v2.jpg",
-    href: "/collections/daily-wear-office-elegance",
-    alt: "Solis Collection - Everyday essentials starting from ₹10,000",
-  },
-  {
-    id: "blue-botanical",
-    name: "Royal Botanical",
-    image: "/images/collections/collection-blue-v2.jpg",
-    href: "/collections/certified-solitaire-diamonds",
-    alt: "Royal Botanical Diamond Collection",
-  },
-  {
-    id: "cosmos",
-    name: "Cosmos",
-    image: "/images/collections/collection-cosmos-v2.jpg",
-    href: "/collections/amoli-collection",
-    alt: "Cosmos Collection - Written in the stars",
-  },
-  {
-    id: "terra",
-    name: "Terra",
-    image: "/images/collections/collection-terra-v2.jpg",
-    href: "/collections/temple-heritage-antique-gold",
-    alt: "Collections TERRA - Expression of Brilliance",
-  },
-  {
-    id: "emerald-bridal",
-    name: "Royal Romance",
-    image: "/images/collections/collection-emerald-v2.jpg",
-    href: "/collections/royal-bridal-symphony",
-    alt: "Royal Romance Emerald and Diamond Collection",
-  },
-];
-
 interface JewelryCollectionsCarouselProps {
   title?: string;
   subtitle?: string;
   className?: string;
+  /** The store's own published collections (see collection-list.tsx). */
+  collections: CollectionCardData[];
 }
 
 export function JewelryCollectionsCarousel({
   title = "Our Collections",
   subtitle,
   className,
+  collections,
 }: JewelryCollectionsCarouselProps) {
-  // Cosmos (index 2) is the initial central featured card
-  const [activeIndex, setActiveIndex] = useState(2);
+  // The middle card starts featured.
+  const [activeIndex, setActiveIndex] = useState(Math.floor(collections.length / 2));
   const containerRef = useRef<HTMLDivElement>(null);
-  const total = JEWELRY_COLLECTIONS.length;
+  const total = collections.length;
 
   const nextSlide = useCallback(() => {
     setActiveIndex((prev) => (prev + 1) % total);
@@ -158,7 +123,7 @@ export function JewelryCollectionsCarousel({
       {/* Desktop & Tablet view (768px+): Exact overlapping 5-card layered geometry with graceful proportional scaling */}
       <div className="hidden md:block relative w-full h-[220px] lg:h-[265px] xl:h-[294px] 2xl:h-[352px] overflow-visible">
         <div className="relative mx-auto w-[1070px] h-[294px] origin-top scale-[0.72] lg:scale-[0.88] xl:scale-100 2xl:scale-[1.18] transition-transform duration-300">
-          {JEWELRY_COLLECTIONS.map((card, idx) => {
+          {collections.map((card, idx) => {
             // diff: 0 = center, 1 = inner-right, 2 = outer-right, 3 = outer-left, 4 = inner-left
             const diff = (idx - activeIndex + total) % total;
 
@@ -263,12 +228,12 @@ export function JewelryCollectionsCarousel({
       >
         <div className="relative mx-auto w-full max-w-[440px] aspect-[16/9] rounded-[16px] overflow-hidden">
           <Link
-            href={JEWELRY_COLLECTIONS[activeIndex].href}
+            href={collections[activeIndex].href}
             className="relative w-full h-full block focus:outline-none"
           >
             <AppImage
-              src={JEWELRY_COLLECTIONS[activeIndex].image}
-              alt={JEWELRY_COLLECTIONS[activeIndex].alt}
+              src={collections[activeIndex].image}
+              alt={collections[activeIndex].alt}
               fill
               priority
               className="object-cover"
@@ -292,7 +257,7 @@ export function JewelryCollectionsCarousel({
 
         {/* 5 Compact Gold Pagination Dots */}
         <div className="flex items-center gap-[9px]">
-          {JEWELRY_COLLECTIONS.map((c, i) => {
+          {collections.map((c, i) => {
             const isActive = i === activeIndex;
             return (
               <button

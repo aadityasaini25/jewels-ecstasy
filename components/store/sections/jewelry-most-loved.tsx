@@ -13,63 +13,10 @@ export interface LovedProductItem {
   slug: string;
   price: number;
   priceFormatted: string;
-  category: "rings" | "necklaces" | "earrings" | "bracelets" | "pendants";
+  category?: "rings" | "necklaces" | "earrings" | "bracelets" | "pendants";
   image: string;
-  offer: string;
+  offer?: string;
 }
-
-export const MOST_LOVED_PRODUCTS: LovedProductItem[] = [
-  {
-    id: "crown-solitaire-diamond-ring",
-    name: "Crown Solitaire 18KT Diamond Ring (1.50 Ct)",
-    slug: "crown-solitaire-diamond-ring",
-    price: 168000,
-    priceFormatted: "₹1,68,000",
-    category: "rings",
-    image: "/images/products/b2b-samples/crown-solitaire-diamond-ring/crown-solitaire-diamond-ring-v2-1.webp",
-    offer: "Free 24KT Gold Coin on ₹50K",
-  },
-  {
-    id: "valentine-heart-diamond-pendant-necklace",
-    name: "Valentine Heart 18KT Diamond Pendant Necklace",
-    slug: "valentine-heart-diamond-pendant-necklace",
-    price: 49800,
-    priceFormatted: "₹49,800",
-    category: "necklaces",
-    image: "/images/products/b2b-samples/valentine-heart-diamond-pendant-necklace/valentine-heart-diamond-pendant-necklace-v2-1.webp",
-    offer: "Free 24KT Gold Coin on ₹50K",
-  },
-  {
-    id: "shimmer-huggie-diamond-hoop-earrings",
-    name: "Shimmer Huggie 18KT Diamond Hoop Earrings",
-    slug: "shimmer-huggie-diamond-hoop-earrings",
-    price: 59500,
-    priceFormatted: "₹59,500",
-    category: "earrings",
-    image: "/images/products/b2b-samples/shimmer-huggie-diamond-hoop-earrings/shimmer-huggie-diamond-hoop-earrings-v2-1.webp",
-    offer: "Free 24KT Gold Coin on ₹50K",
-  },
-  {
-    id: "classic-heritage-diamond-tennis-bracelet",
-    name: "Classic Heritage 4.0 Ct Diamond Tennis Bracelet",
-    slug: "classic-heritage-diamond-tennis-bracelet",
-    price: 345000,
-    priceFormatted: "₹3,45,000",
-    category: "bracelets",
-    image: "/images/products/b2b-samples/classic-heritage-diamond-tennis-bracelet/classic-heritage-diamond-tennis-bracelet-v2-1.webp",
-    offer: "Free 24KT Gold Coin on ₹50K",
-  },
-  {
-    id: "timeless-solitaire-diamond-pendant",
-    name: "Timeless Solitaire 18KT Diamond Pendant",
-    slug: "timeless-solitaire-diamond-pendant",
-    price: 115000,
-    priceFormatted: "₹1,15,000",
-    category: "pendants",
-    image: "/images/products/b2b-samples/timeless-solitaire-diamond-pendant/timeless-solitaire-diamond-pendant-v2-1.webp",
-    offer: "Free 24KT Gold Coin on ₹50K",
-  },
-];
 
 interface FilterCategory {
   id: string;
@@ -90,12 +37,15 @@ interface JewelryMostLovedProps {
   title?: string;
   subtitle?: string;
   className?: string;
+  /** Live catalogue products (see jewelry-most-loved-section.tsx). */
+  products: LovedProductItem[];
 }
 
 export function JewelryMostLoved({
   title = "Our Most Loved Designs",
   subtitle,
   className,
+  products,
 }: JewelryMostLovedProps) {
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const scrollContainerRef = useRef<HTMLDivElement>(null);
@@ -103,8 +53,15 @@ export function JewelryMostLoved({
   const [canScrollRight, setCanScrollRight] = useState(true);
   const [currentPage, setCurrentPage] = useState(0);
 
+  // Only offer pills that have products behind them.
+  const filterCategories = FILTER_CATEGORIES.filter(
+    (tab) =>
+      tab.categoryKey === "all" ||
+      products.some((prod) => prod.category === tab.categoryKey),
+  );
+
   // Filter products by selected category
-  const filteredProducts = MOST_LOVED_PRODUCTS.filter((prod) => {
+  const filteredProducts = products.filter((prod) => {
     if (activeCategory === "all") return true;
     return prod.category === activeCategory;
   });
@@ -195,7 +152,7 @@ export function JewelryMostLoved({
 
       {/* 2. Six Category Filter Pills */}
       <div className="flex items-center justify-start sm:justify-center gap-2 sm:gap-[14px] xl:gap-[18px] 2xl:gap-[20px] px-4 mb-[15px] xl:mb-[20px] 2xl:mb-[24px] overflow-x-auto no-scrollbar">
-        {FILTER_CATEGORIES.map((tab) => {
+        {filterCategories.map((tab) => {
           const isActive = activeCategory === tab.categoryKey;
           return (
             <button
@@ -284,10 +241,11 @@ export function JewelryMostLoved({
                   {product.name}
                 </Link>
 
-                {/* Offer */}
-                <span className="mt-[3px] sm:mt-[3.5px] xl:mt-[4px] text-[9.5px] xl:text-[10.5px] 2xl:text-[11.5px] font-semibold text-[#008A12] leading-none">
-                  {product.offer}
-                </span>
+                {product.offer ? (
+                  <span className="mt-[3px] sm:mt-[3.5px] xl:mt-[4px] text-[9.5px] xl:text-[10.5px] 2xl:text-[11.5px] font-semibold text-[#008A12] leading-none">
+                    {product.offer}
+                  </span>
+                ) : null}
               </div>
             </div>
           ))}

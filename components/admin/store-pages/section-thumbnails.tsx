@@ -783,17 +783,6 @@ const SCENES: Record<string, () => React.ReactNode> = {
       </div>
     </div>
   ),
-  "service-benefits:orra-promises": () => (
-    <div className="flex h-full flex-col justify-between items-center py-1">
-      <Line w="w-1/2" strong />
-      <span className="w-4/5 h-8 bg-foreground/20 rounded-[2px]" />
-      <div className="flex items-center gap-1">
-        {Array.from({ length: 6 }).map((_, i) => (
-          <span key={i} className="h-2 w-2 rounded-full border border-primary/60" />
-        ))}
-      </div>
-    </div>
-  ),
   "testimonials:luxe": () => (
     <div className="flex h-full flex-col items-center justify-center gap-1">
       <span className="font-serif text-[14px] leading-none text-foreground/40">

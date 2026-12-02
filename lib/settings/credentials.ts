@@ -629,14 +629,24 @@ interface ResolvedAnalyticsConfig {
   plausibleApiKey?: string;
 }
 
+/**
+ * `.env.example` ships tracking IDs like "G-XXXXXXXXXX" and
+ * "your-facebook-pixel-id". Copied as-is they loaded Google Tag Manager and
+ * the pixels with a fake ID on every page; treat them as not configured.
+ */
+function realTrackingId(value: string | undefined): string | undefined {
+  if (!value) return undefined;
+  return /X{4,}|^your[-_]|placeholder|example/i.test(value) ? undefined : value;
+}
+
 export function resolveAnalyticsConfig(
   analytics?: Partial<IAnalyticsSettings> | null,
 ): ResolvedAnalyticsConfig {
   return {
-    googleAnalyticsId: pick(analytics?.googleAnalyticsId, ENV.gaId),
-    googleTagManagerId: pick(analytics?.googleTagManagerId, ENV.gtmId),
-    facebookPixelId: pick(analytics?.facebookPixelId, ENV.facebookPixelId),
-    tiktokPixelId: pick(analytics?.tiktokPixelId, ENV.tiktokPixelId),
+    googleAnalyticsId: realTrackingId(pick(analytics?.googleAnalyticsId, ENV.gaId)),
+    googleTagManagerId: realTrackingId(pick(analytics?.googleTagManagerId, ENV.gtmId)),
+    facebookPixelId: realTrackingId(pick(analytics?.facebookPixelId, ENV.facebookPixelId)),
+    tiktokPixelId: realTrackingId(pick(analytics?.tiktokPixelId, ENV.tiktokPixelId)),
     plausibleApiKey: pick(analytics?.plausibleApiKey, ENV.plausibleApiKey),
   };
 }

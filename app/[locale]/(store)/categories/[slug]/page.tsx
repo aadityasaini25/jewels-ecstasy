@@ -17,10 +17,16 @@ import {
 } from "@/lib/storefront/storefront-metadata";
 import { getStorefrontCategoryBySlug } from "@/lib/storefront/storefront-categories";
 import {
-  JoyalukkasCategoryCatalog,
+  JewelryCategoryCatalog,
   type CatalogCategory,
   type CatalogProduct,
-} from "@/components/store/categories/joyalukkas-category-catalog";
+} from "@/components/store/categories/jewelry-category-catalog";
+import {
+  CATALOG_PRODUCT_LIMIT,
+  CATALOG_PRODUCT_SELECT,
+  parseCatalogUrlFilters,
+  toCatalogProduct,
+} from "@/lib/storefront/catalog-product";
 
 interface PageProps {
   params: Promise<{ locale: string; slug: string }>;
@@ -28,14 +34,6 @@ interface PageProps {
 }
 
 export const dynamic = "force-dynamic";
-
-function formatInr(val: number): string {
-  return new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency: "INR",
-    maximumFractionDigits: 0,
-  }).format(val);
-}
 
 const KNOWN_CATEGORIES: Record<string, { name: string; description: string }> = {
   mangalsutra: { name: "Mangalsutras", description: "Exquisite Gold & Diamond Mangalsutras" },
@@ -70,7 +68,7 @@ export async function generateMetadata({
     slug,
     description: known.description,
     seo: { pageTitle: known.name, metaDescription: known.description, tags: [] },
-    image: `/images/categories/${slug}.jpg`,
+    image: "",
     icon: null,
   };
 
@@ -137,13 +135,16 @@ export async function generateMetadata({
 
 export default async function CategoryDetailPage({
   params,
+  searchParams,
 }: PageProps) {
   const { locale, slug } = await params;
+  const search = await searchParams;
   setRequestLocale(locale);
 
   let dbCategories: CatalogCategory[] = [];
   let dbProducts: CatalogProduct[] = [];
   let categoryDoc: any = null;
+  let missing = false;
 
   try {
     await connectDB();
@@ -155,8 +156,10 @@ export default async function CategoryDetailPage({
     ]);
     categoryDoc = fetchedCategoryDoc;
 
+    // notFound() throws a control-flow error; called inside this try it was
+    // swallowed by the catch below, so every unknown slug answered 200.
     if (!categoryDoc && !KNOWN_CATEGORIES[slug.toLowerCase()]) {
-      notFound();
+      missing = true;
     }
 
     if (allCatsDocs && allCatsDocs.length > 0) {
@@ -164,54 +167,25 @@ export default async function CategoryDetailPage({
         id: c._id.toString(),
         name: c.name,
         slug: c.slug,
-        image: c.image || `/images/categories/${c.slug}.jpg`,
+        image: c.image || "",
       }));
     }
 
     const productDocs = await Product.find({ status: "active" })
-      .select("name slug price comparePrice images category style purity metal")
+      .select(CATALOG_PRODUCT_SELECT)
       .populate("category", "name slug")
-      .limit(60)
+      .sort({ createdAt: -1 })
+      .limit(CATALOG_PRODUCT_LIMIT)
       .lean();
 
     if (productDocs && productDocs.length > 0) {
-      dbProducts = productDocs.map((p: any) => {
-        const catObj = p.category as any;
-        const categorySlug = catObj?.slug || "jewellery";
-        const categoryName = catObj?.name || "Jewellery";
-        const primaryImage =
-          p.images?.[0]?.url ||
-          (typeof p.images?.[0] === "string" ? p.images[0] : null) ||
-          "/images/products/loved-cluster-gold-diamond-ring-v2.jpg";
-
-        const isExpress = (p.price || 0) % 2 === 0;
-        const badge = isExpress ? "Express Delivery" : "New";
-
-        return {
-          id: p._id.toString(),
-          name: p.name,
-          slug: p.slug,
-          href: `/products/${p.slug}`,
-          price: p.price,
-          priceFormatted: formatInr(p.price),
-          comparePrice: p.comparePrice || Math.round(p.price * 1.12),
-          comparePriceFormatted: formatInr(
-            p.comparePrice || Math.round(p.price * 1.12),
-          ),
-          image: primaryImage,
-          category: categorySlug,
-          categoryName,
-          badge,
-          offer: "50% Off on Making Value",
-          purity: p.purity || (p.price > 80000 ? "18KT" : "22KT"),
-          metal: p.metal || (p.name.toLowerCase().includes("diamond") ? "Diamond" : "Gold"),
-          style: p.style || "Dailywear",
-        };
-      });
+      dbProducts = productDocs.map((p: any) => toCatalogProduct(p));
     }
   } catch (error) {
     console.error("Failed to load category products:", error);
   }
+
+  if (missing) notFound();
 
   const effectiveTitle =
     categoryDoc?.name ||
@@ -219,7 +193,9 @@ export default async function CategoryDetailPage({
     "Jewellery";
 
   return (
-    <JoyalukkasCategoryCatalog
+    <JewelryCategoryCatalog
+      key={JSON.stringify(search)}
+      urlFilters={parseCatalogUrlFilters(search)}
       locale={locale as Locale}
       initialCategories={dbCategories.length > 0 ? dbCategories : undefined}
       initialProducts={dbProducts.length > 0 ? dbProducts : undefined}

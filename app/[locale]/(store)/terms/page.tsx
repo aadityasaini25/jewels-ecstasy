@@ -4,6 +4,7 @@ import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { TermsView } from "@/components/store/legal/terms-view";
 import { getStorefrontSettings } from "@/lib/storefront/storefront-settings";
+import { getStoreContact } from "@/lib/storefront/store-contact";
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -31,6 +32,7 @@ export default async function TermsPage({ params }: PageProps) {
 
   return (
     <TermsView
+      helpline={(await getStoreContact()).phone}
       locale={locale}
       storeDefault={storeDefault}
     />

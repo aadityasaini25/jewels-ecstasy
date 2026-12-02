@@ -3,11 +3,13 @@ import { type Locale } from "@/config/i18n.config";
 import { StoreBreadcrumb } from "@/components/store/store-breadcrumb";
 
 interface PrivacyViewProps {
+  /** Store phone from Admin → Settings; hidden when not set. */
+  helpline?: string;
   locale: string;
   storeDefault: Locale;
 }
 
-export function PrivacyView({ locale, storeDefault }: PrivacyViewProps) {
+export function PrivacyView({ locale, storeDefault, helpline }: PrivacyViewProps) {
   return (
     <div className="min-h-screen bg-white dark:bg-stone-950 text-stone-800 dark:text-stone-200">
       <div className="container mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
@@ -116,9 +118,11 @@ export function PrivacyView({ locale, storeDefault }: PrivacyViewProps) {
                 <p>
                   <strong>Grievance Officer:</strong> Neel Hitesh Sonar (<a href="mailto:grievance@jewelsecstasy.com" className="text-stone-900 dark:text-stone-100 underline">grievance@jewelsecstasy.com</a>)
                 </p>
-                <p>
-                  <strong>Contact Helpline:</strong> +91 98765 43210
-                </p>
+                {helpline ? (
+                  <p>
+                    <strong>Contact Helpline:</strong> {helpline}
+                  </p>
+                ) : null}
               </div>
             </div>
           </div>

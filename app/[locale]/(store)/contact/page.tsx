@@ -13,7 +13,9 @@ import {
 } from "@/components/store/store-contact-rows";
 import { contactMapEmbedUrl, contactMapExternalUrl } from "@/lib/storefront/contact-map";
 import { getStorefrontSettings } from "@/lib/storefront/storefront-settings";
-import { GovtLicenseModal, GOVT_COMPLIANCE_DETAILS } from "@/components/store/govt-license-modal";
+import { GovtLicenseModal } from "@/components/store/govt-license-modal";
+import { GOVT_COMPLIANCE_DETAILS } from "@/lib/storefront/govt-compliance";
+import { getStoreContact } from "@/lib/storefront/store-contact";
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -46,6 +48,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function ContactPage({ params }: PageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const storeContact = await getStoreContact();
   const { storeDefault } = await getLocaleRouting();
 
   const {
@@ -200,7 +203,7 @@ export default async function ContactPage({ params }: PageProps) {
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
-                <GovtLicenseModal>
+                <GovtLicenseModal helpline={storeContact.phone}>
                   <button
                     type="button"
                     className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 text-xs font-semibold transition-colors shadow-xs cursor-pointer"
@@ -254,12 +257,14 @@ export default async function ContactPage({ params }: PageProps) {
               <div className="space-y-2 p-4 rounded-md bg-muted/40 border border-border/50">
                 <h4 className="font-semibold text-xs text-foreground uppercase tracking-wider flex items-center gap-1.5">
                   <ShieldCheck className="w-3.5 h-3.5 text-muted-foreground" />
-                  Grievance Officer (Rule 4(4))
+                  Grievance Officer
                 </h4>
                 <div className="space-y-1 text-muted-foreground">
                   <p><strong className="text-foreground">Officer:</strong> {GOVT_COMPLIANCE_DETAILS.grievanceOfficer.name}</p>
                   <p><strong className="text-foreground">Email:</strong> <a href={`mailto:${GOVT_COMPLIANCE_DETAILS.grievanceOfficer.email}`} className="text-primary hover:underline">{GOVT_COMPLIANCE_DETAILS.grievanceOfficer.email}</a></p>
-                  <p><strong className="text-foreground">Helpline:</strong> <a href={`tel:${GOVT_COMPLIANCE_DETAILS.grievanceOfficer.helpline.replace(/[^\d+]/g, "")}`} className="text-primary hover:underline">{GOVT_COMPLIANCE_DETAILS.grievanceOfficer.helpline}</a></p>
+                  {storeContact.phone ? (
+                    <p><strong className="text-foreground">Helpline:</strong> <a href={storeContact.phoneHref} className="text-primary hover:underline">{storeContact.phone}</a></p>
+                  ) : null}
                   <p className="text-[11px] text-muted-foreground pt-1 border-t border-border/50">
                     Acknowledgement within 48 hrs &bull; Resolution within 30 days
                   </p>

@@ -235,12 +235,10 @@ interface StoreHeaderProps {
  * The search state sits above the bar (header-search.tsx), so a keystroke
  * re-renders the search fields and not the header around them.
  */
-import { JoyalukkasGoldRateBar } from "./joyalukkas-gold-rate-bar";
 
 export function StoreHeader(props: StoreHeaderProps) {
   return (
     <>
-      <JoyalukkasGoldRateBar />
       <HeaderSearchProvider
         locale={props.locale}
         categories={props.initialCategories}

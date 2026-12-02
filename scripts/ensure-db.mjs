@@ -23,7 +23,9 @@ async function main() {
       db.collection("products").countDocuments(),
     ]);
 
-    const isInstalled = Boolean(adminUser || settings?.installedAt) && productsCount > 0;
+    // An installed store with no products is valid (the owner removed the
+    // demo catalogue); only a store that was never installed gets seeded.
+    const isInstalled = Boolean(adminUser || settings?.installedAt);
 
     if (isInstalled) {
       const storeName = settings?.general?.storeName || "Jewels Ecstasy";

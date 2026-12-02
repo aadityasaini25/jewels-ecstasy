@@ -120,7 +120,7 @@ export default async function HomePage({ params }: PageProps) {
 
   return (
     <>
-      {/* Joyalukkas-style quick-category scrollable row — above hero banner, mobile only */}
+      {/* Quick-category scrollable row — above hero banner, mobile only */}
       <JewelryQuickCategories className="md:hidden" />
       <StoreSections sections={orderedSections} ctx={ctx} />
     </>

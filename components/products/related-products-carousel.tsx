@@ -4,7 +4,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { ElectronicsSectionHeading } from "@/components/store/sections/themes/electronics-section-heading";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { JoyalukkasProductCard } from "@/components/products/joyalukkas-product-card";
+import { JewelryProductCard } from "@/components/products/jewelry-product-card";
 import { type ModernProduct } from "@/components/products/modern-product-card";
 import { type Locale } from "@/config/i18n.config";
 import { useTranslations } from "next-intl";
@@ -146,13 +146,13 @@ export function RelatedProductsCarousel({
 
       {/* Column-flow keeps the responsive card widths while preserving the
           horizontal scroller without an extra wrapper around each card.
-          On mobile, 2 cards side-by-side matching Joyalukkas reference layout. */}
+          On mobile, 2 cards side-by-side. */}
       <div
         ref={scrollerRef}
         className="grid max-w-full auto-cols-[calc(50%-6px)] sm:auto-cols-[calc((100%_-_1.25rem)/3)] lg:auto-cols-[calc((100%_-_1.25rem_*_3)/4)] grid-flow-col gap-x-2.5 sm:gap-x-5 overflow-x-auto overflow-y-hidden pb-2 scroll-smooth snap-x snap-mandatory [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {products.map((product) => (
-          <JoyalukkasProductCard
+          <JewelryProductCard
             key={product._id}
             product={product}
             locale={locale}

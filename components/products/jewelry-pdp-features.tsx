@@ -83,7 +83,7 @@ export function JewelryWeightPills({
 
 /**
  * 4 Mini Trust Tags rendered directly under the price in a 2x2 grid
- * matching Joyalukkas reference screenshot:
+ * compact trust tags:
  * 1. Make to order
  * 2. BIS Hallmarked
  * 3. Hassle Free Return
@@ -145,7 +145,7 @@ export function JewelryMiniTrustTags() {
 }
 
 /**
- * Pincode delivery checker matching Joyalukkas reference layout.
+ * Pincode field (format check only — not a serviceability lookup).
  */
 export function JewelryPincodeChecker() {
   const [pincode, setPincode] = useState("");
@@ -221,7 +221,7 @@ export function JewelryVideoConsultationCard() {
 }
 
 /**
- * 4 Benefit cards in a 2x2 grid matching the Joyalukkas reference screenshot:
+ * 4 benefit cards in a 2x2 grid:
  * 1. 100% Certified
  * 2. Gold BIS Jewellery
  * 3. Lifetime Product Service
@@ -568,170 +568,7 @@ export function JewelryPDPAccordions({
 }
 
 /**
- * PRODUCT STORY section matching Joyalukkas reference:
- * - Title: PRODUCT STORY
- * - Narrative copywriting
- * - Left: Technical CAD jewellery design blueprint
- * - Right: Certificate of Expertise guarantee card
- */
-export function JewelryProductStory({
-  productName = "Flora Yellow Diamond Ring",
-  description = "",
-}: {
-  productName?: string;
-  description?: string;
-}) {
-  return (
-    <section className="my-10 space-y-4">
-      <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#1C140D] tracking-wide uppercase">
-        PRODUCT STORY
-      </h2>
-      <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-3xl">
-        {productName} intricately created with certified gold and luminous diamonds.
-        An irresistible piece of handcrafted elegance, precision engineered with timeless symmetry to celebrate life&apos;s most cherished moments.
-      </p>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-        {/* Left: Technical CAD Jewellery Blueprint Illustration */}
-        <div className="rounded-xl border border-[#E8E2D9] bg-[#FAF7F2]/60 p-6 flex flex-col items-center justify-center text-center relative overflow-hidden min-h-[220px]">
-          <div className="absolute top-3 left-3 text-[10px] font-mono tracking-widest text-[#7A5826] uppercase">
-            CAD DESIGN SCHEMATIC • REV 2.4
-          </div>
-          <svg
-            className="w-36 h-36 text-[#7A5826]/70 my-2"
-            viewBox="0 0 160 160"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.2"
-          >
-            {/* Outer ring profile */}
-            <circle cx="80" cy="80" r="54" strokeDasharray="3 3" />
-            <circle cx="80" cy="80" r="50" strokeWidth="2" stroke="#A01633" />
-            <circle cx="80" cy="80" r="42" />
-            {/* Technical dimension lines */}
-            <line x1="20" y1="80" x2="140" y2="80" strokeDasharray="2 2" stroke="#7A5826" />
-            <line x1="80" y1="20" x2="80" y2="140" strokeDasharray="2 2" stroke="#7A5826" />
-            {/* Diamond crown cluster */}
-            <ellipse cx="80" cy="38" rx="14" ry="7" fill="#FFFBF9" stroke="#A01633" strokeWidth="1.5" />
-            <circle cx="80" cy="38" r="3.5" fill="#C5A880" />
-            <circle cx="72" cy="38" r="2.5" fill="#C5A880" />
-            <circle cx="88" cy="38" r="2.5" fill="#C5A880" />
-            {/* Dimension indicators */}
-            <path d="M135 60 L145 60 L145 100 L135 100" />
-          </svg>
-          <div className="text-[11px] font-mono text-[#7A5826] tracking-wider">
-            DIMENSION: Ø 16.5mm • 18KT ROSE GOLD
-          </div>
-        </div>
-
-        {/* Right: CERTIFICATE OF EXPERTISE card */}
-        <div className="rounded-xl border border-[#E8E2D9] bg-white p-6 flex flex-col justify-between shadow-xs relative">
-          <div className="flex items-start justify-between">
-            <div className="space-y-1">
-              <span className="text-[10px] font-bold tracking-widest text-[#A01633] uppercase">
-                JOYALUKKAS GUARANTEE
-              </span>
-              <h3 className="text-lg font-serif font-bold text-[#1C140D]">
-                CERTIFICATE OF EXPERTISE
-              </h3>
-            </div>
-            <div className="w-10 h-10 rounded-full bg-[#FAF7F2] border border-[#C5A880] flex items-center justify-center text-[#7A5826]">
-              <Award className="w-5 h-5 text-[#A01633]" />
-            </div>
-          </div>
-
-          <p className="text-xs text-muted-foreground leading-relaxed my-4">
-            Joyalukkas guarantees every diamond and precious metal is conflict-free, 100% genuine and certified by Government of India authorized BIS testing centers and international gemological laboratories.
-          </p>
-
-          <div className="flex items-center justify-between border-t border-[#E8E2D9] pt-3 text-[11px] text-[#1C140D]">
-            <span className="font-semibold">Lifetime Exchange & Buyback</span>
-            <span className="font-mono text-xs text-[#A01633] font-bold">100% ASSURED</span>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/**
- * 3 Circular Experience Banners matching reference screenshot:
- * 1. Gift Something NEW
- * 2. Jewellery SPECIAL
- * 3. Visit the STORE
- */
-export function JewelryExperiencePillars() {
-  const experiences = [
-    {
-      title: "Gift Something NEW",
-      desc: "Custom packaging & personalised note to make your gift extra special for your loved ones.",
-      action: "Shop Now >",
-      href: "/categories",
-      icon: (
-        <svg className="w-8 h-8 text-[#A01633]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-          <rect x="3" y="8" width="18" height="4" rx="1" />
-          <path d="M12 8v13" />
-          <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
-          <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 4.8 0 0 1 12 8a4.8 4.8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" />
-        </svg>
-      ),
-    },
-    {
-      title: "Jewellery SPECIAL",
-      desc: "Discover our curated collection, crafted with care for life's precious moments.",
-      action: "Discover Now >",
-      href: "/categories",
-      icon: (
-        <svg className="w-8 h-8 text-[#A01633]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z" />
-          <path d="M6 6h10" />
-          <path d="M6 10h10" />
-        </svg>
-      ),
-    },
-    {
-      title: "Visit the STORE",
-      desc: "Experience our collection in person. Find a store near you for personalised service.",
-      action: "Visit Store >",
-      href: "/contact",
-      icon: (
-        <svg className="w-8 h-8 text-[#A01633]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-          <polyline points="9 22 9 12 15 12 15 22" />
-        </svg>
-      ),
-    },
-  ];
-
-  return (
-    <section className="my-10 rounded-2xl bg-[#FFF9F6] border border-[#F2D6DC] p-6 sm:p-8">
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
-        {experiences.map((exp, idx) => (
-          <div key={idx} className="flex flex-col items-center justify-between space-y-3 px-2">
-            <div className="w-16 h-16 rounded-full bg-[#FCEFEA] border border-[#F2D6DC] shadow-xs flex items-center justify-center">
-              {exp.icon}
-            </div>
-            <div className="space-y-1">
-              <h4 className="text-base font-bold text-[#1C140D]">{exp.title}</h4>
-              <p className="text-xs text-muted-foreground leading-relaxed max-w-xs mx-auto">
-                {exp.desc}
-              </p>
-            </div>
-            <a
-              href={exp.href}
-              className="text-xs font-bold text-[#A01633] hover:text-[#7A0D23] transition-colors pt-1 block"
-            >
-              {exp.action}
-            </a>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-/**
- * Product Review section matching Joyalukkas reference:
+ * Product review card:
  * - Red star crown badge
  * - 0/5 rating
  * - 5 empty stars

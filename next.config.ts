@@ -72,7 +72,10 @@ const nextConfig: NextConfig = {
   // `.next` for good, so a crawl could fill the disk. See cache-handler.cjs.
   // Resolved from the working directory, which is the project for `next
   // build` and `next start` (and /app in the image).
-  cacheHandler: path.join(process.cwd(), "cache-handler.cjs"),
+  // Not on Vercel: there every function instance would keep its own memory
+  // cache and invalidation would not reach the others, so the platform's
+  // shared data cache is used instead.
+  ...(process.env.VERCEL ? {} : { cacheHandler: path.join(process.cwd(), "cache-handler.cjs") }),
   // Memory for those pages and data: PAGE_CACHE_MEMORY_MB, unset 50 (Next's
   // own default). 0 caches nothing.
   cacheMaxMemorySize: envMegabytes("PAGE_CACHE_MEMORY_MB", 50),

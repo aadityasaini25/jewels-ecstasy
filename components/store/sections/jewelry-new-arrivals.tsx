@@ -21,71 +21,8 @@ interface ReferenceProductCard {
   comparePrice?: number;
   comparePriceFormatted?: string;
   image: string;
-  offer: string;
+  offer?: string;
 }
-
-const FALLBACK_PRODUCTS: ReferenceProductCard[] = [
-  {
-    id: "aura-delicate-diamond-daily-wear-ring",
-    name: "Aura Delicate 18KT Diamond Daily Wear Ring",
-    displayName: "Aura Delicate 18KT Diamond…",
-    href: "/products/aura-delicate-diamond-daily-wear-ring",
-    price: 38500,
-    priceFormatted: "₹38,500",
-    comparePrice: 44000,
-    comparePriceFormatted: "₹44,000",
-    image: "/images/products/b2b-samples/aura-delicate-diamond-daily-wear-ring/aura-delicate-diamond-daily-wear-ring-v2-1.webp",
-    offer: "Free 24KT Gold Coin on ₹50K",
-  },
-  {
-    id: "valentine-heart-diamond-pendant-necklace",
-    name: "Valentine Heart 18KT Diamond Pendant Necklace",
-    displayName: "Valentine Heart 18KT Diamon…",
-    href: "/products/valentine-heart-diamond-pendant-necklace",
-    price: 49800,
-    priceFormatted: "₹49,800",
-    comparePrice: 56500,
-    comparePriceFormatted: "₹56,500",
-    image: "/images/products/b2b-samples/valentine-heart-diamond-pendant-necklace/valentine-heart-diamond-pendant-necklace-v2-1.webp",
-    offer: "Free 24KT Gold Coin on ₹50K",
-  },
-  {
-    id: "shimmer-huggie-diamond-hoop-earrings",
-    name: "Shimmer Huggie 18KT Diamond Hoop Earrings",
-    displayName: "Shimmer Huggie 18KT Diamond…",
-    href: "/products/shimmer-huggie-diamond-hoop-earrings",
-    price: 59500,
-    priceFormatted: "₹59,500",
-    comparePrice: 68000,
-    comparePriceFormatted: "₹68,000",
-    image: "/images/products/b2b-samples/shimmer-huggie-diamond-hoop-earrings/shimmer-huggie-diamond-hoop-earrings-v2-1.webp",
-    offer: "Free 24KT Gold Coin on ₹50K",
-  },
-  {
-    id: "timeless-solitaire-diamond-pendant",
-    name: "Timeless Solitaire 18KT Diamond Pendant",
-    displayName: "Timeless Solitaire 18KT Dia…",
-    href: "/products/timeless-solitaire-diamond-pendant",
-    price: 115000,
-    priceFormatted: "₹1,15,000",
-    comparePrice: 130000,
-    comparePriceFormatted: "₹1,30,000",
-    image: "/images/products/b2b-samples/timeless-solitaire-diamond-pendant/timeless-solitaire-diamond-pendant-v2-1.webp",
-    offer: "Free 24KT Gold Coin on ₹50K",
-  },
-  {
-    id: "crown-solitaire-diamond-ring",
-    name: "Crown Solitaire 18KT Diamond Ring (1.50 Ct)",
-    displayName: "Crown Solitaire 18KT Diamon…",
-    href: "/products/crown-solitaire-diamond-ring",
-    price: 168000,
-    priceFormatted: "₹1,68,000",
-    comparePrice: 190000,
-    comparePriceFormatted: "₹1,90,000",
-    image: "/images/products/b2b-samples/crown-solitaire-diamond-ring/crown-solitaire-diamond-ring-v2-1.webp",
-    offer: "Free 24KT Gold Coin on ₹50K",
-  },
-];
 
 function formatInr(val: number): string {
   return new Intl.NumberFormat("en-IN", {
@@ -114,8 +51,7 @@ export async function JewelryNewArrivals({
       cards = dbProducts.map((p: any) => {
         const img =
           p.images?.[0]?.url ||
-          (typeof p.images?.[0] === "string" ? p.images[0] : null) ||
-          "/images/products/loved-cluster-gold-diamond-ring-v2.jpg";
+          (typeof p.images?.[0] === "string" ? p.images[0] : null) || "";
         return {
           id: String(p._id),
           name: p.name,
@@ -129,7 +65,6 @@ export async function JewelryNewArrivals({
               ? formatInr(p.compareAtPrice || p.comparePrice)
               : undefined,
           image: img,
-          offer: "Free 24KT Gold Coin on ₹50K",
         };
       });
     }
@@ -308,10 +243,11 @@ export async function JewelryNewArrivals({
                     {product.displayName}
                   </Link>
 
-                  {/* Green Promotional Tag */}
-                  <span className="mt-0.5 2xl:mt-1 font-sans text-[10px] sm:text-[10px] xl:text-[11px] 2xl:text-[12px] font-semibold text-[#008A12] leading-none truncate block">
-                    {product.offer}
-                  </span>
+                  {product.offer ? (
+                    <span className="mt-0.5 2xl:mt-1 font-sans text-[10px] sm:text-[10px] xl:text-[11px] 2xl:text-[12px] font-semibold text-[#008A12] leading-none truncate block">
+                      {product.offer}
+                    </span>
+                  ) : null}
                 </div>
               ))}
             </div>

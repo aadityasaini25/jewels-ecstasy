@@ -3,56 +3,21 @@
 import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ShieldCheck, FileText, Download, ExternalLink, Building2, User, MapPin, CheckCircle2 } from "lucide-react";
+import { GOVT_COMPLIANCE_DETAILS } from "@/lib/storefront/govt-compliance";
 
 interface GovtLicenseModalProps {
+  /** Store phone from Admin → Settings; the helpline line is hidden without it. */
+  helpline?: string;
   children?: React.ReactNode;
   triggerClassName?: string;
   triggerText?: string;
 }
 
-export const GOVT_COMPLIANCE_DETAILS = {
-  gstin: "27OVIPS7123H2ZV",
-  formNumber: "Form GST REG-06",
-  rule: "[See Rule 10(1)]",
-  legalName: "NEEL HITESH SONAR",
-  tradeName: "KESHAV GOLD",
-  additionalTradeNames: "jewelsecstasy.com",
-  constitution: "Proprietorship",
-  address: {
-    floor: "Floor No. 1",
-    building: "S. N. 1546",
-    street: "Chavdi Chawk",
-    landmark: "Chavdi Chawk",
-    locality: "Kukdel",
-    city: "Shahada",
-    district: "Nandurbar",
-    state: "Maharashtra",
-    pincode: "425409",
-    country: "India",
-    formatted: "Floor No. 1, S. N. 1546, Chavdi Chawk, Kukdel, Shahada, District Nandurbar, Maharashtra - 425409, India",
-  },
-  type: "Regular",
-  jurisdiction: "State of Maharashtra (State Code: 27)",
-  grievanceOfficer: {
-    name: "Neel Hitesh Sonar",
-    designation: "Grievance Officer & Proprietor",
-    email: "grievance@jewelsecstasy.com",
-    helpline: "+91 98765 43210",
-    timings: "Monday to Saturday, 10:00 AM – 7:00 PM IST",
-    resolutionWindow: "Acknowledgement within 48 hrs | Redressal within 30 days",
-  },
-  purityCertifications: [
-    "100% BIS Hallmarked Gold (with HUID - Hallmark Unique Identification)",
-    "IGI & GSI Certified Natural Diamonds",
-    "IBJA Compliant Daily Benchmarked Rates",
-  ],
-  pdfUrl: "/licence.pdf",
-};
-
 export function GovtLicenseModal({
   children,
   triggerClassName,
-  triggerText = "View Govt. Registration Certificate (GST REG-06)",
+  triggerText = "View GST Registration Certificate (REG-06)",
+  helpline = "",
 }: GovtLicenseModalProps) {
   const [open, setOpen] = useState(false);
 
@@ -83,7 +48,7 @@ export function GovtLicenseModal({
             </div>
             <div>
               <DialogTitle className="text-lg font-serif font-bold text-[#4A0B16] leading-tight">
-                Government of India — Registration Certificate
+                GST Registration Certificate (Form GST REG-06)
               </DialogTitle>
               <p className="text-xs text-[#736050] mt-0.5">
                 Central Goods and Services Tax Act, 2017 • Form GST REG-06 [See Rule 10(1)]
@@ -106,7 +71,7 @@ export function GovtLicenseModal({
             </div>
             <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#E8F5E9] text-[#1B5E20] border border-[#A5D6A7] font-semibold text-[11px]">
               <CheckCircle2 className="w-3.5 h-3.5 text-[#2E7D32]" />
-              <span>Government Verified</span>
+              <span>GST Registered</span>
             </div>
           </div>
 
@@ -165,7 +130,7 @@ export function GovtLicenseModal({
                 Statutory Grievance Redressal Officer
               </h5>
               <span className="text-[10px] text-[#7A6A5E] bg-white px-2 py-0.5 rounded border border-[#EADBCC]">
-                Rule 4(4) Compliant
+                Grievance Officer
               </span>
             </div>
             <p className="text-[11.5px] text-[#554B46]">
@@ -175,11 +140,15 @@ export function GovtLicenseModal({
               Email:{" "}
               <a href={`mailto:${GOVT_COMPLIANCE_DETAILS.grievanceOfficer.email}`} className="text-[#841319] underline font-medium">
                 {GOVT_COMPLIANCE_DETAILS.grievanceOfficer.email}
-              </a>{" "}
-              • Helpline:{" "}
-              <a href={`tel:${GOVT_COMPLIANCE_DETAILS.grievanceOfficer.helpline.replace(/[^\d+]/g, "")}`} className="text-[#841319] underline font-medium">
-                {GOVT_COMPLIANCE_DETAILS.grievanceOfficer.helpline}
               </a>
+              {helpline ? (
+                <>
+                  {" "}• Helpline:{" "}
+                  <a href={`tel:${helpline.replace(/[^\d+]/g, "")}`} className="text-[#841319] underline font-medium">
+                    {helpline}
+                  </a>
+                </>
+              ) : null}
             </p>
             <p className="text-[10.5px] text-[#8C7A6B]">
               Timeline: {GOVT_COMPLIANCE_DETAILS.grievanceOfficer.resolutionWindow}

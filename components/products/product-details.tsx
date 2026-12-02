@@ -36,8 +36,6 @@ import { ProductIsland, ProductPurchaseProvider } from "./product-details-lazy";
 import { ProductDetailsSkeleton } from "./product-details-skeleton";
 import { ProductShareRow } from "./product-share-row";
 import {
-  JewelryProductStory,
-  JewelryExperiencePillars,
 } from "./jewelry-pdp-features";
 
 /* The buy box's Description row is a summary, not the whole
@@ -773,14 +771,6 @@ export async function ProductDetails({
                 })}
               </div>
             </div>
-          </div>
-
-          {/* Joyalukkas Product Story */}
-          <div className="pt-4 border-t border-[#E8E2D9]">
-            <JewelryProductStory
-              productName={product.name}
-              description={product.description}
-            />
           </div>
 
           <section className="py-6">

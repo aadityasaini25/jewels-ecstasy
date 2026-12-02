@@ -1,6 +1,6 @@
 import { ProductGroup } from "@/components/store/sections/product-group";
 import { JewelryNewArrivals } from "@/components/store/sections/jewelry-new-arrivals";
-import { JewelryMostLoved } from "@/components/store/sections/jewelry-most-loved";
+import { JewelryMostLovedSection } from "@/components/store/sections/jewelry-most-loved-section";
 import {
   PRODUCT_GROUP_SOURCES,
   type ProductGroupSource,
@@ -73,12 +73,12 @@ const jewelry: SectionDefinition["Render"] = (renderProps) => {
   );
 };
 
-/** Luxury Jewellery "Our Most Loved Designs" 5-product carousel with category filter pills. */
+/** Luxury Jewellery "Our Most Loved Designs" carousel (live featured/newest products) with category filter pills. */
 const mostLoved: SectionDefinition["Render"] = (renderProps) => {
   const t = lt(renderProps.settings.title as LocalizedText, renderProps.ctx.locale, renderProps.ctx.defaultLanguage);
   const st = lt(renderProps.settings.subtitle as LocalizedText, renderProps.ctx.locale, renderProps.ctx.defaultLanguage);
   return (
-    <JewelryMostLoved
+    <JewelryMostLovedSection
       title={t || "Our Most Loved Designs"}
       subtitle={st}
     />
@@ -176,7 +176,9 @@ export const productGroup: SectionDefinition = {
   // products picked and category, brand or collection ones with nothing
   // picked. ProductGroup draws nothing then.
   isEmpty: ({ settings, blocks }) => {
-    if (settings.variant === "jewelry") return false;
+    // These two variants fetch their own products and hide themselves when
+    // the store has none, so the tab settings don't decide emptiness.
+    if (settings.variant === "jewelry" || settings.variant === "most-loved") return false;
     return !blocks.some(
       (block) =>
         block.visible &&

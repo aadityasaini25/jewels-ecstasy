@@ -27,7 +27,6 @@ import { richText } from "./definitions/rich-text";
 import { heading } from "./definitions/heading";
 import { gap } from "./definitions/gap";
 import { testimonials } from "./definitions/testimonials";
-import { videoTestimonials } from "./definitions/video-testimonials";
 import { serviceBenefits } from "./definitions/service-benefits";
 import { trustBar } from "./definitions/trust-bar";
 import { shopByGender } from "./definitions/shop-by-gender";
@@ -87,7 +86,6 @@ const DEFINITIONS: SectionDefinition[] = [
   imageGallery,
   blogPosts,
   testimonials,
-  videoTestimonials,
   serviceBenefits,
   trustBar,
   shopByGender,

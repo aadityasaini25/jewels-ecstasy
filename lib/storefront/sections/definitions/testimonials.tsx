@@ -1,6 +1,5 @@
 import { Testimonials } from "@/components/store/sections/testimonials";
 import { LuxeTestimonials } from "@/components/store/sections/themes/luxe-testimonials";
-import { JewelryVideoTestimonials } from "@/components/store/sections/jewelry-video-testimonials";
 import { TileRowSkeleton } from "@/components/store/sections/section-skeletons";
 import { lt } from "../localized";
 import type { LocalizedText, SectionDefinition, SectionRenderProps } from "../types";
@@ -31,22 +30,6 @@ export const testimonials: SectionDefinition = {
       name: "Editorial",
       Render: (props) => <LuxeTestimonials {...testimonialProps(props)} />,
     },
-    {
-      key: "video",
-      name: "Video Testimonials",
-      Render: ({ settings, ctx }) => (
-        <JewelryVideoTestimonials
-          title={
-            lt(settings.title as LocalizedText, ctx.locale, ctx.defaultLanguage) ||
-            "Moments of Pure Sparkle"
-          }
-          subtitle={
-            lt(settings.subtitle as LocalizedText, ctx.locale, ctx.defaultLanguage) ||
-            "Listen to our patrons share their unforgettable wedding vows, milestone surprises, and cherished family celebrations with Jewels Ecstasy."
-          }
-        />
-      ),
-    },
   ],
   fields: [
     { key: "title", type: "text", translatable: true, default: "What Our Customers Say" },
@@ -55,17 +38,7 @@ export const testimonials: SectionDefinition = {
     { key: "limit", type: "number", default: 6, min: 3, max: 12 },
   ],
   Render(props) {
-    if (props.settings.variant === "video" || props.settings.variantKey === "video") {
-      return (
-        <JewelryVideoTestimonials
-          title={
-            lt(props.settings.title as LocalizedText, props.ctx.locale, props.ctx.defaultLanguage) ||
-            "Moments of Pure Sparkle"
-          }
-          subtitle={lt(props.settings.subtitle as LocalizedText, props.ctx.locale, props.ctx.defaultLanguage)}
-        />
-      );
-    }
+    // Real customer reviews only (Testimonials reads approved reviews).
     return <Testimonials {...testimonialProps(props)} />;
   },
   Skeleton: () => (

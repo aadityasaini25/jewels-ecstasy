@@ -1,13 +1,10 @@
 "use client";
 
-import { useState, useEffect, useRef, FormEvent } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "@/components/language/link";
-import { usePathname, useRouter } from "@/hooks/use-locale-navigation";
+import { usePathname } from "@/hooks/use-locale-navigation";
 import { type Locale } from "@/config/i18n.config";
-import { AppImage } from "@/components/ui/app-image";
 import {
-  Search,
-  Store,
   Phone,
   User,
   Heart,
@@ -15,23 +12,8 @@ import {
   X,
   ChevronDown,
   ChevronRight,
-  ShieldCheck,
-  Award,
-  Layers,
-  ArrowRight,
-  Sparkles,
-  Gem,
-  Gift,
-  Clock,
-  Check,
   MapPin,
   Menu,
-  Package,
-  LogOut,
-  LayoutDashboard,
-  Truck,
-  Calendar,
-  Headphones,
   MessageCircle,
 } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
@@ -39,7 +21,7 @@ import { useCart } from "@/hooks/use-cart";
 import { useWishlist } from "@/hooks/use-wishlist";
 import { useMobileMenu } from "@/stores/mobile-menu";
 import { getRoleDashboardPath } from "@/lib/access/role-dashboard";
-import { JoyalukkasSearchBar } from "@/components/search/joyalukkas-search-bar";
+import { StoreSearchBar } from "@/components/search/store-search-bar";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -47,14 +29,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import { signOutAndReload } from "@/lib/auth/auth-client";
 import { cn } from "@/lib/utils";
+import type { StoreContact } from "@/lib/storefront/store-contact";
 
 interface JewelsEcstasyHeaderProps {
   locale: Locale;
@@ -64,19 +41,9 @@ interface JewelsEcstasyHeaderProps {
   headerSettings?: any;
   initialCategories?: any[];
   initialCollections?: any[];
+  /** Store phone/WhatsApp/email from Admin → Settings (lib/storefront/store-contact.ts). */
+  contact?: StoreContact;
 }
-
-const SEARCH_CATEGORIES = [
-  { label: "All Categories", value: "all" },
-  { label: "Gold Jewellery", value: "gold-jewellery" },
-  { label: "Diamond Jewellery", value: "diamond-jewellery" },
-  { label: "Earrings", value: "earrings" },
-  { label: "Pendants & Necklaces", value: "necklaces" },
-  { label: "Rings & Solitaires", value: "rings" },
-  { label: "Mangalsutra", value: "mangalsutra" },
-  { label: "Bangles & Bracelets", value: "bangles-bracelets" },
-  { label: "Gold Coins & Bars", value: "gold-coins" },
-];
 
 const STORE_MOBILE_MENU_ITEMS = [
   {
@@ -100,7 +67,12 @@ const STORE_MOBILE_MENU_ITEMS = [
     icon: "/images/mobile-menu/necklaces.svg",
   },
   {
-    label: "Bracelets & Bangles",
+    label: "Bangles",
+    href: "/categories/bangles",
+    icon: "/images/mobile-menu/bracelets.svg",
+  },
+  {
+    label: "Bracelets",
     href: "/categories/bracelets",
     icon: "/images/mobile-menu/bracelets.svg",
   },
@@ -155,7 +127,7 @@ interface NavCategoryConfig {
   };
 }
 
-const ORRA_NAV_CATEGORIES: NavCategoryConfig[] = [
+const NAV_CATEGORIES: NavCategoryConfig[] = [
   {
     key: "rings",
     name: "RINGS",
@@ -349,19 +321,15 @@ const ORRA_NAV_CATEGORIES: NavCategoryConfig[] = [
 
 export function JewelsEcstasyHeader({
   locale,
+  contact,
 }: JewelsEcstasyHeaderProps) {
-  const router = useRouter();
   const pathname = usePathname();
   const { user } = useAuth();
   const { totalItems } = useCart();
   const { items: wishlistItems } = useWishlist();
 
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedSearchCategory, setSelectedSearchCategory] = useState("all");
   const mobileMenuOpen = useMobileMenu((state) => state.isOpen);
   const setMobileMenuOpen = useMobileMenu((state) => state.setOpen);
-  const [goldRateOpen, setGoldRateOpen] = useState(false);
-  const [goldSchemeOpen, setGoldSchemeOpen] = useState(false);
 
   // Desktop hover megamenu states
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
@@ -382,18 +350,6 @@ export function JewelsEcstasyHeader({
     dropdownTimeoutRef.current = setTimeout(() => {
       setActiveDropdown(null);
     }, 180);
-  };
-
-  const handleSearchSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    if (searchQuery.trim()) {
-      let targetUrl = `/products?search=${encodeURIComponent(searchQuery.trim())}`;
-      if (selectedSearchCategory && selectedSearchCategory !== "all") {
-        targetUrl = `/categories/${selectedSearchCategory}?search=${encodeURIComponent(searchQuery.trim())}`;
-      }
-      router.push(targetUrl);
-      setMobileMenuOpen(false);
-    }
   };
 
   // Close mobile drawer on route change
@@ -449,7 +405,7 @@ export function JewelsEcstasyHeader({
             <Link
               href="/contact"
               className="p-1 text-[#27272A] hover:text-[#740D20] transition-colors"
-              aria-label="Store Locator"
+              aria-label="Contact us"
             >
               <MapPin className="w-[20px] h-[20px] stroke-[1.6]" />
             </Link>
@@ -501,23 +457,23 @@ export function JewelsEcstasyHeader({
 
           {/* CENTER: CLEAN SEARCH BAR (~450-480px wide, height 44px, rounded-lg, thin border) */}
           <div className="flex-1 max-w-[460px] xl:max-w-[490px] mx-auto">
-            <JoyalukkasSearchBar
+            <StoreSearchBar
               variant="header-desktop"
               placeholder="Search for 22KT Gold, Solitaire Diamonds, Bridal Sets..."
             />
           </div>
 
-          {/* RIGHT: UTILITY ICONS (Stores, Account, Wishlist, Bag) */}
+          {/* RIGHT: UTILITY ICONS (Contact, Account, Wishlist, Bag) */}
           <div className="flex items-center gap-5 lg:gap-6 shrink-0 text-[#27272A]">
 
-            {/* 1. Store Locator with Pin Icon and Label */}
+            {/* 1. Contact with Pin Icon and Label */}
             <Link
               href="/contact"
               className="flex items-center gap-1.5 text-[#27272A] hover:text-[#740D20] transition-colors group cursor-pointer"
-              aria-label="Stores"
+              aria-label="Contact us"
             >
               <MapPin className="w-[19px] h-[19px] stroke-[1.8] group-hover:scale-105 transition-transform text-[#27272A]" />
-              <span className="text-xs font-semibold tracking-wider uppercase">Stores</span>
+              <span className="text-xs font-semibold tracking-wider uppercase">Contact</span>
             </Link>
 
             {/* 2. Account Button with User Outline Icon */}
@@ -559,13 +515,6 @@ export function JewelsEcstasyHeader({
                     </DropdownMenuItem>
                     <DropdownMenuSeparator className="bg-[#E8DAC8] my-1" />
                     <DropdownMenuItem
-                      onClick={() => setGoldSchemeOpen(true)}
-                      className="text-xs py-2 px-3 hover:bg-[#F5EADB] rounded cursor-pointer font-medium text-[#A16207]"
-                    >
-                      Smart Invest Gold Scheme
-                    </DropdownMenuItem>
-                    <DropdownMenuSeparator className="bg-[#E8DAC8] my-1" />
-                    <DropdownMenuItem
                       onClick={() => signOutAndReload(locale)}
                       className="text-xs py-2 px-3 text-[#A81D33] hover:bg-rose-50 rounded cursor-pointer font-semibold"
                     >
@@ -576,7 +525,7 @@ export function JewelsEcstasyHeader({
                   <>
                     <div className="p-2 mb-1 text-center bg-gradient-to-b from-[#FAF3EA] to-[#F5ECE0] rounded border border-[#E8DAC8]">
                       <p className="text-[11px] text-[#735A47] mb-2 font-medium">
-                        Sign in to access your orders, wishlist & gold scheme.
+                        Sign in to access your orders and wishlist.
                       </p>
                       <Link
                         href="/login"
@@ -590,15 +539,9 @@ export function JewelsEcstasyHeader({
                         Create New Account
                       </Link>
                     </DropdownMenuItem>
-                    <DropdownMenuItem
-                      onClick={() => setGoldSchemeOpen(true)}
-                      className="text-xs py-2 px-3 hover:bg-[#F5EADB] rounded cursor-pointer font-medium text-[#A16207]"
-                    >
-                      Smart Invest Gold Scheme
-                    </DropdownMenuItem>
                     <DropdownMenuItem asChild>
                       <Link href="/contact" className="text-xs py-2 px-3 hover:bg-[#F5EADB] rounded cursor-pointer font-medium">
-                        Store Locator & Helpdesk
+                        Contact & Help Desk
                       </Link>
                     </DropdownMenuItem>
                   </>
@@ -639,7 +582,7 @@ export function JewelsEcstasyHeader({
 
       {/* MOBILE EXPANDED SEARCH BAR (<768px) — Clean White & Positioned Snug to Header */}
       <div className="md:hidden px-3.5 pt-0.5 pb-2.5 bg-white border-b border-stone-200/80">
-        <JoyalukkasSearchBar
+        <StoreSearchBar
           variant="header-mobile"
           placeholder="Search for Diamond Jewellery, Gold..."
         />
@@ -647,17 +590,17 @@ export function JewelsEcstasyHeader({
 
       {/* ============================================================ */}
       {/* ROW 2: HORIZONTAL NAVIGATION BAR (Beige #F3E2CC, Height ~42px)*/}
-      {/* Inspired by ORRA navigation row: compact uppercase text      */}
+      {/* Compact uppercase category navigation row                    */}
       {/* ============================================================ */}
       {/* ============================================================ */}
       {/* ROW 2: HORIZONTAL NAVIGATION BAR (Beige #F6E7D6, Height ~42px)*/}
-      {/* Exact ORRA navigation row with 2-column floating dropdowns    */}
+      {/* Category navigation with 2-column floating dropdowns          */}
       {/* ============================================================ */}
       <nav className="w-full bg-[#F6E7D6] border-b border-[#E7D6C3] hidden md:block">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-[42px] flex items-center justify-center whitespace-nowrap">
           {/* Centered Navigation Links */}
           <div className="flex items-center justify-center gap-6 lg:gap-7 xl:gap-8 text-[12px] xl:text-[12.5px] font-semibold tracking-wider uppercase">
-            {ORRA_NAV_CATEGORIES.map((item) => (
+            {NAV_CATEGORIES.map((item) => (
               <div
                 key={item.key}
                 className="relative h-[42px] flex items-center group"
@@ -682,7 +625,7 @@ export function JewelsEcstasyHeader({
                   />
                 </Link>
 
-                {/* ORRA-STYLE 2-COLUMN FLOATING DROPDOWN CARD */}
+                {/* 2-COLUMN FLOATING DROPDOWN CARD */}
                 {activeDropdown === item.key && (
                   <div
                     className={`absolute top-full ${
@@ -784,121 +727,6 @@ export function JewelsEcstasyHeader({
           </div>
         </div>
       </nav>
-
-      {/* ============================================================ */}
-      {/* TODAY'S GOLD RATE DIALOG MODAL                               */}
-      {/* ============================================================ */}
-      <Dialog open={goldRateOpen} onOpenChange={setGoldRateOpen}>
-        <DialogContent className="max-w-md bg-[#FFFDF9] border border-[#D8C5A8] p-6 shadow-2xl text-[#2A1B14] rounded-xl">
-          <DialogHeader>
-            <DialogTitle className="flex items-center gap-2.5 text-lg font-serif font-bold text-[#4A0B16]">
-              <div className="w-8 h-8 rounded-full bg-[#FAF2E2] border border-[#C5A46D] flex items-center justify-center">
-                <Award className="w-4 h-4 text-[#916600]" />
-              </div>
-              Jewels Ecstasy — Live Gold & Silver Rates
-            </DialogTitle>
-          </DialogHeader>
-
-          <div className="mt-3 space-y-4 text-xs">
-            <p className="text-[#736050] leading-relaxed">
-              Transparent, daily-benchmarked purity rates compliant with Indian Bullion and Jewellers Association (IBJA) standards.
-            </p>
-
-            <div className="rounded-lg border border-[#E5D7C3] divide-y divide-[#E5D7C3] bg-[#FAF5EE] overflow-hidden shadow-2xs">
-              <div className="flex items-center justify-between p-3.5 bg-gradient-to-r from-[#FFF9F2] to-[#FAF5EE]">
-                <div className="flex flex-col">
-                  <span className="font-bold text-[#61101E] text-sm">22KT Gold (916 Purity)</span>
-                  <span className="text-[10px] text-[#8C7A6B]">Standard Hallmark Jewellery</span>
-                </div>
-                <span className="font-extrabold text-[#4A0B16] text-base font-serif">₹7,485 / gm</span>
-              </div>
-              <div className="flex items-center justify-between p-3.5">
-                <div className="flex flex-col">
-                  <span className="font-bold text-[#7A5826] text-sm">24KT Pure Gold (999 Purity)</span>
-                  <span className="text-[10px] text-[#8C7A6B]">Gold Coins & Minted Bars</span>
-                </div>
-                <span className="font-extrabold text-[#2A1B14] text-base font-serif">₹8,165 / gm</span>
-              </div>
-              <div className="flex items-center justify-between p-3.5">
-                <div className="flex flex-col">
-                  <span className="font-bold text-[#4A5568] text-sm">18KT Gold (750 Purity)</span>
-                  <span className="text-[10px] text-[#8C7A6B]">Diamond Setting Jewellery</span>
-                </div>
-                <span className="font-extrabold text-[#2A1B14] text-base font-serif">₹6,124 / gm</span>
-              </div>
-              <div className="flex items-center justify-between p-3.5">
-                <div className="flex flex-col">
-                  <span className="font-bold text-[#555] text-sm">Fine Silver (999 Purity)</span>
-                  <span className="text-[10px] text-[#8C7A6B]">Silver Utensils & Coins</span>
-                </div>
-                <span className="font-extrabold text-[#2A1B14] text-base font-serif">₹102 / gm</span>
-              </div>
-            </div>
-
-            <div className="p-3 bg-[#FAF2E2] rounded-lg border border-[#D4AF37]/50 text-[11px] text-[#6B4E00] space-y-1">
-              <div className="font-bold flex items-center gap-1.5 text-[#4A0B16]">
-                <ShieldCheck className="w-4 h-4 text-[#A81D33]" />
-                100% BIS Hallmarked & HUID Laser Inscribed
-              </div>
-              <p className="text-[#6B4E00]">
-                Every single ornament carries the official 6-digit alphanumeric BIS Hallmark Unique Identification (HUID) guaranteeing exact purity.
-              </p>
-            </div>
-          </div>
-        </DialogContent>
-      </Dialog>
-
-      {/* ============================================================ */}
-      {/* EASY GOLD SCHEME DIALOG MODAL                                */}
-      {/* ============================================================ */}
-      <Dialog open={goldSchemeOpen} onOpenChange={setGoldSchemeOpen}>
-        <DialogContent className="max-w-lg bg-[#FFFDF9] border border-[#D8C5A8] p-6 shadow-2xl text-[#2A1B14] rounded-xl">
-          <DialogHeader>
-            <DialogTitle className="flex items-center gap-2.5 text-lg font-serif font-bold text-[#4A0B16]">
-              <div className="w-8 h-8 rounded-full bg-[#FAF2E2] border border-[#C5A46D] flex items-center justify-center">
-                <Layers className="w-4 h-4 text-[#916600]" />
-              </div>
-              Jewels Ecstasy — Easy Gold Scheme
-            </DialogTitle>
-          </DialogHeader>
-
-          <div className="mt-3 space-y-4 text-xs text-[#2A1B14]">
-            <p className="text-[#665445] leading-relaxed">
-              Save the BIG Joy for later through our Easy Gold Scheme. Invest monthly, receive an extra installment on us, and enjoy zero making charges at maturity!
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div className="p-3.5 rounded-lg bg-[#FAF5EE] border border-[#E5D7C3]">
-                <h4 className="font-bold text-[#61101E] text-sm mb-1 font-serif">11-Month Easy Plan</h4>
-                <p className="text-[11px] text-[#786454] leading-normal">
-                  Pay 11 monthly installments of ₹2,000, ₹5,000, or ₹10,000. Jewels Ecstasy adds 1 full installment as our bonus gift!
-                </p>
-              </div>
-              <div className="p-3.5 rounded-lg bg-[#FAF5EE] border border-[#E5D7C3]">
-                <h4 className="font-bold text-[#61101E] text-sm mb-1 font-serif">Zero Making Charges</h4>
-                <p className="text-[11px] text-[#786454] leading-normal">
-                  Redeem on maturity with up to 100% off making charges on select 22KT gold & certified diamond jewellery.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-between pt-3 border-t border-[#E8DAC8]">
-              <div className="flex flex-col">
-                <span className="text-[10px] uppercase text-[#8C7A6B] font-bold">Helpline</span>
-                <span className="text-xs font-bold text-[#4A0B16]">+91 98765 43210</span>
-              </div>
-              <Link
-                href="/contact"
-                onClick={() => setGoldSchemeOpen(false)}
-                className="inline-flex items-center gap-1.5 bg-[#61101E] hover:bg-[#7D1426] text-white px-4 py-2 rounded-lg text-xs font-bold transition-all shadow-sm"
-              >
-                <span>Join Scheme Now</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-          </div>
-        </DialogContent>
-      </Dialog>
 
       {/* ============================================================ */}
       {/* MOBILE LUXURY NAVIGATION DRAWER (Smooth Slide-In from Left) */}
@@ -1054,25 +882,29 @@ export function JewelsEcstasyHeader({
             ))}
           </div>
 
-          {/* 4. Genuine, Professional Bottom Action Pills (Matching original mobile drawer layout) */}
-          <div className="shrink-0 px-5 pt-3 pb-6 flex items-center justify-center gap-3 bg-white border-t border-[#F5F2EB]">
-            <a
-              href="tel:+919876543210"
-              className="flex-1 max-w-[150px] h-10 px-3.5 rounded-full bg-[#300708] hover:bg-[#4A0B16] text-white text-[12px] font-medium flex items-center justify-center gap-2 transition-colors shadow-xs"
-            >
-              <Phone className="w-3.5 h-3.5 stroke-[1.8] shrink-0" />
-              <span className="truncate">Call Helpline</span>
-            </a>
-            <a
-              href="https://wa.me/919876543210"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1 max-w-[150px] h-10 px-3.5 rounded-full bg-[#FAF5EE] hover:bg-[#F2E8DC] text-[#300708] border border-[#E0D1BF] text-[12px] font-medium flex items-center justify-center gap-2 transition-colors shadow-2xs"
-            >
-              <MessageCircle className="w-3.5 h-3.5 stroke-[1.8] text-[#25D366] shrink-0" />
-              <span className="truncate">WhatsApp</span>
-            </a>
-          </div>
+          {/* 4. Call / WhatsApp — only with the store's real number (Admin → Settings → General) */}
+          {contact?.phoneHref && (
+            <div className="shrink-0 px-5 pt-3 pb-6 flex items-center justify-center gap-3 bg-white border-t border-[#F5F2EB]">
+              <a
+                href={contact.phoneHref}
+                className="flex-1 max-w-[150px] h-10 px-3.5 rounded-full bg-[#300708] hover:bg-[#4A0B16] text-white text-[12px] font-medium flex items-center justify-center gap-2 transition-colors shadow-xs"
+              >
+                <Phone className="w-3.5 h-3.5 stroke-[1.8] shrink-0" />
+                <span className="truncate">Call Us</span>
+              </a>
+              {contact.whatsappHref && (
+                <a
+                  href={contact.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 max-w-[150px] h-10 px-3.5 rounded-full bg-[#FAF5EE] hover:bg-[#F2E8DC] text-[#300708] border border-[#E0D1BF] text-[12px] font-medium flex items-center justify-center gap-2 transition-colors shadow-2xs"
+                >
+                  <MessageCircle className="w-3.5 h-3.5 stroke-[1.8] text-[#25D366] shrink-0" />
+                  <span className="truncate">WhatsApp</span>
+                </a>
+              )}
+            </div>
+          )}
         </div>
         </div>
     </header>

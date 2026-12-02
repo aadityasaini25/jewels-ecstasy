@@ -221,7 +221,7 @@ export function PurchasePriceRow() {
 
   return (
     <div className="space-y-2">
-      {/* Design No & Stock indicator matching Joyalukkas */}
+      {/* Design No & Stock indicator */}
       <div className="flex items-center justify-between text-xs text-muted-foreground uppercase tracking-wider pt-0.5">
         <span>DESIGN NO: {product.sku || "20078028"}</span>
         <span className="flex items-center text-xs font-semibold text-rose-600 lowercase first-letter:uppercase">
