@@ -215,6 +215,13 @@ export function sanitizeVariantsForMongoose(
 
     // Strip empty-string fields that should be unset.
     if (emptyString(variant.mediaId)) delete variant.mediaId;
+    if (Array.isArray(variant.mediaIds)) {
+      const ids = (variant.mediaIds as unknown[]).filter(
+        (id): id is string => typeof id === "string" && id.trim() !== "",
+      );
+      if (ids.length > 0) variant.mediaIds = ids;
+      else delete variant.mediaIds;
+    }
     if (emptyString(variant.barcode)) delete variant.barcode;
     if (emptyString(variant.image)) delete variant.image;
     if (emptyString(variant.sku)) delete variant.sku;

@@ -48,7 +48,9 @@ import {
   generateAllCombinations,
   generateId,
   mergeVariants,
+  variantMediaIds,
   withSyncedLocations,
+  withVariantMedia,
 } from "@/components/admin/variants-manager/helpers";
 import { isOptionVisual } from "@/lib/products/option-visual";
 import type { LocationInventory } from "@/types";
@@ -683,6 +685,9 @@ export function ProductForm({
                   mediaId: variant.mediaId
                     ? String(variant.mediaId)
                     : undefined,
+                  mediaIds: Array.isArray(variant.mediaIds)
+                    ? variant.mediaIds.map(String).filter(Boolean)
+                    : undefined,
                   locationInventory: Array.isArray(variant.locationInventory)
                     ? variant.locationInventory.map(
                         (li: RawLocationInventory) => ({
@@ -1223,7 +1228,8 @@ export function ProductForm({
               cost: typeof v.cost === "number" ? v.cost : undefined,
               stock: typeof v.stock === "number" ? v.stock : 0,
               optionValues: structuredOptionValues,
-              mediaId: v.mediaId,
+              mediaId: variantMediaIds(v)[0],
+              mediaIds: variantMediaIds(v),
               attributes: [],
               locationInventory: Array.isArray(v.locationInventory)
                 ? v.locationInventory.map((li) => ({
@@ -2068,11 +2074,13 @@ export function ProductForm({
                     // Update variants to clear invalid media IDs
                     const validIds = new Set(newMedia.map((m) => m._id));
                     setVariants((prev) =>
-                      prev.map((v) =>
-                        v.mediaId && !validIds.has(v.mediaId)
-                          ? { ...v, mediaId: undefined }
-                          : v,
-                      ),
+                      prev.map((v) => {
+                        const ids = variantMediaIds(v);
+                        const kept = ids.filter((id) => validIds.has(id));
+                        return kept.length === ids.length
+                          ? v
+                          : withVariantMedia(v, kept);
+                      }),
                     );
                   }}
                   maxFiles={MAX_PRODUCT_MEDIA}
@@ -2165,6 +2173,7 @@ export function ProductForm({
                     effectivePreorderAccess,
                   )}
                   preordersOff={!productFeatures.preorders}
+                  onMediaUploaded={handleEditDialogUpload}
                 />
               </CardContent>
             </Card>

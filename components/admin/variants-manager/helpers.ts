@@ -38,7 +38,10 @@ export interface ProductVariant {
   comparePrice?: number;
   cost?: number;
   stock: number;
+  /** Main image — always the first of mediaIds when that is set. */
   mediaId?: string;
+  /** Every image shown on the storefront when this variant is selected. */
+  mediaIds?: string[];
   locationInventory?: LocationInventory[];
   requiresShipping?: boolean;
   /** Absent follows the product's final-sale mark and collections. */
@@ -89,6 +92,20 @@ export interface VariantsManagerProps {
    * be switched off.
    */
   preorderLockedReason?: string | null;
+  /**
+   * Adds a file uploaded from the variant image picker to the product's
+   * media. Without it the picker can only choose existing media.
+   */
+  onMediaUploaded?: (media: {
+    _id: string;
+    url: string;
+    filename?: string;
+    type?: string;
+    mimeType?: string;
+    size?: number;
+    width?: number;
+    height?: number;
+  }) => void;
   /** Pre-orders are switched off store-wide — see VariantEditModal. */
   preordersOff?: boolean;
 }
@@ -339,6 +356,7 @@ export function mergeVariants(
         comparePrice: existing.comparePrice,
         stock: existing.stock,
         mediaId: existing.mediaId,
+        mediaIds: existing.mediaIds,
         locationInventory: existing.locationInventory,
         preorder: existing.preorder,
       };
@@ -370,3 +388,27 @@ export function groupVariantsByOption(
 }
 
 // Sortable Value Item
+
+/** A variant's images in order: mediaIds, else its single legacy mediaId. */
+export function variantMediaIds(variant: {
+  mediaId?: string;
+  mediaIds?: string[];
+}): string[] {
+  if (Array.isArray(variant.mediaIds) && variant.mediaIds.length > 0) {
+    return variant.mediaIds;
+  }
+  return variant.mediaId ? [variant.mediaId] : [];
+}
+
+/** The fields to write when a variant's images change. */
+export function withVariantMedia<T extends { mediaId?: string; mediaIds?: string[] }>(
+  variant: T,
+  ids: string[],
+): T {
+  const unique = [...new Set(ids.filter(Boolean))];
+  return {
+    ...variant,
+    mediaId: unique[0],
+    mediaIds: unique.length > 0 ? unique : undefined,
+  };
+}

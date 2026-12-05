@@ -925,6 +925,8 @@ export interface ProductVariant {
   height?: number;
   dimensionUnit?: "cm" | "in";
   mediaId?: string;
+  /** All of the variant's images (product media ids); mediaId is the first. */
+  mediaIds?: string[];
   locationInventory?: LocationInventory[];
   preorder?: PreorderSettings;
 }

@@ -196,6 +196,7 @@ const ProductVariantSchema = z.object({
   weight: z.number().min(0).optional(),
   weightUnit: z.enum(["g", "kg", "lb", "oz"]).optional(),
   mediaId: z.string().optional(),
+  mediaIds: z.array(z.string()).max(250).optional(),
   preorder: z
     .object({
       enabled: z.boolean().default(false),

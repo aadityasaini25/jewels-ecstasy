@@ -52,6 +52,14 @@ export interface JewelryPDPProps {
       comparePrice?: number;
       stock: number;
       attributes?: Array<{ name: string; value: string }>;
+      /** How the admin stores a variant's choices (e.g. Color = Rose Gold). */
+      optionValues?: Array<
+        string | { optionId?: string; optionName?: string; value?: string } | null
+      >;
+      /** The variant's main image (a product media id). */
+      mediaId?: string;
+      /** Every image to show while this variant is selected, in order. */
+      mediaIds?: string[];
     }>;
     images?: string[];
     media?: Array<{
@@ -94,10 +102,30 @@ export function JewelryPDP({ product, locale = "en", storeFacts }: JewelryPDPPro
   );
   const variants = useMemo(() => product.variants || [], [product.variants]);
   const hasVariants = variants.length > 0 && options.length > 0;
+  // A variant's value for one option. Variants built in the admin record it
+  // in optionValues; older/imported ones in attributes. Reading only
+  // attributes matched no admin-made variant, so every choice showed as
+  // unavailable / out of stock.
   const variantValue = (
     variant: NonNullable<JewelryPDPProps["product"]["variants"]>[number],
     optionName: string,
-  ) => variant.attributes?.find((a) => sameText(a.name, optionName))?.value || "";
+  ) => {
+    const optionIndex = (product.options || []).findIndex((o) =>
+      sameText(o.name, optionName),
+    );
+    const structured = variant.optionValues || [];
+    for (let index = 0; index < structured.length; index += 1) {
+      const entry = structured[index];
+      if (!entry) continue;
+      if (typeof entry === "string") {
+        if (index === optionIndex) return entry;
+        continue;
+      }
+      const name = entry.optionName || product.options?.[index]?.name;
+      if (sameText(name, optionName)) return entry.value || "";
+    }
+    return variant.attributes?.find((a) => sameText(a.name, optionName))?.value || "";
+  };
 
   const [selectedOptions, setSelectedOptions] = useState<Record<string, string>>(() => {
     if (!hasVariants) return {};
@@ -185,7 +213,21 @@ export function JewelryPDP({ product, locale = "en", storeFacts }: JewelryPDPPro
 
   // Product Gallery Images & Video — only this product's own images. A
   // product with no images shows one empty tile, never another product's.
-  const rawImages = (product.images || []).filter(Boolean);
+  // A variant with its own images shows only those; otherwise every image.
+  const variantImageIds = selectedVariant
+    ? (selectedVariant.mediaIds?.length
+        ? selectedVariant.mediaIds
+        : selectedVariant.mediaId
+          ? [selectedVariant.mediaId]
+          : [])
+    : [];
+  const variantImages = variantImageIds
+    .map((id) => product.media?.find((m) => m._id === id && m.url)?.url)
+    .filter((url): url is string => Boolean(url));
+  const rawImages =
+    variantImages.length > 0
+      ? variantImages
+      : (product.images || []).filter(Boolean);
 
   // Use cache-busted -v2- filenames for regenerated b2b-samples images
   const galleryImages = rawImages.map((src) => {
@@ -374,7 +416,7 @@ export function JewelryPDP({ product, locale = "en", storeFacts }: JewelryPDPPro
               >
                 {galleryItems.map((item, index) => (
                   <div
-                    key={index}
+                    key={`${item.src}-${index}`}
                     onClick={() => {
                       if (item.type === "image") setActiveImageModal(item.src);
                     }}
@@ -469,7 +511,7 @@ export function JewelryPDP({ product, locale = "en", storeFacts }: JewelryPDPPro
             <div className="hidden lg:grid grid-cols-2 gap-3 sm:gap-4">
               {galleryItems.map((item, index) => (
                 <div
-                  key={index}
+                  key={`${item.src}-${index}`}
                   onClick={() => {
                     if (item.type === "image") setActiveImageModal(item.src);
                   }}
@@ -593,9 +635,12 @@ export function JewelryPDP({ product, locale = "en", storeFacts }: JewelryPDPPro
                         <select
                           id={`option-${option.name}`}
                           value={selectedOptions[option.name] || ""}
-                          onChange={(e) =>
-                            setSelectedOptions((prev) => ({ ...prev, [option.name]: e.target.value }))
-                          }
+                          onChange={(e) => {
+                            setSelectedOptions((prev) => ({ ...prev, [option.name]: e.target.value }));
+                            // The gallery may now hold this variant's own images.
+                            setActiveMobileSlide(0);
+                            mobileSliderRef.current?.scrollTo({ left: 0 });
+                          }}
                           className="h-10 pl-3.5 pr-8 rounded-[13px] sm:rounded-[14px] border border-neutral-300 bg-white text-xs font-semibold text-neutral-900 focus:outline-none focus:border-neutral-900 cursor-pointer appearance-none"
                         >
                           {option.values.map((v) => (

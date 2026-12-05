@@ -23,6 +23,8 @@ import { useCurrency } from "@/providers/currency-provider";
 import type { LocationInventory } from "@/types";
 import {
   variantAvailable,
+  variantMediaIds,
+  withVariantMedia,
   type VariantOptionValue,
   type InventoryLocationLite,
   type MediaItem,
@@ -83,7 +85,8 @@ function VariantRow({
     (ov) => ov.optionId !== groupByOptionId,
   );
 
-  const mediaUrl = mediaItems.find((m) => m._id === variant.mediaId)?.url;
+  const assignedIds = variantMediaIds(variant);
+  const mediaUrl = mediaItems.find((m) => m._id === assignedIds[0])?.url;
 
   return (
     <div
@@ -117,6 +120,11 @@ function VariantRow({
           ) : (
             <ImageIcon className="h-4 w-4 text-muted-foreground" />
           )}
+          {assignedIds.length > 1 ? (
+            <span className="absolute bottom-0 right-0 rounded-tl bg-black/70 px-1 text-[10px] font-semibold leading-4 text-white">
+              {assignedIds.length}
+            </span>
+          ) : null}
         </button>
       </div>
 
@@ -124,8 +132,8 @@ function VariantRow({
         open={pickerOpen}
         onClose={() => setPickerOpen(false)}
         mediaItems={mediaItems}
-        selectedId={variant.mediaId}
-        onSelect={(id) => onUpdate({ ...variant, mediaId: id })}
+        selectedIds={assignedIds}
+        onSelect={(ids) => onUpdate(withVariantMedia(variant, ids))}
       />
 
       {/* Variant name */}
@@ -524,7 +532,7 @@ export function VariantGroup({
   selectedVariants: Set<string>;
   onSelectVariant: (variantId: string, selected: boolean) => void;
   onSelectAll: (selected: boolean) => void;
-  onBulkImageSet: (variantIds: string[], mediaId: string | undefined) => void;
+  onBulkImageSet: (variantIds: string[], mediaIds: string[]) => void;
   locations: InventoryLocationLite[];
 }) {
   const [pickerOpen, setPickerOpen] = useState(false);
@@ -534,8 +542,8 @@ export function VariantGroup({
     variants.some((v) => selectedVariants.has(v.id)) && !allSelected;
 
   // Get the most common media for this group (if any)
-  const groupMediaId = variants[0]?.mediaId;
-  const groupMediaUrl = mediaItems.find((m) => m._id === groupMediaId)?.url;
+  const groupMediaIds = variants[0] ? variantMediaIds(variants[0]) : [];
+  const groupMediaUrl = mediaItems.find((m) => m._id === groupMediaIds[0])?.url;
   const groupOptionValue = variants[0]?.optionValues.find(
     (ov) => ov.optionId === groupByOptionId && ov.value === groupName,
   );
@@ -586,6 +594,11 @@ export function VariantGroup({
           ) : (
             <ImageIcon className="h-4 w-4 text-muted-foreground" />
           )}
+          {groupMediaIds.length > 1 ? (
+            <span className="absolute bottom-0 right-0 rounded-tl bg-black/70 px-1 text-[10px] font-semibold leading-4 text-white">
+              {groupMediaIds.length}
+            </span>
+          ) : null}
         </button>
         </div>
 
@@ -648,8 +661,8 @@ export function VariantGroup({
         open={pickerOpen}
         onClose={() => setPickerOpen(false)}
         mediaItems={mediaItems}
-        selectedId={groupMediaId}
-        onSelect={(id) => onBulkImageSet(variants.map((v) => v.id), id)}
+        selectedIds={groupMediaIds}
+        onSelect={(ids) => onBulkImageSet(variants.map((v) => v.id), ids)}
         isBulk
         bulkCount={variants.length}
       />

@@ -28,10 +28,14 @@ import {
   mergeVariants,
   variantAvailable,
   withSyncedLocations,
+  withVariantMedia,
 } from "@/components/admin/variants-manager/helpers";
 import { OptionEditor } from "@/components/admin/variants-manager/option-editor";
 import { useGlobalVariants } from "@/components/admin/variants-manager/use-global-variants";
-import { VariantEditModal } from "@/components/admin/variants-manager/variant-edit-modal";
+import {
+  VariantEditModal,
+  VariantMediaUploadContext,
+} from "@/components/admin/variants-manager/variant-edit-modal";
 import {
   BulkPricePopover,
   BulkStockPopover,
@@ -59,6 +63,7 @@ export function VariantsManager({
   defaultWeightUnit = "kg",
   preorderLockedReason = null,
   preordersOff = false,
+  onMediaUploaded,
 }: VariantsManagerProps) {
   const { variants: globalVariants } = useGlobalVariants();
   const isMultiLocation = locations.length > 1;
@@ -233,12 +238,11 @@ export function VariantsManager({
   };
 
   // Bulk image set for multiple variants
-  const handleBulkImageSet = (
-    variantIds: string[],
-    mediaId: string | undefined
-  ) => {
+  const handleBulkImageSet = (variantIds: string[], mediaIds: string[]) => {
     onVariantsChange(
-      variants.map((v) => (variantIds.includes(v.id) ? { ...v, mediaId } : v))
+      variants.map((v) =>
+        variantIds.includes(v.id) ? withVariantMedia(v, mediaIds) : v,
+      ),
     );
   };
 
@@ -259,6 +263,7 @@ export function VariantsManager({
   );
 
   return (
+    <VariantMediaUploadContext.Provider value={onMediaUploaded ?? null}>
     <div className="space-y-4">
       {/* Options Section */}
       <div className="space-y-3">
@@ -510,5 +515,6 @@ export function VariantsManager({
         </>
       )}
     </div>
+    </VariantMediaUploadContext.Provider>
   );
 }

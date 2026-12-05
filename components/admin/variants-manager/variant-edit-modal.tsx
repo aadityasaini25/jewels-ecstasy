@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { createContext, useContext, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { CurrencyInput } from "@/components/ui/currency-input";
@@ -20,7 +20,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
-import { CalendarClock, RefreshCw } from "lucide-react";
+import { CalendarClock, Loader2, RefreshCw, Upload } from "lucide-react";
+import { uploadFile } from "@/lib/media-upload/direct-upload";
 import { cn } from "@/lib/utils";
 import { generateBarcode } from "@/lib/products/codes";
 import { useCurrency } from "@/providers/currency-provider";
@@ -32,11 +33,31 @@ import {
 } from "@/components/admin/variants-manager/helpers";
 import { AppImage } from "@/components/ui/app-image";
 
+/** A file uploaded from the variant image picker, added to product media. */
+export interface VariantUploadedMedia {
+  _id: string;
+  url: string;
+  filename?: string;
+  type?: string;
+  mimeType?: string;
+  size?: number;
+  width?: number;
+  height?: number;
+}
+
+/**
+ * Lets the variant image picker add files to the product's media without
+ * threading a callback through every variant row.
+ */
+export const VariantMediaUploadContext = createContext<
+  ((media: VariantUploadedMedia) => void) | null
+>(null);
+
 export function ImageSelectorModal({
   open,
   onClose,
   mediaItems,
-  selectedId,
+  selectedIds,
   onSelect,
   isBulk = false,
   bulkCount = 0,
@@ -44,79 +65,196 @@ export function ImageSelectorModal({
   open: boolean;
   onClose: () => void;
   mediaItems: MediaItem[];
-  selectedId?: string;
-  onSelect: (id: string | undefined) => void;
+  /** The images currently assigned, in order. */
+  selectedIds: string[];
+  /** Called with the chosen images in order (empty = none). */
+  onSelect: (ids: string[]) => void;
   isBulk?: boolean;
   bulkCount?: number;
 }) {
+  const onMediaUploaded = useContext(VariantMediaUploadContext);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [picked, setPicked] = useState<string[]>(selectedIds);
+  const [uploading, setUploading] = useState(0);
+  const [uploadError, setUploadError] = useState<string | null>(null);
+  // Uploaded here but not yet in the mediaItems prop (it updates a render later).
+  const [justUploaded, setJustUploaded] = useState<MediaItem[]>([]);
+
+  // Start from the variant's current images each time the picker opens.
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) {
+      setPicked(selectedIds);
+      setUploadError(null);
+      setJustUploaded([]);
+    }
+  }
+
+  const known = new Set(mediaItems.map((m) => m._id));
+  const items = [...mediaItems, ...justUploaded.filter((m) => !known.has(m._id))];
+
+  const toggle = (id: string) =>
+    setPicked((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
+    );
+
+  const handleFiles = async (list: FileList | null) => {
+    const files = Array.from(list ?? []).filter((f) =>
+      f.type.startsWith("image/"),
+    );
+    if (files.length === 0 || !onMediaUploaded) return;
+    setUploadError(null);
+    setUploading((n) => n + files.length);
+    await Promise.all(
+      files.map(async (file) => {
+        try {
+          const uploaded = await uploadFile(file);
+          const media = {
+            _id: uploaded._id,
+            url: uploaded.url,
+            filename: uploaded.filename,
+            type: "image",
+            mimeType: uploaded.mimeType,
+            size: uploaded.size,
+            width: uploaded.width,
+            height: uploaded.height,
+          };
+          onMediaUploaded(media);
+          setJustUploaded((prev) => [...prev, { _id: media._id, url: media.url }]);
+          setPicked((prev) => [...prev, media._id]);
+        } catch (error) {
+          setUploadError(
+            `${file.name}: ${error instanceof Error ? error.message : "Upload failed"}`,
+          );
+        } finally {
+          setUploading((n) => n - 1);
+        }
+      }),
+    );
+  };
+
   return (
     <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
       <DialogContent className="gap-6 sm:max-w-2xl">
         <DialogHeader>
           <DialogTitle className="text-xl">
             {isBulk
-              ? `Select image for ${bulkCount} variant${bulkCount !== 1 ? "s" : ""}`
-              : "Select variant image"}
+              ? `Select images for ${bulkCount} variant${bulkCount !== 1 ? "s" : ""}`
+              : "Select variant images"}
           </DialogTitle>
           <DialogDescription>
-            Pick an image from the product media gallery.
+            Pick one or more images. When a shopper selects this variant, the
+            product page shows only these images, in the order you pick them.
           </DialogDescription>
         </DialogHeader>
 
-        <div className="space-y-5">
-          {/* Existing Media Grid */}
-          {mediaItems.length > 0 && (
-            <div className="grid max-h-[60vh] grid-cols-3 gap-4 overflow-y-auto pr-1 scrollbar-none [&::-webkit-scrollbar]:hidden hover:scrollbar-thin hover:[scrollbar-color:var(--border)_transparent] hover:[&::-webkit-scrollbar]:block hover:[&::-webkit-scrollbar]:w-1.5 hover:[&::-webkit-scrollbar-track]:bg-transparent hover:[&::-webkit-scrollbar-thumb]:rounded-full hover:[&::-webkit-scrollbar-thumb]:bg-border/50">
-              <button
+        <div className="space-y-4">
+          {onMediaUploaded ? (
+            <div className="flex flex-wrap items-center gap-3">
+              <Button
                 type="button"
-                onClick={() => {
-                  onSelect(undefined);
-                  onClose();
-                }}
-                className={cn(
-                  "flex aspect-square items-center justify-center rounded-2xl border border-dashed bg-muted/40 text-sm font-medium text-muted-foreground transition-all hover:bg-muted",
-                  !selectedId
-                    ? "border-primary ring-2 ring-primary/30"
-                    : "border-border"
-                )}
+                variant="outline"
+                size="sm"
+                disabled={uploading > 0}
+                onClick={() => fileInputRef.current?.click()}
               >
-                None
-              </button>
-              {mediaItems.map((m) => (
-                <button
-                  key={m._id}
-                  type="button"
-                  onClick={() => {
-                    onSelect(m._id);
-                    onClose();
-                  }}
-                  className={cn(
-                    "group relative aspect-square overflow-hidden rounded-2xl border bg-muted transition-all hover:shadow-md",
-                    selectedId === m._id
-                      ? "border-primary ring-2 ring-primary/40"
-                      : "border-border hover:border-foreground/20"
-                  )}
-                >
-                  <AppImage
-                    src={m.url}
-                    alt={m.alt || ""}
-                    fill
-                    sizes="160px"
-                    className="object-cover transition-transform duration-200 group-hover:scale-[1.03]"
-                  />
-                </button>
-              ))}
+                {uploading > 0 ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <Upload className="h-4 w-4" />
+                )}
+                {uploading > 0 ? `Uploading ${uploading}…` : "Upload images"}
+              </Button>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                multiple
+                className="hidden"
+                onChange={(event) => {
+                  const files = event.target.files;
+                  void handleFiles(files);
+                  event.target.value = "";
+                }}
+              />
+              {uploadError ? (
+                <p className="text-sm text-destructive">{uploadError}</p>
+              ) : null}
             </div>
-          )}
+          ) : null}
 
-          {/* Empty state */}
-          {mediaItems.length === 0 && (
-            <p className="text-center text-sm text-muted-foreground py-4">
-              No product media available. Upload images in the Media section
-              first.
+          {items.length > 0 ? (
+            <div className="grid max-h-[55vh] grid-cols-3 gap-4 overflow-y-auto pr-1 sm:grid-cols-4">
+              {items.map((m) => {
+                const order = picked.indexOf(m._id);
+                const isPicked = order !== -1;
+                return (
+                  <button
+                    key={m._id}
+                    type="button"
+                    onClick={() => toggle(m._id)}
+                    aria-pressed={isPicked}
+                    className={cn(
+                      "group relative aspect-square overflow-hidden rounded-2xl border bg-muted transition-all hover:shadow-md",
+                      isPicked
+                        ? "border-primary ring-2 ring-primary/40"
+                        : "border-border hover:border-foreground/20",
+                    )}
+                  >
+                    <AppImage
+                      src={m.url}
+                      alt={m.alt || ""}
+                      fill
+                      sizes="160px"
+                      className="object-cover transition-transform duration-200 group-hover:scale-[1.03]"
+                    />
+                    {isPicked ? (
+                      <span className="absolute left-2 top-2 flex h-6 min-w-6 items-center justify-center rounded-full bg-primary px-1.5 text-xs font-semibold text-primary-foreground">
+                        {order + 1}
+                      </span>
+                    ) : null}
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
+            <p className="py-4 text-center text-sm text-muted-foreground">
+              No product media yet.{" "}
+              {onMediaUploaded
+                ? "Upload images above."
+                : "Upload images in the Media section first."}
             </p>
           )}
         </div>
+
+        <DialogFooter className="gap-2 sm:justify-between">
+          <Button
+            type="button"
+            variant="ghost"
+            disabled={picked.length === 0}
+            onClick={() => setPicked([])}
+          >
+            Clear selection
+          </Button>
+          <div className="flex gap-2">
+            <Button type="button" variant="outline" onClick={onClose}>
+              Cancel
+            </Button>
+            <Button
+              type="button"
+              disabled={uploading > 0}
+              onClick={() => {
+                onSelect(picked);
+                onClose();
+              }}
+            >
+              {picked.length > 0
+                ? `Use ${picked.length} image${picked.length !== 1 ? "s" : ""}`
+                : "Use no images"}
+            </Button>
+          </div>
+        </DialogFooter>
       </DialogContent>
     </Dialog>
   );

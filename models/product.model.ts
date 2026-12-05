@@ -237,7 +237,10 @@ const ProductVariantSchema = new Schema<ProductVariant>({
   width: { type: Number, min: 0 },
   height: { type: Number, min: 0 },
   dimensionUnit: { type: String, enum: ["cm", "in"] },
+  /** The variant's main image (first of `mediaIds`). */
   mediaId: { type: String },
+  /** Every product-media id shown when this variant is selected, in order. */
+  mediaIds: { type: [String], default: undefined },
 });
 
 const ProductSchema = new Schema<IProduct>(
@@ -935,6 +938,18 @@ ProductSchema.pre("validate", function () {
         const barcode = generateBarcode(usedBarcodes);
         v.barcode = barcode;
         usedBarcodes.add(barcode);
+      }
+
+      // mediaIds is the variant's gallery; mediaId stays its first entry
+      // so the cart, feeds and the mobile API keep one main image.
+      if (Array.isArray(v.mediaIds)) {
+        v.mediaIds = [...new Set(v.mediaIds.filter(Boolean))];
+        if (v.mediaIds.length > 0) {
+          if (v.mediaId !== v.mediaIds[0]) v.image = undefined;
+          v.mediaId = v.mediaIds[0];
+        } else {
+          v.mediaIds = undefined;
+        }
       }
 
       // Link variant image from mediaId
